@@ -1,0 +1,17 @@
+[0] Config.pm:308> INFO - This is Biber 2.20
+[0] Config.pm:311> INFO - Logfile is 'thesis.blg'
+[94] biber:340> INFO - === Wed Nov  5, 2025, 21:14:10
+[111] Biber.pm:420> INFO - Reading 'thesis.bcf'
+[211] Biber.pm:994> INFO - Found 9 citekeys in bib section 0
+[231] Biber.pm:4463> INFO - Processing section 0
+[245] Biber.pm:4654> INFO - Looking for bibtex file 'thesis.bib' for section 0
+[246] bibtex.pm:1713> INFO - LaTeX decoding ...
+[257] bibtex.pm:1519> INFO - Found BibTeX data source 'thesis.bib'
+[353] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'normalization = NFD' with 'normalization = prenormalized'
+[354] UCollate.pm:68> INFO - Overriding locale 'pl-PL' defaults 'variable = shifted' with 'variable = non-ignorable'
+[354] Biber.pm:4283> INFO - Sorting list 'none/global//global/global/global' of type 'entry' with template 'none' and locale 'pl-PL'
+[361] bbl.pm:676> INFO - Writing 'thesis.bbl' with encoding 'UTF-8'
+[364] bbl.pm:779> INFO - Output to thesis.bbl
+[365] Biber.pm:131> WARN - I didn't find a database entry for 'simulator-jingyu-yan-github' (section 0)
+[365] Biber.pm:131> WARN - I didn't find a database entry for 'pip' (section 0)
+[365] Biber.pm:133> INFO - WARNINGS: 2

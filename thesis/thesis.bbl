@@ -1,0 +1,230 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{simulator-ramin-naimi}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=96145bfcd53687e38f0857f815b76ff2}{%
+           family={Naimi},
+           familyi={N\bibinitperiod},
+           given={Ramin},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{fullhash}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{fullhashraw}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{bibnamehash}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{authorbibnamehash}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{authornamehash}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{authorfullhash}{96145bfcd53687e38f0857f815b76ff2}
+      \strng{authorfullhashraw}{96145bfcd53687e38f0857f815b76ff2}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://sites.oxy.edu/rnaimi/home/URMsim.htm}}
+      \field{title}{URM Simulator}
+      \field{urlday}{3}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{year}{2007}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{simulator-sean-mcgivern}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=930be52ee28aed1a9beac7a022f7331b}{%
+           family={McGivern},
+           familyi={M\bibinitperiod},
+           given={Sean},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{fullhash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{fullhashraw}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{bibnamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorbibnamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authornamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorfullhash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorfullhashraw}{930be52ee28aed1a9beac7a022f7331b}
+      \field{extraname}{1}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://sean.mcgivern.me.uk/urm-evaluator/}}
+      \field{title}{URM Evaluator}
+      \field{urlday}{3}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{simulator-sean-mcgivern-about}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=930be52ee28aed1a9beac7a022f7331b}{%
+           family={McGivern},
+           familyi={M\bibinitperiod},
+           given={Sean},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{fullhash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{fullhashraw}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{bibnamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorbibnamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authornamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorfullhash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorfullhashraw}{930be52ee28aed1a9beac7a022f7331b}
+      \field{extraname}{2}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://sean.mcgivern.me.uk/urm-evaluator/about.html}}
+      \field{title}{URM Evaluator}
+      \field{urlday}{5}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{simulator-sean-mcgivern-github}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=930be52ee28aed1a9beac7a022f7331b}{%
+           family={McGivern},
+           familyi={M\bibinitperiod},
+           given={Sean},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{fullhash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{fullhashraw}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{bibnamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorbibnamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authornamehash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorfullhash}{930be52ee28aed1a9beac7a022f7331b}
+      \strng{authorfullhashraw}{930be52ee28aed1a9beac7a022f7331b}
+      \field{extraname}{3}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/smcgivern/urm-evaluator}}
+      \field{title}{URM Evaluator}
+      \field{urlday}{5}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{simulator-jingyu-yan}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=4b49f0f8abfd983e85a7f5dfa8080530}{%
+           family={Yan},
+           familyi={Y\bibinitperiod},
+           given={Jingyu},
+           giveni={J\bibinitperiod}}}%
+      }
+      \strng{namehash}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{fullhash}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{fullhashraw}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{bibnamehash}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{authorbibnamehash}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{authornamehash}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{authorfullhash}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \strng{authorfullhashraw}{4b49f0f8abfd983e85a7f5dfa8080530}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://sites.oxy.edu/rnaimi/home/URMsim.htm}}
+      \field{title}{URM}
+      \field{urlday}{3}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{urm-sim-crate}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0a09cc9d787e987fb3ff59a51710873b}{%
+           family={Mezynski},
+           familyi={M\bibinitperiod},
+           given={Niklas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{fullhash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{fullhashraw}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{bibnamehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authorbibnamehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authornamehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authorfullhash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authorfullhashraw}{0a09cc9d787e987fb3ff59a51710873b}
+      \field{extraname}{1}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://crates.io/crates/urm-sim/1.0.1}}
+      \field{note}{Rust crate on crates.io}
+      \field{title}{{urm\texttt{-}sim} crate version 1.0.1}
+      \field{urlday}{3}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{version}{1.0.1}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{urm-sim-github}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0a09cc9d787e987fb3ff59a51710873b}{%
+           family={Mezynski},
+           familyi={M\bibinitperiod},
+           given={Niklas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{fullhash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{fullhashraw}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{bibnamehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authorbibnamehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authornamehash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authorfullhash}{0a09cc9d787e987fb3ff59a51710873b}
+      \strng{authorfullhashraw}{0a09cc9d787e987fb3ff59a51710873b}
+      \field{extraname}{2}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/Niklas-Mezynski/urm-sim}}
+      \field{title}{urm-sim: Unlimited Register Machine (GitHub repository)}
+      \field{urlday}{3}
+      \field{urlmonth}{11}
+      \field{urlyear}{2025}
+      \field{year}{2025}
+      \field{urldateera}{ce}
+    \endentry
+  \enddatalist
+  \missing{pip}
+  \missing{simulator-jingyu-yan-github}
+\endrefsection
+\endinput
+

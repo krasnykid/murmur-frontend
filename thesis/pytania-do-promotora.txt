@@ -1,0 +1,9 @@
+- jak pisać - "napisałem" czy "napisano"?
+- jak to jest z maszyną licznikową, jakie są typy
+- jakie jest źródło rozdziału o maszynach licznikowych w skrypcie
+- jak ma działać rekurencja? (wywołuję kod który operuje na tych samych rejestrach? uruchamiamy kod w oddzielnym sandboxie i dostajemy tylko jego wynik?)
+- czy nazwa aplikacji ma znaczenie? mURMur może być?
+
+
+odp:
+można się powoływać na skrypt z wykładu, szczególnie gdy chodzi o dydaktyk
