@@ -15,15 +15,17 @@ import (
 )
 
 type URMState struct {
-	Registers []int
-	PC        int // Program Counter
+	Registers []int // current register values
+	PC        int   // program counter
 }
 
+// TODO: replace Reg1, Reg2 and Label with array?
+// primitive instruction
 type Instruction struct {
-	Op    string // S, Z, C, J
+	Op    string // primitive label, so S, Z, C, J
 	Reg1  int
 	Reg2  int
-	Label int // Target line for Jumps
+	Label int // target line for jumps
 }
 
 // request payload from frontend
@@ -52,15 +54,17 @@ var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
 // translates saved functions into primitives
 func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, error) {
 	var program []Instruction
-	lines := strings.Split(source, "\n")
+	lines := strings.SplitSeq(source, "\n")
 
-	for _, line := range lines {
+	for line := range lines {
 		line = strings.TrimSpace(line)
+
+		// ignore commented lines
 		if line == "" || strings.HasPrefix(line, "//") {
 			continue
 		}
 
-		// 1. Try to match standard operations
+		// try to match standard operations
 		if matches := basicOperationRegex.FindStringSubmatch(line); matches != nil {
 			inst, err := parseStandardOp(matches)
 			if err != nil {
@@ -70,7 +74,7 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 			continue
 		}
 
-		// 2. Try to match User Function Calls
+		// try to match User Function Calls
 		if matches := funcRegex.FindStringSubmatch(line); matches != nil {
 			funcName := matches[1]
 			argsStr := matches[2]
@@ -80,7 +84,7 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 				return nil, fmt.Errorf("undefined function: %s", funcName)
 			}
 
-			// Parse arguments provided in the call (e.g., "0, 1")
+			// parse arguments provided in the call (e.g., "0, 1")
 			var callArgs []int
 			if len(strings.TrimSpace(argsStr)) > 0 {
 				parts := strings.Split(argsStr, ",")
@@ -123,6 +127,7 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 	return program, nil
 }
 
+// convert regex result into Instruction type object
 func parseStandardOp(matches []string) (Instruction, error) {
 	op := matches[1]
 	r1, _ := strconv.Atoi(matches[2])
@@ -139,8 +144,7 @@ func parseStandardOp(matches []string) (Instruction, error) {
 	return Instruction{Op: op, Reg1: r1, Reg2: r2, Label: lbl}, nil
 }
 
-// --- Execution Engine ---
-
+// main execution function
 func Execute(program []Instruction, maxSteps int, initIndex int, initRegs map[int]int, logger zerolog.Logger) (int, []int, []string, error) {
 	regs := make([]int, 20) // start with 20 registers, grow as needed
 	pc := 0
@@ -207,6 +211,7 @@ func Execute(program []Instruction, maxSteps int, initIndex int, initRegs map[in
 	return regs[0], regs, logs, nil
 }
 
+// main http handler
 func handler(w http.ResponseWriter, r *http.Request, logger zerolog.Logger) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
@@ -274,7 +279,6 @@ func main() {
 			return strings.ToUpper(fmt.Sprintf("%s", i))
 		},
 	}
-
 	logger := zerolog.New(output).With().Timestamp().Logger()
 
 	// setup frontend
@@ -292,5 +296,7 @@ func main() {
 
 	// open URL in default browser
 	openBrowser(address)
+
+	// serve frontend
 	logger.Fatal().Err(http.ListenAndServe(port, nil)).Msg("server exited")
 }
