@@ -3,13 +3,15 @@ package main
 import (
 	"encoding/json"
 	"fmt"
-	"log"
 	"net/http"
+	"os"
 	"os/exec"
 	"regexp"
 	"runtime"
 	"strconv"
 	"strings"
+
+	"github.com/rs/zerolog"
 )
 
 type URMState struct {
@@ -26,10 +28,11 @@ type Instruction struct {
 
 // request payload from frontend
 type RunRequest struct {
-	Code                  string            `json:"code"`
-	Functions             map[string]string `json:"functions"` // Name -> Body
-	MaxSteps              int               `json:"maxSteps"`
-	InitialOperationIndex int               `json:"initialOperationIndex"`
+	Code        string            `json:"code"`
+	Functions   map[string]string `json:"functions"` // Name -> Body
+	MaxSteps    int               `json:"maxSteps"`
+	InitRegs    map[int]int       `json:"initRegs"`
+	InitOpIndex int               `json:"initOpIndex"`
 }
 
 // response payload
@@ -41,11 +44,12 @@ type RunResponse struct {
 }
 
 // regex for parsing basic instructions: S(1), C(1,2), J(1,2,3)
-var basicOperationRegex = regexp.MustCompile(`([SZCJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
+var basicOperationRegex = regexp.MustCompile(`([SZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
 
 // regex for function calls: MYFUNC(0, 1)
 var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
 
+// translates saved functions into primitives
 func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, error) {
 	var program []Instruction
 	lines := strings.Split(source, "\n")
@@ -102,7 +106,7 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 					subInst.Reg1 = callArgs[subInst.Reg1]
 				}
 				// Map Reg2 (for Copy and Jump)
-				if (subInst.Op == "C" || subInst.Op == "J") && subInst.Reg2 < len(callArgs) {
+				if (subInst.Op == "T" || subInst.Op == "J") && subInst.Reg2 < len(callArgs) {
 					subInst.Reg2 = callArgs[subInst.Reg2]
 				}
 				// Note: Jumps inside macros are dangerous in this MWE as they are absolute.
@@ -137,48 +141,62 @@ func parseStandardOp(matches []string) (Instruction, error) {
 
 // --- Execution Engine ---
 
-func Execute(program []Instruction, maxSteps int, initialIndex int) (int, []int, []string, error) {
-	regs := make([]int, 20) // Start with 20 registers, grow as needed
+func Execute(program []Instruction, maxSteps int, initIndex int, initRegs map[int]int, logger zerolog.Logger) (int, []int, []string, error) {
+	regs := make([]int, 20) // start with 20 registers, grow as needed
 	pc := 0
 	steps := 0
 	var logs []string
 
-	// Dynamically controls the register array
+	logger.Debug().Int("maxSteps", maxSteps).Msg("")
+	logger.Debug().Int("initialIndex", initIndex).Msg("")
+	fmt.Println(initRegs)
+
+	// dynamically controls the register array
 	ensureCap := func(idx int) {
 		if idx >= len(regs) {
-			newRegs := make([]int, idx*2)
+			// Grow to at least idx + 1, or double current size (whichever is bigger)
+			reqCap := idx + 1
+			newCap := len(regs) * 2
+			if reqCap > newCap {
+				newCap = reqCap
+			}
+			newRegs := make([]int, newCap)
 			copy(newRegs, regs)
 			regs = newRegs
 		}
 	}
 
+	// apply initial index values
+	for idx, val := range initRegs {
+		ensureCap(idx)
+		regs[idx] = val
+	}
+
 	for pc < len(program) {
 		if steps >= maxSteps {
+			logger.Error().Msg("step limit exceeded")
 			return 0, nil, logs, fmt.Errorf("step limit (%d) exceeded", maxSteps)
 		}
 
 		inst := program[pc]
-		// log step (optional, can be verbose)
-		// logs = append(logs, fmt.Sprintf("Step %d: %s(%d, %d) PC:%d", steps, inst.Op, inst.Reg1, inst.Reg2, pc))
-
 		ensureCap(inst.Reg1)
 		ensureCap(inst.Reg2)
 
+		logger.Debug().Msgf("Step %d: %s(%d, %d) PC:%d", steps, inst.Op, inst.Reg1, inst.Reg2, pc)
+
 		switch inst.Op {
-		case "S": // Successor
+		case "S":
 			regs[inst.Reg1]++
 			pc++
-		case "Z": // Zero
+		case "Z":
 			regs[inst.Reg1] = 0
 			pc++
-		case "C": // Copy
+		case "T":
 			regs[inst.Reg2] = regs[inst.Reg1]
 			pc++
-		case "J": // Jump
+		case "J":
 			if regs[inst.Reg1] == regs[inst.Reg2] {
-				// URM is usually 1-indexed for lines, our slice is 0-indexed.
-				// Assuming user types 1-based labels.
-				pc = inst.Label - 1
+				pc = inst.Label - initIndex
 			} else {
 				pc++
 			}
@@ -189,37 +207,38 @@ func Execute(program []Instruction, maxSteps int, initialIndex int) (int, []int,
 	return regs[0], regs, logs, nil
 }
 
-// --- HTTP Handlers ---
-
-func runHandler(w http.ResponseWriter, r *http.Request) {
+func handler(w http.ResponseWriter, r *http.Request, logger zerolog.Logger) {
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 	if r.Method == "OPTIONS" {
 		return
 	}
 
+	logger.Debug().Msg("handler here")
 	var req RunRequest
-
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
+		logger.Debug().Msg(err.Error())
 		http.Error(w, err.Error(), 400)
 		return
 	}
 
-	// parse
 	program, err := ParseAndExpand(req.Code, req.Functions)
 	if err != nil {
+		logger.Debug().Msg(err.Error())
 		json.NewEncoder(w).Encode(RunResponse{Error: err.Error()})
 		return
 	}
 
-	// execute
-	res, finalRegs, logs, err := Execute(program, req.MaxSteps, req.InitialOperationIndex)
+	// pass InitRegs to Execute
+	res, finalRegs, logs, err := Execute(program, req.MaxSteps, req.InitOpIndex, req.InitRegs, logger)
+
 	resp := RunResponse{
 		Result:    res,
 		Registers: finalRegs,
 		Logs:      logs,
 	}
 	if err != nil {
+		logger.Debug().Msg(err.Error())
 		resp.Error = err.Error()
 	}
 
@@ -247,18 +266,31 @@ func openBrowser(url string) error {
 }
 
 func main() {
+	// setup logger
+	output := zerolog.ConsoleWriter{
+		Out:        os.Stdout,
+		TimeFormat: "2006-01-02 15:04:05",
+		FormatLevel: func(i any) string {
+			return strings.ToUpper(fmt.Sprintf("%s", i))
+		},
+	}
+
+	logger := zerolog.New(output).With().Timestamp().Logger()
+
 	// setup frontend
-	http.Handle("/", http.FileServer(http.Dir(".")))
-	http.HandleFunc("/api/run", runHandler)
+	http.Handle("/", http.FileServer(http.Dir("../frontend/")))
+	http.HandleFunc("/api/run", func(w http.ResponseWriter, r *http.Request) {
+		handler(w, r, logger)
+	})
 
 	// port to run frontend on
 	port := ":8080"
 	address := "http://localhost" + port
 
-	fmt.Println("URM Simulator")
-	fmt.Println("Starting at", address)
+	logger.Info().Msg("URM Simulator")
+	logger.Info().Msg("Starting at " + address)
 
 	// open URL in default browser
 	openBrowser(address)
-	log.Fatal(http.ListenAndServe(port, nil))
+	logger.Fatal().Err(http.ListenAndServe(port, nil)).Msg("server exited")
 }

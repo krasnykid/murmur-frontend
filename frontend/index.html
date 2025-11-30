@@ -98,6 +98,19 @@ S(0)</textarea
                             <option selected="selected" value="1">1</option>
                         </select></label
                     >
+                    <label style="margin-top: 10px">
+                        Initial Registers (format <code>index:value</code>):
+                        <input
+                            type="text"
+                            id="initRegs"
+                            placeholder="1:5, 2:10"
+                            style="
+                                width: 100%;
+                                padding: 5px;
+                                box-sizing: border-box;
+                            "
+                        />
+                    </label>
                 </div>
                 <button onclick="runProgram()">Run Simulation</button>
             </div>
@@ -132,6 +145,18 @@ S(0)</textarea
             <pre id="regOutput">[]</pre>
         </div>
 
+        <div style="margin-top: 15px">
+            <label
+                >Step Limit:
+                <input
+                    type="number"
+                    id="stepLimit"
+                    value="1000"
+                    style="width: 60px"
+            /></label>
+        </div>
+        <button onclick="runProgram()">Run Simulation</button>
+
         <script>
             // Store functions in memory on the frontend
             const savedFunctions = {
@@ -165,12 +190,28 @@ S(0)</textarea
                 const maxSteps = parseInt(
                     document.getElementById("stepLimit").value,
                 );
-                const initialOperationIndex = parseInt(
+                const initOpIndex = parseInt(
                     document.getElementById("initialOperation").value,
                 );
+                const initRegsRaw = document.getElementById("initRegs").value;
                 const statusDiv = document.getElementById("status");
 
-                console.log(initialOperationIndex);
+                const initRegs = {};
+                if (initRegsRaw.trim() !== "") {
+                    const pairs = initRegsRaw.split(",");
+                    console.log("pairs", pairs);
+                    for (let p of pairs) {
+                        const [k, v] = p.split(":");
+                        if (k && v) {
+                            initRegs[parseInt(k.trim())] = parseInt(v.trim());
+                        }
+                    }
+                } else {
+                    console.log("nothing to trim");
+                }
+
+                console.log(initOpIndex);
+                console.log(initRegs);
 
                 statusDiv.innerText = "Running...";
                 statusDiv.style.color = "blue";
@@ -183,9 +224,12 @@ S(0)</textarea
                             code: code,
                             functions: savedFunctions,
                             maxSteps: maxSteps,
-                            initialOperationIndex: initialOperationIndex,
+                            initRegs: initRegs,
+                            initOpIndex: initOpIndex,
                         }),
                     });
+
+                    console.log(res);
 
                     const data = await res.json();
 
