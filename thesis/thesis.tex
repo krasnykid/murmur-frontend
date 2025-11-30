@@ -164,7 +164,7 @@ Należy zaznaczyć, że tę propozycję symulatora trudno porównać do pozosta�
 
 Kolejny z porównywanych symulatorów został zaimplementowany w języku Python. Autorem jest Jingyu Yan \supercite{simulator-jingyu-yan}. Kod źródłowy symulatora dostępny jest na platformie GitHub \supercite{simulator-jingyu-yan-github}. możemy również zainstalować go w systemie za pomocą narzędzia pip \supercite{pip}.
 
-\begin{figure}[h!]
+\begin{figure}[ht!]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/3.1.png}
     \caption{{\emph{URM} --- widok główny}}
@@ -180,13 +180,13 @@ Następnie postępując zgodnie z dokumentacją możemy napisać funkcję w któ
 
 Ten symulator obsługuje również tryb graficzny dostępny za pośrednictwem przeglądarki internetowej po uruchomienia symulatora poleceniem urm gui. Edytor prezentuje się podobnie do trybu blokowego symulatora będącego przedmiotem pracy.
 
-\begin{figure}[h!]
+\begin{figure}[ht!]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/3.2.png}
     \caption{{\emph{URM} --- napisany w symulatorze program}}
 \end{figure}
 
-\begin{figure}[h!]
+\begin{figure}[ht!]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/3.3.png}
     \caption{{\emph{URM} --- wynik}}
@@ -262,13 +262,14 @@ Funkcja \emph{Mod2} oblicza wartość operatora modulo 2 dla liczby w 1. rejestr
 4 :J(1, 1, 0)
 5 :S(0)
 \end{lstlisting}
+
 \subsection{GreaterThan}
 
 Program \emph{GreaterThan} wyznacza mniejszą z liczb w rejestrach 1. i 2.
 Jeśli mniejszą jest liczba w rejestrze 1., zwrócona zostanie wartość 1.
 Jeśli mniejszą jest liczba w rejestrze 2., zwrócona zostanie wartość 0.
 
-\begin{lstlisting}[caption=Program liczący operator modulo]
+\begin{lstlisting}[caption=Program wyznaczający mniejszą z pary liczb]
 0 :J(3, 1, 4)
 1 :J(3, 2, 5)
 2 :S(3)
