@@ -112,7 +112,12 @@ S(0)</textarea
                         />
                     </label>
                 </div>
-                <button onclick="runProgram()">Run Simulation</button>
+                <div style="flex: 1; flex-direction: row">
+                    <button style="width: 100%" onclick="runProgram()">
+                        Run Simulation
+                    </button>
+                    <button style="width: 100%">Save as Function</button>
+                </div>
             </div>
 
             <div class="box">
@@ -128,9 +133,7 @@ S(0)</textarea
                     placeholder="Code (e.g. S(0)S(0)S(0))"
                     style="height: 80px"
                 ></textarea>
-                <button onclick="saveFunction()" style="background: #28a745">
-                    Save Function
-                </button>
+                <button onclick="saveFunction()">Save Function</button>
 
                 <h3>Saved Functions</h3>
                 <div id="funcList"></div>
