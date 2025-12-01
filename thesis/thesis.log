@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.11.4)  30 NOV 2025 13:17
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.11.4)  1 DEC 2025 17:10
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -224,7 +224,7 @@ package with kernel methods
 \c@Item=\count268
 \c@Hfootnote=\count269
 )
-Package hyperref Info: Driver (autodetected): hpdftex.
+Package hyperref Info: Driver: hpdftex.
 
 (/usr/share/texlive/texmf-dist/tex/latex/hyperref/hpdftex.def
 File: hpdftex.def 2023-02-07 v7.00v Hyperref driver for pdfTeX
@@ -871,7 +871,7 @@ Package csquotes Info: Checking for multilingual support...
 Package csquotes Info: ... found 'babel' package.
 Package csquotes Info: Adjusting default style.
 Package csquotes Info: Redefining alias 'default' -> 'polish'.
-LaTeX Font Info:    Trying to load font information for T1+lmr on input line 44
+LaTeX Font Info:    Trying to load font information for T1+lmr on input line 46
 .
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/t1lmr.fd
@@ -884,24 +884,24 @@ LaTeX Warning: Unused global option(s):
 (./thesis.aux)
 \openout1 = `thesis.aux'.
 
-LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
-LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 44.
-LaTeX Font Info:    ... okay on input line 44.
+LaTeX Font Info:    Checking defaults for OML/cmm/m/it on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMS/cmsy/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OT1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for T1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for TS1/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for OMX/cmex/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for U/cmr/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for PD1/pdf/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
+LaTeX Font Info:    Checking defaults for PU/pdf/m/n on input line 46.
+LaTeX Font Info:    ... okay on input line 46.
 
 (/usr/share/texlive/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
@@ -912,7 +912,7 @@ Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 4
 File: epstopdf-sys.cfg 2010/07/13 v1.3 Configuration of (r)epstopdf for TeX Liv
 e
 ))
-Package hyperref Info: Link coloring OFF on input line 44.
+Package hyperref Info: Link coloring OFF on input line 46.
 
 (./thesis.out) (./thesis.out)
 \@outlinefile=\write5
@@ -930,165 +930,212 @@ Package biblatex Info: Data encoding 'utf8' specified.
 \openout4 = `thesis.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'thesis.bbl' found.
- (./thesis.bbl
+Package biblatex Info: ... file 'thesis.bbl' not found.
 
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                pip
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-
-Package biblatex Warning: The following entry could not be found
-(biblatex)                in the database:
-(biblatex)                simulator-jingyu-yan-github
-(biblatex)                Please verify the spelling and rerun
-(biblatex)                LaTeX afterwards.
-
-)
-Package biblatex Info: Reference section=0 on input line 44.
-Package biblatex Info: Reference segment=0 on input line 44.
+No file thesis.bbl.
+Package biblatex Info: Reference section=0 on input line 46.
+Package biblatex Info: Reference segment=0 on input line 46.
 \c@lstlisting=\count444
 LaTeX Font Info:    Trying to load font information for OT1+lmr on input line 4
-6.
- (/usr/share/texlive/texmf-dist/tex/latex/lm/ot1lmr.fd
+8.
+(/usr/share/texlive/texmf-dist/tex/latex/lm/ot1lmr.fd
 File: ot1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OML+lmm on input line 4
-6.
+8.
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/omllmm.fd
 File: omllmm.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMS+lmsy on input line 
-46.
+48.
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/omslmsy.fd
 File: omslmsy.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    Trying to load font information for OMX+lmex on input line 
-46.
+48.
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/omxlmex.fd
 File: omxlmex.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <14.4> on input line 46.
+(Font)              <14.4> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <10> on input line 46.
+(Font)              <10> on input line 48.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <7> on input line 46.
+(Font)              <7> on input line 48.
  [1
 
 {/var/lib/texmf/fonts/map/pdftex/updmap/pdftex.map}{/usr/share/texlive/texmf-di
 st/fonts/enc/dvips/lm/lm-ec.enc}] (./thesis.toc
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <12> on input line 4.
+(Font)              <12> on input line 5.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <8> on input line 4.
+(Font)              <8> on input line 5.
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <6> on input line 4.
+(Font)              <6> on input line 5.
 )
 \tf@toc=\write6
 \openout6 = `thesis.toc'.
 
  [2]
 LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 6
-5.
+7.
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
 LaTeX Font Info:    External font `lmex10' loaded for size
-(Font)              <5> on input line 65.
+(Font)              <5> on input line 67.
  [3
 
 {/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
+Package hyperref Info: bookmark level for unknown todo defaults to 0 on input l
+ine 83.
+ [4]
 Package hyperref Info: bookmark level for unknown lstlisting defaults to 0 on i
-nput line 89.
-LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 8
-9.
+nput line 94.
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 9
+4.
 
 (/usr/share/texlive/texmf-dist/tex/latex/lm/t1lmtt.fd
 File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 )
-<images//simulators/2.png, id=111, 623.32875pt x 577.40718pt>
+
+LaTeX Warning: Citation 'simulator-ramin-naimi' on page 5 undefined on input li
+ne 104.
+
+<images//simulators/2.png, id=126, 623.32875pt x 577.40718pt>
 File: images//simulators/2.png Graphic file (type png)
 <use images//simulators/2.png>
-Package pdftex.def Info: images//simulators/2.png  used on input line 103.
+Package pdftex.def Info: images//simulators/2.png  used on input line 108.
 (pdftex.def)             Requested size: 195.0pt x 180.63313pt.
- [4 <./images//simulators/2.png>]
-<images//simulators/1.png, id=129, 436.63126pt x 447.17062pt>
+[5 <./images//simulators/2.png>]
+<images//simulators/1.png, id=145, 436.63126pt x 447.17062pt>
 File: images//simulators/1.png Graphic file (type png)
 <use images//simulators/1.png>
-Package pdftex.def Info: images//simulators/1.png  used on input line 121.
+Package pdftex.def Info: images//simulators/1.png  used on input line 129.
 (pdftex.def)             Requested size: 195.0pt x 199.70332pt.
- [5 <./images//simulators/1.png>]
-Overfull \hbox (26.13596pt too wide) in paragraph at lines 131--132
+ [6 <./images//simulators/1.png>]
+
+LaTeX Warning: Citation 'simulator-sean-mcgivern' on page 7 undefined on input 
+line 140.
+
+
+Overfull \hbox (126.18527pt too wide) in paragraph at lines 140--141
 \T1/lmr/m/n/12 Kolejna pro-po-zy-cja to znów apli-ka-cja we-bowa któ-rej au-to-
 rem jest Sean McGivern$[]$.
  []
 
-<images//simulators/2.1.png, id=137, 804.00375pt x 578.16pt>
+<images//simulators/2.1.png, id=153, 804.00375pt x 578.16pt>
 File: images//simulators/2.1.png Graphic file (type png)
 <use images//simulators/2.1.png>
-Package pdftex.def Info: images//simulators/2.1.png  used on input line 135.
+Package pdftex.def Info: images//simulators/2.1.png  used on input line 144.
 (pdftex.def)             Requested size: 195.0pt x 140.21686pt.
-<images//simulators/2.2.png, id=140, 837.1275pt x 334.24875pt>
+
+LaTeX Warning: Citation 'simulator-sean-mcgivern-about' on page 7 undefined on 
+input line 149.
+
+
+LaTeX Warning: Citation 'simulator-sean-mcgivern-github' on page 7 undefined on
+ input line 149.
+
+
+Overfull \hbox (26.46265pt too wide) in paragraph at lines 149--150
+\T1/lmr/m/n/12 roku po-wsta-nia sy-mu-la-tora, ale daty zmian na GitHubie$[]$
+ []
+
+<images//simulators/2.2.png, id=156, 837.1275pt x 334.24875pt>
 File: images//simulators/2.2.png Graphic file (type png)
 <use images//simulators/2.2.png>
-Package pdftex.def Info: images//simulators/2.2.png  used on input line 145.
+Package pdftex.def Info: images//simulators/2.2.png  used on input line 155.
 (pdftex.def)             Requested size: 195.0pt x 77.85483pt.
-[6 <./images//simulators/2.1.png> <./images//simulators/2.2.png>]
-<images//simulators/2.3.png, id=152, 813.0375pt x 578.16pt>
+
+LaTeX Warning: `h' float specifier changed to `ht'.
+
+[7 <./images//simulators/2.1.png>]
+<images//simulators/2.3.png, id=168, 813.0375pt x 578.16pt>
 File: images//simulators/2.3.png Graphic file (type png)
 <use images//simulators/2.3.png>
-Package pdftex.def Info: images//simulators/2.3.png  used on input line 157.
+Package pdftex.def Info: images//simulators/2.3.png  used on input line 169.
 (pdftex.def)             Requested size: 195.0pt x 138.66418pt.
 
 
-LaTeX Warning: Citation 'simulator-jingyu-yan-github' on page 7 undefined on in
-put line 165.
+LaTeX Warning: Citation 'simulator-jingyu-yan' on page 8 undefined on input lin
+e 178.
 
 
-LaTeX Warning: Citation 'pip' on page 7 undefined on input line 165.
+LaTeX Warning: Citation 'simulator-jingyu-yan-github' on page 8 undefined on in
+put line 178.
 
-<images//simulators/3.1.png, id=154, 793.46437pt x 578.16pt>
+
+LaTeX Warning: Citation 'pip' on page 8 undefined on input line 178.
+
+<images//simulators/3.1.png, id=169, 793.46437pt x 578.16pt>
 File: images//simulators/3.1.png Graphic file (type png)
 <use images//simulators/3.1.png>
-Package pdftex.def Info: images//simulators/3.1.png  used on input line 169.
+Package pdftex.def Info: images//simulators/3.1.png  used on input line 182.
 (pdftex.def)             Requested size: 195.0pt x 142.08713pt.
-[7 <./images//simulators/2.3.png>]
-Package hyperref Info: bookmark level for unknown todo defaults to 0 on input l
-ine 177.
-<images//simulators/3.2.png, id=164, 814.54312pt x 578.16pt>
+[8 <./images//simulators/2.2.png> <./images//simulators/2.3.png>]
+<images//simulators/3.2.png, id=179, 814.54312pt x 578.16pt>
 File: images//simulators/3.2.png Graphic file (type png)
 <use images//simulators/3.2.png>
-Package pdftex.def Info: images//simulators/3.2.png  used on input line 185.
+Package pdftex.def Info: images//simulators/3.2.png  used on input line 199.
 (pdftex.def)             Requested size: 195.0pt x 138.40836pt.
-<images//simulators/3.3.png, id=165, 819.06pt x 578.16pt>
+<images//simulators/3.3.png, id=180, 819.06pt x 578.16pt>
 File: images//simulators/3.3.png Graphic file (type png)
 <use images//simulators/3.3.png>
-Package pdftex.def Info: images//simulators/3.3.png  used on input line 191.
+Package pdftex.def Info: images//simulators/3.3.png  used on input line 206.
 (pdftex.def)             Requested size: 195.0pt x 137.64084pt.
- [8 <./images//simulators/3.1.png> <./images//simulators/3.2.png>] [9 <./images
-//simulators/3.3.png>] [10] [11] [12]
-[13] [14] (./thesis.aux)
+
+
+LaTeX Warning: Citation 'urm-sim-crate' on page 9 undefined on input line 219.
+
+
+LaTeX Warning: Citation 'urm-sim-github' on page 9 undefined on input line 219.
+
+
+[9 <./images//simulators/3.1.png>]
+
+LaTeX Warning: Citation 'urm-simulator-c-github' on page 10 undefined on input 
+line 220.
+
+
+LaTeX Warning: Citation 'wurm' on page 10 undefined on input line 221.
+
+
+LaTeX Warning: Citation 'urm-terence-morley' on page 10 undefined on input line
+ 222.
+
+[10 <./images//simulators/3.2.png> <./images//simulators/3.3.png>] [11]
+[12] [13] [14]
+
+LaTeX Warning: Empty bibliography on input line 356.
+
+(./thesis.aux)
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `thesis.out' has not changed.
-(rerunfilecheck)             Checksum: BBB017C1FD46CB527D1DB7478A5EE744;2215.
+(rerunfilecheck)             Checksum: 535ACC7BAD873FC6BEF407BC62B56B91;2471.
+
+Package biblatex Warning: Please (re)run Biber on the file:
+(biblatex)                thesis
+(biblatex)                and rerun LaTeX afterwards.
+
 Package logreq Info: Writing requests to 'thesis.run.xml'.
 \openout1 = `thesis.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 30643 strings out of 478052
- 582094 string characters out of 5841774
- 1896388 words of memory out of 6000000
- 50193 multiletter control sequences out of 15000+600000
- 578095 words of font info for 74 fonts, out of 8000000 for 9000
+ 30667 strings out of 478052
+ 581460 string characters out of 5841774
+ 1892388 words of memory out of 6000000
+ 50184 multiletter control sequences out of 15000+600000
+ 580766 words of font info for 74 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
- 99i,9n,94p,716b,1735s stack positions out of 10000i,1000n,20000p,200000b,200000s
+ 99i,9n,94p,716b,2049s stack positions out of 10000i,1000n,20000p,200000b,200000s
 
 pdfTeX warning (dest): name{Hfootnote.1} has been referenced but does not exist
 , replaced by a fixed one
@@ -1101,11 +1148,10 @@ ic/lm/lmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb>
 ve/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texlive/texmf-dist/fon
 ts/type1/public/lm/lmri12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /lm/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
-</usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtti10.pfb>
-Output written on thesis.pdf (14 pages, 3023324 bytes).
+Output written on thesis.pdf (14 pages, 2996885 bytes).
 PDF statistics:
- 311 PDF objects out of 1000 (max. 8388607)
- 252 compressed objects within 3 object streams
- 78 named destinations out of 1000 (max. 500000)
- 181 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 364 PDF objects out of 1000 (max. 8388607)
+ 306 compressed objects within 4 object streams
+ 114 named destinations out of 1000 (max. 500000)
+ 197 words of extra memory for PDF output out of 10000 (max. 10000000)
 

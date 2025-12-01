@@ -336,6 +336,8 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
 INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/puenc.def
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/url/url.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/url/url.sty
@@ -436,6 +438,7 @@ INPUT /usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 INPUT /usr/share/texlive/texmf-dist/tex/generic/uniquecounter/uniquecounter.sty
 INPUT /usr/share/texlive/texmf-dist/tex/generic/bigintcalc/bigintcalc.sty
 INPUT /usr/share/texlive/texmf-dist/tex/generic/infwarerr/infwarerr.sty
+INPUT /usr/share/texlive/texmf-dist/tex/latex/hyperref/hyperref.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/todonotes/todonotes.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/todonotes/todonotes.sty
 INPUT /usr/share/texlive/texmf-dist/tex/latex/todonotes/todonotes.sty
@@ -911,12 +914,6 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/polish.lbx
 INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/polish.lbx
 INPUT /usr/share/texlive/texmf-dist/tex/latex/biblatex/lbx/polish.lbx
 OUTPUT thesis.bcf
-INPUT thesis.bbl
-INPUT ./thesis.bbl
-INPUT thesis.bbl
-INPUT ./thesis.bbl
-INPUT ./thesis.bbl
-INPUT thesis.bbl
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr17.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr12.tfm
 INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/ot1lmr.fd
@@ -984,6 +981,7 @@ INPUT /usr/share/texlive/texmf-dist/tex/latex/lm/t1lmtt.fd
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtt12.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtt10.tfm
 INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx12.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx8.tfm
 INPUT ./images//simulators/2.png
 INPUT images//simulators/2.png
 INPUT ./images//simulators/2.png
@@ -1005,7 +1003,6 @@ INPUT ./images//simulators/2.3.png
 INPUT images//simulators/2.3.png
 INPUT ./images//simulators/2.3.png
 INPUT ./images//simulators/2.3.png
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmbx8.tfm
 INPUT ./images//simulators/3.1.png
 INPUT images//simulators/3.1.png
 INPUT ./images//simulators/3.1.png
@@ -1018,7 +1015,7 @@ INPUT ./images//simulators/3.3.png
 INPUT images//simulators/3.3.png
 INPUT ./images//simulators/3.3.png
 INPUT ./images//simulators/3.3.png
-INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtti10.tfm
+INPUT /usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmr10.tfm
 INPUT thesis.aux
 INPUT ./thesis.out
 INPUT ./thesis.out
@@ -1034,4 +1031,3 @@ INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr8.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb
 INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt12.pfb
-INPUT /usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtti10.pfb

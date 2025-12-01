@@ -1,13 +1,12 @@
 # Fdb version 4
-["biber thesis"] 1762373650.13788 "thesis.bcf" "thesis.bbl" "thesis" 1764505066.17645 0
-  "thesis.bcf" 1764505065.81465 108554 da704472b8619fd106edeaf661c24c76 "pdflatex"
-  "thesis.bib" 1762371753.292 2400 2d7942a1ec11820b7ddf4a9de85db9d3 ""
+["biber thesis"] 1764602776.39671 "thesis.bcf" "thesis.bbl" "thesis" 1764605426.46257 2
+  "thesis.bcf" 1764605426.12077 108765 d95c672bcbbc29e32654efabf3dc7fb6 "pdflatex"
   (generated)
   "thesis.bbl"
   "thesis.blg"
   (rewritten before read)
-["pdflatex"] 1764505062.36016 "/home/yasno/code/go/engineers/thesis/thesis.tex" "thesis.pdf" "thesis" 1764505066.17712 0
-  "/home/yasno/code/go/engineers/thesis/thesis.tex" 1764505062.02762 11811 0e117afb580f3e843a77c51fcff21cfe ""
+["pdflatex"] 1764605422.68744 "/home/yasno/code/go/engineers/thesis/thesis.tex" "thesis.pdf" "thesis" 1764605426.4635 0
+  "/home/yasno/code/go/engineers/thesis/thesis.tex" 1764605418.76771 15072 f76b49a7d19eb2bd5a2a7a14df34612f ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ec.enc" 1254269338 2375 baa924870cfb487815765f9094cf3728 ""
   "/usr/share/texlive/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc" 1254269338 3031 6c4d3515bf7115d8518af1c9ab97ca44 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/jknappen/ec/ecrm1200.tfm" 1136768653 3584 f80ddd985bd00e29e9a6047ebd9d4781 ""
@@ -22,7 +21,6 @@
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmri12.tfm" 1254269338 17144 271aaf9ebb339934b04110dc5211fba4 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtt10.tfm" 1254269338 1372 2ef2c2b492b3c4cd7879fe083abbb061 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtt12.tfm" 1254269338 1368 6a60e6a5e029141041d64d339b87e533 ""
-  "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/ec-lmtti10.tfm" 1254269338 1372 0dcee1a56926aed3dd9ded91b7563563 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmex10.tfm" 1148093231 992 ce925c9346c7613270a79afbee98c070 ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi10.tfm" 1148093231 1528 6d36b2385e0ca062a654de6ac59cb34f ""
   "/usr/share/texlive/texmf-dist/fonts/tfm/public/lm/lmmi12.tfm" 1148093231 1524 753b192b18f2991794f9d41a8228510b ""
@@ -54,7 +52,6 @@
   "/usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmri12.pfb" 1255129361 109265 32320cb6133d4d76bf83e27b5eb4009b ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt10.pfb" 1255129361 113227 1010e11451afc2822c95dae77c390042 ""
   "/usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt12.pfb" 1255129361 110323 92daea7ca7b4120bd2b54b047c93be27 ""
-  "/usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtti10.pfb" 1255129361 98822 859130196f7a6d2d1173200c66afbcff ""
   "/usr/share/texlive/texmf-dist/tex/generic/atbegshi/atbegshi.sty" 1575674566 24708 5584a51a7101caf7e6bbf1fc27d8f7b1 ""
   "/usr/share/texlive/texmf-dist/tex/generic/babel-polish/polish.ldf" 1647204428 5224 54b136d5d57ebf87f319fcfb9b2d5f4c ""
   "/usr/share/texlive/texmf-dist/tex/generic/babel/babel.sty" 1676321701 151363 1f5971af3ef874d432e8fb43e0edb71d ""
@@ -155,6 +152,7 @@
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/color.cfg" 1459978653 1213 620bba36b25224fa9b7e1ccb4ecb76fd ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-cfg/graphics.cfg" 1465944070 1224 978390e9c2234eab29404bc21b268d1e ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics-def/pdftex.def" 1663965824 19448 1e988b341dda20961a6b931bcde55519 ""
+  "/usr/share/texlive/texmf-dist/tex/latex/graphics/color.sty" 1654720880 7233 e46ce9241d2b2ca2a78155475fdd557a ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphics.sty" 1654720880 18387 8f900a490197ebaf93c02ae9476d4b09 ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/graphicx.sty" 1654720880 8010 a8d949cbdbc5c983593827c9eec252e1 ""
   "/usr/share/texlive/texmf-dist/tex/latex/graphics/keyval.sty" 1654720880 2671 7e67d78d9b88c845599a85b2d41f2e39 ""
@@ -215,12 +213,12 @@
   "images//simulators/3.1.png" 1762371890.52668 291136 1b57bb09f4e2ac178c4f272ba351a7f8 ""
   "images//simulators/3.2.png" 1762372291.21967 337702 5a603d0b757989d8c42007cc10542a67 ""
   "images//simulators/3.3.png" 1762372488.32965 360154 cbf2dd801248b55e0a28730efbdaa7b9 ""
-  "thesis.aux" 1764505065.80065 6889 cac9b5144b4a28a82db471363531934d "pdflatex"
-  "thesis.bbl" 1762373651.12348 9139 f42bdcafb54a131ca19a893d82433c67 "biber thesis"
-  "thesis.out" 1764505065.80565 2215 bbb017c1fd46cb527d1db7478a5ee744 "pdflatex"
-  "thesis.run.xml" 1764505065.81828 2319 ef255c953e2268030eeb5741fe857798 "pdflatex"
-  "thesis.tex" 1764505062.02762 11811 0e117afb580f3e843a77c51fcff21cfe ""
-  "thesis.toc" 1764505065.81828 1318 32b01a390d5bf5c60835db05cfe1bfb2 "pdflatex"
+  "thesis.aux" 1764605426.10477 9885 3f2677fbd58dd442d89b2cd3bab2f8ec "pdflatex"
+  "thesis.bbl" 0 -1 0 "biber thesis"
+  "thesis.out" 1764605426.11077 2471 535acc7bad873fc6bef407bc62b56b91 "pdflatex"
+  "thesis.run.xml" 1764605426.12333 2319 8384ac7c1c600c7ba16f1070b7dc23bb "pdflatex"
+  "thesis.tex" 1764605418.76771 15072 f76b49a7d19eb2bd5a2a7a14df34612f ""
+  "thesis.toc" 1764605426.12333 1480 0c51b83d11b4dc47b312a9b927427bbd "pdflatex"
   (generated)
   "thesis.aux"
   "thesis.bcf"

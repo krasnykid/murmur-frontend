@@ -1,17 +1,19 @@
 \babel@toc {polish}{}\relax 
 \contentsline {section}{\numberline {1}Wstęp}{3}{section.1}%
-\contentsline {section}{\numberline {2}Porównanie istniejących symulatorów maszyny licznikowej}{4}{section.2}%
-\contentsline {subsection}{\numberline {2.1}URM Simulator}{4}{subsection.2.1}%
-\contentsline {subsection}{\numberline {2.2}URM Evaluator}{6}{subsection.2.2}%
-\contentsline {subsection}{\numberline {2.3}URM w języku Python}{7}{subsection.2.3}%
-\contentsline {subsection}{\numberline {2.4}Inne}{9}{subsection.2.4}%
-\contentsline {subsection}{\numberline {2.5}Porównanie z moją propozycją symulatora}{9}{subsection.2.5}%
-\contentsline {section}{\numberline {3}Wprowadzenie teoretyczne}{10}{section.3}%
+\contentsline {section}{\numberline {2}Wprowadzenie teoretyczne}{4}{section.2}%
+\contentsline {section}{\numberline {3}Porównanie istniejących symulatorów maszyny licznikowej}{5}{section.3}%
+\contentsline {subsection}{\numberline {3.1}URM Simulator}{5}{subsection.3.1}%
+\contentsline {subsection}{\numberline {3.2}URM Evaluator}{7}{subsection.3.2}%
+\contentsline {subsection}{\numberline {3.3}URM w języku Python}{8}{subsection.3.3}%
+\contentsline {subsection}{\numberline {3.4}Inne}{9}{subsection.3.4}%
+\contentsline {subsection}{\numberline {3.5}Porównanie z moją propozycją symulatora}{10}{subsection.3.5}%
 \contentsline {section}{\numberline {4}Omówienie programów dostępnych w bibliotece}{11}{section.4}%
 \contentsline {subsection}{\numberline {4.1}Sum}{11}{subsection.4.1}%
 \contentsline {subsection}{\numberline {4.2}Mult}{11}{subsection.4.2}%
-\contentsline {subsection}{\numberline {4.3}MultBySum}{11}{subsection.4.3}%
+\contentsline {subsection}{\numberline {4.3}MultBySum}{12}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Diff}{12}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Div}{12}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Mod2}{12}{subsection.4.6}%
-\contentsline {subsection}{\numberline {4.7}GreaterThan}{12}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.5}Div}{13}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Mod2}{13}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}GreaterThan}{13}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}GreatestCommonDivisor}{14}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}IsPrime}{14}{subsection.4.9}%

@@ -5,6 +5,8 @@
 \usepackage[polish]{babel}
 \usepackage{lmodern}
 
+\usepackage[pdftex, pdfborderstyle={/S/U/W 0}]{hyperref} % this disables the boxes around links
+
 \usepackage{hyperref}
 
 \usepackage{todonotes}  % For \todo[inline] highlights
@@ -74,19 +76,22 @@ Dokładny opis interfejsu użytkownika aplikacji znajduje się w dalszej częśc
 
 \newpage
 
+\section{Wprowadzenie teoretyczne}
+
+W niniejszym rozdziale powiemy o podstawowych pojęciach związanych z teorią obliczalności oraz nakreślimy różnice pomiędzy maszyną Turinga a maszynami licznikowymi. Porównamy też wybrane warianty maszyn licznikowych.
+
+\todo{dowód, że dla każdej maszyny Turinga istnieje program na maszynę licznikową symulujący jej działanie}
+
+\newpage
+
+
 \section{Porównanie istniejących symulatorów maszyny licznikowej}
 
 W tym rozdziale omówimy kilka z wielu symulatorów maszyny licznikowej dostępnych w Internecie. Porównamy oferowane przez nie rozwiązania i różnicę pomiędzy nimi, a moją propozycją symulatora maszyny licznikowej.
 
-W ramach porównania na symulatorach uruchamiamy ten sam program liczący sumę dwóch liczb w rejestrach 1. i 2.
+W ramach porównania na symulatorach uruchamiamy ten sam program liczący sumę dwóch liczb w rejestrach 1. i 2., którego kod widać na Listingu~\ref{lst:example}.
 
-% 1 :J(2, 3, 5)
-% 2 :S(1)
-% 3 :S(3)
-% 4 :J(1, 1, 1)
-% 5 :T(1, 0)
-
-\begin{lstlisting}[caption=Kod liczący sumę liczb]
+\begin{lstlisting}[caption=Kod liczący sumę liczb, label={lst:example}]
 1 :J(2, 3, 5)
 2 :S(1)
 3 :S(3)
@@ -102,9 +107,10 @@ Pierwszy porównywany symulator to URM Simulator powstały w 2004 roku autorstwa
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/2.png}
     \caption{{\emph{URM Simulator} --- widok główny}}
+    \label{fig:ramin-naimi-home}
 \end{figure}
 
-Znaczną część strony zajmuje instrukcja użytkowania. Sam edytor stanowi niewielką ramkę po prawej stronie ekranu. Obok edytora znajduje się okno informujące o zmianach na taśmie oraz wykonywanych operacjach.
+Jak widać na Rysunku~\ref{fig:ramin-naimi-home}., znaczną część strony zajmuje instrukcja użytkowania. Sam edytor stanowi niewielką ramkę po prawej stronie ekranu. Obok edytora znajduje się okno informujące o zmianach na taśmie oraz wykonywanych operacjach.
 
 Responsywność strony jest zadowalająca, choć z pewnością sprzyja temu skromna liczba jej funkcjonalności.
 
@@ -112,7 +118,9 @@ Możliwości symulatora są minimalne. Mile widziany jest opcjonalny limit instr
 
 Dostępny mamy jeden program podglądowy, dodawanie liczb z rejestrów pierwszego oraz drugiego. Warto zaznaczyć, że ten symulator może mieć problemy z działaniem w niektórych przeglądarkach internetowych takich jak Firefox, co odnotowano u szczytu strony internetowej.
 
-Symulator po uruchomieniu wypisuje podjęte kroki po prawej stronie ekranu. Nawet dodając liczby sześciocyfrowe symulator zwraca wynik niemal błyskawicznie.
+\todo{sprawdzić wszystkie symulatory to na nowych wersjach przeglądarek}
+
+Symulator po uruchomieniu wypisuje podjęte kroki po prawej stronie ekranu, co widać na Rysunku~\ref{fig:ramin-naimi-result}. Nawet dodając liczby sześciocyfrowe symulator zwraca wynik niemal błyskawicznie.
 
 Symulator liczy rejestry i instrukcje począwszy od 1.
 
@@ -120,6 +128,7 @@ Symulator liczy rejestry i instrukcje począwszy od 1.
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/1.png}
     \caption{{\emph{URM Simulator} --- wynik obliczeń}}
+    \label{fig:ramin-naimi-result}
 \end{figure}
 
 Mimo ostrzeżeń nie odnotowano problemów z działaniem symulatora w przeglądarce Zen (działającej na bazie Firefoksa).
@@ -134,31 +143,35 @@ Kolejna propozycja to znów aplikacja webowa której autorem jest Sean McGivern 
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/2.1.png}
     \caption{{\emph{URM Evaluator} --- widok główny}}
+    \label{fig:sean-mcgivern-home}
 \end{figure}
 
 W sekcji \emph{About} \supercite{simulator-sean-mcgivern-about} brakuje informacji na temat roku powstania symulatora, ale daty zmian na GitHubie \supercite{simulator-sean-mcgivern-github} pozwalają oszacować, że były to lata 2010-2012.
 
-Tutaj interfejs użytkownika wydaje się nieco bardziej nowoczesny, warto docenić jego elastyczność, bowiem każdy z komponentów symulatora można zwinąć i rozwinąć. Okno edytora jest skalowalne poprzez przeciągnięcie kursorem myszy jego prawego dolnego rogu. Stan taśmy wyświetlany może być w formie tabeli bądź tekstowej przypominającej plik CSV o separatorze w postaci tabulatora. Responsywność strony jest zadowalająca.
+Jak widać na Rysunku~\ref{fig:sean-mcgivern-home}., tutaj interfejs użytkownika wydaje się nieco bardziej nowoczesny, warto docenić jego elastyczność, bowiem każdy z komponentów symulatora można zwinąć i rozwinąć. Okno edytora jest skalowalne poprzez przeciągnięcie kursorem myszy jego prawego dolnego rogu. Stan taśmy wyświetlany może być w formie tabeli bądź tekstowej przypominającej plik CSV o separatorze w postaci tabulatora, jak widać na Rysunku~\ref{fig:sean-mcgivern-results-plaintext}. Responsywność strony jest zadowalająca.
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/2.2.png}
     \caption{{\emph{URM Evaluator} --- wynik obliczeń}}
+    \label{fig:sean-mcgivern-results}
 \end{figure}
 
+\todo{to brzmi dziwnie i jest później powtórzone}
 Funkcjonalności tej propozycji, podobnie jak poprzedniej, nie odbiegają od standardowych funkcjonalności maszyny licznikowej. Brakuje natomiast opcji limitu wykonanych instrukcji, co może być szczególnie problematyczne przy nauce działania maszyny licznikowej oraz uniemożliwiło porównanie wydajności symulatora z innymi propozycjami.
 
 Dostępne mamy trzy programy poglądowe: dodawanie, odejmowanie oraz mnożenie.
 
-Po uruchomieniu programu klawiszem enter (brakuje przycisku pozwalającego zrobić to za pomocą myszy) w bloku "Output" wydrukowane zostały podjęte przez symulator czynności.
+Po uruchomieniu programu klawiszem enter (brakuje przycisku pozwalającego zrobić to za pomocą myszy) w bloku "Output" wydrukowane zostały podjęte przez symulator czynności, jak pokazano na Rysunku~\ref{fig:sean-mcgivern-results}.
 
 \begin{figure}[h]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/2.3.png}
     \caption{{\emph{URM Evaluator} --- wynik w formacie \emph{plain text}}}
+    \label{fig:sean-mcgivern-results-plaintext}
 \end{figure}
 
-Należy zaznaczyć, że tę propozycję symulatora trudno porównać do pozostałych na tle wydajnościowym z uwagi na odgórny limit 1000 instrukcji, co mocno obniża jego pozycję w naszym zestawieniu. Pod innymi względami jest to propozycja zadowalająca.
+Należy zaznaczyć, że tę propozycję symulatora trudno porównać do pozostałych na tle wydajnościowym z uwagi na odgórny limit 1000 instrukcji. Przy modelu tak niskopoziomowym jak maszyna licznikowa ten limit jest bardzo rygorystyczny i może uniemożliwić rzeczywiste rozwiązanie wielu problemów matematycznych.
 
 \subsection{URM w języku Python}
 
@@ -168,6 +181,7 @@ Kolejny z porównywanych symulatorów został zaimplementowany w języku Python.
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/3.1.png}
     \caption{{\emph{URM} --- widok główny}}
+    \label{fig:jingyu-yan-home}
 \end{figure}
 
 Na tle pozostałych propozycji tę wyróżnia możliwość pisania programów na maszynę licznikową z poziomu środowiska Python. Odbywa się to poprzez zaimportowanie pakietu urm, a następnie przekazanie instrukcji naszego programu do metody urm.Instructions, jak zaprezentowano na załączonym zrzucie ekranu.
@@ -178,41 +192,41 @@ Na wspomnienie zasługuje najbogatsza spośród porównywanych symulatorów bibl
 
 Następnie postępując zgodnie z dokumentacją możemy napisać funkcję w której określamy zachowanie maszyny.
 
-Ten symulator obsługuje również tryb graficzny dostępny za pośrednictwem przeglądarki internetowej po uruchomienia symulatora poleceniem urm gui. Edytor prezentuje się podobnie do trybu blokowego symulatora będącego przedmiotem pracy.
+Ten symulator obsługuje również tryb graficzny, który widać na Rysunkach~\ref{fig:jingyu-yan-home}. i \ref{fig:jingyu-yan-codeblocks}., dostępny za pośrednictwem przeglądarki internetowej po uruchomienia symulatora poleceniem urm gui. Edytor prezentuje się podobnie do trybu blokowego symulatora będącego przedmiotem pracy.
 
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/3.2.png}
     \caption{{\emph{URM} --- napisany w symulatorze program}}
+    \label{fig:jingyu-yan-codeblocks}
 \end{figure}
 
 \begin{figure}[ht!]
     \centering
     \includegraphics[width=0.5\textwidth]{simulators/3.3.png}
     \caption{{\emph{URM} --- wynik}}
+    \label{fig:jingyu-yan-results}
 \end{figure}
 
 Warto zaznaczyć, że symulator nie posiada trybu tekstowego.
+Wynik obliczeń wyświetla się w sposób widoczny na Rysunku~\ref{fig:jingyu-yan-results}.
 
 \subsection{Inne}
 
-Nie poświęcając im całym podrozdziałów warto wspomnieć następujące symulatory:
+Nie poświęcając im całych podrozdziałów warto wspomnieć następujące symulatory:
 
 \begin{itemize}
-\item \texttt{urm-sim}\supercite{urm-sim-crate, urm-sim-github} autorstwa Niklasa Mezynski, symulator napisany w języku Rust, działający z poziomu wiersza poleceń
+\item \texttt{urm-sim}\supercite{urm-sim-crate, urm-sim-github} autorstwa Niklasa Mezynski, symulator napisany w języku Rust, działający z poziomu wiersza poleceń,
+\item \texttt{urm}\supercite{urm-simulator-c-github} autorstwa Aleksy Cukovic, napisany w języku C, zarchiwizowany na GitHubie od 2024 roku,
+\item \texttt{wurm}\supercite{wurm} autor nieznany, stały limit 10 000 kroków,
+\item \texttt{urm}\supercite{urm-terence-morley} autorstwa Terence'a Morley'a napisany w języku C++.
 \end{itemize}
 
 \subsection{Porównanie z moją propozycją symulatora}
 
+Niniejszy podroździał poświęcimy na porównanie pozycji wyżej wymienionych do tej proponowanej przeze mnie.
+
 \todo{tu będzie porównanie z moim symulatorem}
-
-\newpage
-
-\section{Wprowadzenie teoretyczne}
-
-W niniejszym rozdziale powiemy o podstawowych pojęciach związanych z teorią obliczalności oraz nakreślimy różnice pomiędzy maszyną Turinga a maszynami licznikowymi. Porównamy też wybrane warianty maszyn licznikowych.
-
-\todo{dowód, że dla każdej maszyny Turinga istnieje program na maszynę licznikową symulujący jej działanie}
 
 \newpage
 
@@ -224,9 +238,9 @@ W celeach dydaktycznych jak i prezentacyjnych przygotowano bibliotekę programó
 
 \subsection{Sum}
 
-Funkcja \emph{Sum} oblicza sumę dwóch liczb. Liczby do zsumowania znajdują się w rejestrach 1. oraz 2. Suma po zakończeniu działania znajduje się w rejestrze 0.
+Funkcja \emph{Sum}, widoczna na Listingu~\ref{lst:sum-code}., oblicza sumę dwóch liczb. Liczby do zsumowania znajdują się w rejestrach 1. oraz 2. Suma po zakończeniu działania znajduje się w rejestrze 0.
 
-\begin{lstlisting}[caption=Kod liczący sumę dwóch liczb]
+\begin{lstlisting}[caption=Kod liczący sumę dwóch liczb, label={lst:sum-code}]
 0 :J(2, 3, 4)
 1 :S(1)
 2 :S(3)
@@ -236,25 +250,69 @@ Funkcja \emph{Sum} oblicza sumę dwóch liczb. Liczby do zsumowania znajdują si
 
 \subsection{Mult}
 
-Funkcja \emph{Mult} oblicza iloczyń dwóch liczb. Liczby do przemnożnia znajdują się w rejestrach 1. oraz 2. Wynikowy iloczyn znajduje się w rejestrze 0.
+Funkcja \emph{Mult}, widoczna na Listingu~\ref{lst:mult-code}., oblicza iloczyń dwóch liczb. Liczby do przemnożnia znajdują się w rejestrach 1. oraz 2. Wynikowy iloczyn znajduje się w rejestrze 0.
+
+\begin{lstlisting}[caption=Kod liczący iloczyn dwóch liczb, label={lst:mult-code}]
+J(1,3,12)
+J(2,3,11)
+T(1,3)
+S(5)
+J(2,5,11)
+Z(4)
+S(3)
+S(4)
+J(1,4,4)
+J(1,1,7)
+T(3,1)
+Z(2)
+Z(3)
+Z(4)
+Z(5)
+T(1,0)
+\end{lstlisting}
 
 \subsection{MultBySum}
 
-Funkcja \emph{MultBySum}, podobnie jak \emph{Mult} oblicza iloczyń dwóch liczb. Wykorzystuje w tym celu opisaną wyżej funkcję Sum(). Liczby do przemnożnia znajdują się w rejetrach 1. oraz 2. Wynikowy iloczyn znajduje się w rejestrze 0.
+Funkcja \emph{MultBySum}, której kod widać na Listingu~\ref{lst:mult-with-sum-code}, podobnie jak \emph{Mult} oblicza iloczyń dwóch liczb, jednak wykorzystuje w tym celu widoczną na Listingu~\ref{lst:sum-code}. funkcję Sum(). Liczby do przemnożnia znajdują się w rejetrach 1. oraz 2. Wynikowy iloczyn znajduje się w rejestrze 0.
+
+\begin{lstlisting}[caption=Kod liczący iloczyn dwóch liczb, label={lst:mult-with-sum-code}]
+kod
+\end{lstlisting}
 
 \subsection{Diff}
 
-Funkcja \emph{Div} oblicza różnicę dwóch liczb. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Wynikowy iloraz znajduje się w rejestrze 0.
+Funkcja \emph{Div}, widoczna na Listingu~\ref{lst:diff-code} oblicza różnicę dwóch liczb. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Wynikowy iloraz znajduje się w rejestrze 0.
+
+\begin{lstlisting}[caption=Kod liczący różnicę dwóch liczb, label={lst:diff-code}]
+T(1,4)
+J(3,2,14)
+J(5,4,10)
+S(5)
+J(5,4,9)
+S(5)
+S(0)
+J(0,0,5)
+Z(5)
+S(3)
+T(0,4)
+Z(0)
+J(0,0,2)
+T(4,0)
+\end{lstlisting}
 
 \subsection{Div}
 
-Funkcja \emph{Div} oblicza iloraz dwóch liczb. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Wynikowy iloraz znajduje się w rejestrze 0.
+Funkcja \emph{Div}, której kod widać na Listingu~\ref{lst:div-code}., oblicza iloraz dwóch liczb. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Wynikowy iloraz znajduje się w rejestrze 0.
+
+\begin{lstlisting}[caption=Kod liczący iloraz całkowity dwóch liczb, label={lst:div-code}]
+kod
+\end{lstlisting}
 
 \subsection{Mod2}
 
-Funkcja \emph{Mod2} oblicza wartość operatora modulo 2 dla liczby w 1. rejestrze. Wyliczona wartość znajduje się w rejestrze 0.
+Funkcja \emph{Mod2}, widoczna na Listingu~\ref{lst:mod2-code}., oblicza wartość operatora modulo 2 dla liczby w 1. rejestrze. Wyliczona wartość znajduje się w rejestrze 0.
 
-\begin{lstlisting}[caption=Program obliczający operator modulo]
+\begin{lstlisting}[caption=Program obliczający operator modulo 2 dla danej liczby, label={lst:mod2-code}]
 0 :J(1, 2, 7)
 1 :S(2)
 2 :J(1, 2, 5)
@@ -265,16 +323,32 @@ Funkcja \emph{Mod2} oblicza wartość operatora modulo 2 dla liczby w 1. rejestr
 
 \subsection{GreaterThan}
 
-Program \emph{GreaterThan} wyznacza mniejszą z liczb w rejestrach 1. i 2.
+Program \emph{GreaterThan}, widoczny na Listingu~\ref{lst:greaterthan-code}., wyznacza mniejszą z liczb w rejestrach 1. i 2.
 Jeśli mniejszą jest liczba w rejestrze 1., zwrócona zostanie wartość 1.
 Jeśli mniejszą jest liczba w rejestrze 2., zwrócona zostanie wartość 0.
 
-\begin{lstlisting}[caption=Program wyznaczający mniejszą z pary liczb]
+\begin{lstlisting}[caption=Program wyznaczający mniejszą z pary liczb, label={lst:greaterthan-code}]
 0 :J(3, 1, 4)
 1 :J(3, 2, 5)
 2 :S(3)
 3 :J(1, 1, 0)
 4 :S(0)
+\end{lstlisting}
+
+\subsection{GreatestCommonDivisor}
+
+Program \emph {GreatestCommonDivisor}, widoczny na Listingu~\ref{lst:gcd-code}., zwraca największy wspólny dzielnik liczb w rejestrach 1. i 2.
+
+\begin{lstlisting}[caption=Program wyznaczający NWD dwóch liczb, label={lst:gcd-code}]
+ljsd;flkasjdf;asdf
+\end{lstlisting}
+
+\subsection{IsPrime}
+
+Program \emph {IsPrime}, którego kod widać na Listingu~\ref{lst:isprime-code}., mówi nam czy liczba w rejestrze 1. jest liczbą pierwszą.
+
+\begin{lstlisting}[caption=Program określający czy liczba w rejestrze 1. jest liczbą pierwszą, label={lst:isprime-code}]
+kajsd;flajsd;fasdfa;lksdjfa;sldkfas;dlf
 \end{lstlisting}
 
 \newpage
