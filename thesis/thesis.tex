@@ -275,13 +275,13 @@ T(1,0)
 
 Funkcja \emph{MultBySum}, której kod widać na Listingu~\ref{lst:mult-with-sum-code}, podobnie jak \emph{Mult} oblicza iloczyń dwóch liczb, jednak wykorzystuje w tym celu widoczną na Listingu~\ref{lst:sum-code}. funkcję Sum(). Liczby do przemnożnia znajdują się w rejetrach 1. oraz 2. Wynikowy iloczyn znajduje się w rejestrze 0.
 
-\begin{lstlisting}[caption=Kod liczący iloczyn dwóch liczb, label={lst:mult-with-sum-code}]
+\begin{lstlisting}[caption=Kod liczący iloczyn dwóch liczb przy użyciu funkcji Sum, label={lst:mult-with-sum-code}]
 kod
 \end{lstlisting}
 
 \subsection{Diff}
 
-Funkcja \emph{Div}, widoczna na Listingu~\ref{lst:diff-code} oblicza różnicę dwóch liczb. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Wynikowy iloraz znajduje się w rejestrze 0.
+Funkcja \emph{Diff}, widoczna na Listingu~\ref{lst:diff-code} oblicza różnicę dwóch liczb. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Różnica znajduje się w rejestrze 0.
 
 \begin{lstlisting}[caption=Kod liczący różnicę dwóch liczb, label={lst:diff-code}]
 T(1,4)
@@ -298,6 +298,18 @@ T(0,4)
 Z(0)
 J(0,0,2)
 T(4,0)
+\end{lstlisting}
+
+\subsection{DiffP}
+
+Funkcja \emph{DiffP}, widoczna na Listingu~\ref{lst:diffp-code} oblicza różnicę dwóch liczb przy użyciu poprzednika. Dzielna i dzielnik znajdują się odpowiednio w rejestrze 1. oraz 2. Różnica znajduje się w rejestrze 0.
+
+\begin{lstlisting}[caption=Kod liczący różnicę dwóch liczb przy użyciu poprzednika, label={lst:diffp-code}]
+J(2,3,4)
+P(1)
+P(2)
+J(0,0,0)
+T(1, 0)
 \end{lstlisting}
 
 \subsection{Div}

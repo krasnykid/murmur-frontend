@@ -12,8 +12,9 @@
 \contentsline {subsection}{\numberline {4.2}Mult}{11}{subsection.4.2}%
 \contentsline {subsection}{\numberline {4.3}MultBySum}{12}{subsection.4.3}%
 \contentsline {subsection}{\numberline {4.4}Diff}{12}{subsection.4.4}%
-\contentsline {subsection}{\numberline {4.5}Div}{13}{subsection.4.5}%
-\contentsline {subsection}{\numberline {4.6}Mod2}{13}{subsection.4.6}%
-\contentsline {subsection}{\numberline {4.7}GreaterThan}{13}{subsection.4.7}%
-\contentsline {subsection}{\numberline {4.8}GreatestCommonDivisor}{14}{subsection.4.8}%
-\contentsline {subsection}{\numberline {4.9}IsPrime}{14}{subsection.4.9}%
+\contentsline {subsection}{\numberline {4.5}DiffP}{13}{subsection.4.5}%
+\contentsline {subsection}{\numberline {4.6}Div}{13}{subsection.4.6}%
+\contentsline {subsection}{\numberline {4.7}Mod2}{13}{subsection.4.7}%
+\contentsline {subsection}{\numberline {4.8}GreaterThan}{14}{subsection.4.8}%
+\contentsline {subsection}{\numberline {4.9}GreatestCommonDivisor}{14}{subsection.4.9}%
+\contentsline {subsection}{\numberline {4.10}IsPrime}{14}{subsection.4.10}%

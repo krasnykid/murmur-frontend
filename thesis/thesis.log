@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.11.4)  1 DEC 2025 17:10
+This is pdfTeX, Version 3.141592653-2.6-1.40.25 (TeX Live 2023) (preloaded format=pdflatex 2025.11.4)  2 DEC 2025 16:17
 entering extended mode
  restricted \write18 enabled.
  %&-line parsing enabled.
@@ -1006,13 +1006,13 @@ File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
 LaTeX Warning: Citation 'simulator-ramin-naimi' on page 5 undefined on input li
 ne 104.
 
-<images//simulators/2.png, id=126, 623.32875pt x 577.40718pt>
+<images//simulators/2.png, id=131, 623.32875pt x 577.40718pt>
 File: images//simulators/2.png Graphic file (type png)
 <use images//simulators/2.png>
 Package pdftex.def Info: images//simulators/2.png  used on input line 108.
 (pdftex.def)             Requested size: 195.0pt x 180.63313pt.
 [5 <./images//simulators/2.png>]
-<images//simulators/1.png, id=145, 436.63126pt x 447.17062pt>
+<images//simulators/1.png, id=150, 436.63126pt x 447.17062pt>
 File: images//simulators/1.png Graphic file (type png)
 <use images//simulators/1.png>
 Package pdftex.def Info: images//simulators/1.png  used on input line 129.
@@ -1028,7 +1028,7 @@ Overfull \hbox (126.18527pt too wide) in paragraph at lines 140--141
 rem jest Sean McGivern$[]$.
  []
 
-<images//simulators/2.1.png, id=153, 804.00375pt x 578.16pt>
+<images//simulators/2.1.png, id=158, 804.00375pt x 578.16pt>
 File: images//simulators/2.1.png Graphic file (type png)
 <use images//simulators/2.1.png>
 Package pdftex.def Info: images//simulators/2.1.png  used on input line 144.
@@ -1046,7 +1046,7 @@ Overfull \hbox (26.46265pt too wide) in paragraph at lines 149--150
 \T1/lmr/m/n/12 roku po-wsta-nia sy-mu-la-tora, ale daty zmian na GitHubie$[]$
  []
 
-<images//simulators/2.2.png, id=156, 837.1275pt x 334.24875pt>
+<images//simulators/2.2.png, id=161, 837.1275pt x 334.24875pt>
 File: images//simulators/2.2.png Graphic file (type png)
 <use images//simulators/2.2.png>
 Package pdftex.def Info: images//simulators/2.2.png  used on input line 155.
@@ -1055,7 +1055,7 @@ Package pdftex.def Info: images//simulators/2.2.png  used on input line 155.
 LaTeX Warning: `h' float specifier changed to `ht'.
 
 [7 <./images//simulators/2.1.png>]
-<images//simulators/2.3.png, id=168, 813.0375pt x 578.16pt>
+<images//simulators/2.3.png, id=173, 813.0375pt x 578.16pt>
 File: images//simulators/2.3.png Graphic file (type png)
 <use images//simulators/2.3.png>
 Package pdftex.def Info: images//simulators/2.3.png  used on input line 169.
@@ -1072,18 +1072,18 @@ put line 178.
 
 LaTeX Warning: Citation 'pip' on page 8 undefined on input line 178.
 
-<images//simulators/3.1.png, id=169, 793.46437pt x 578.16pt>
+<images//simulators/3.1.png, id=174, 793.46437pt x 578.16pt>
 File: images//simulators/3.1.png Graphic file (type png)
 <use images//simulators/3.1.png>
 Package pdftex.def Info: images//simulators/3.1.png  used on input line 182.
 (pdftex.def)             Requested size: 195.0pt x 142.08713pt.
 [8 <./images//simulators/2.2.png> <./images//simulators/2.3.png>]
-<images//simulators/3.2.png, id=179, 814.54312pt x 578.16pt>
+<images//simulators/3.2.png, id=184, 814.54312pt x 578.16pt>
 File: images//simulators/3.2.png Graphic file (type png)
 <use images//simulators/3.2.png>
 Package pdftex.def Info: images//simulators/3.2.png  used on input line 199.
 (pdftex.def)             Requested size: 195.0pt x 138.40836pt.
-<images//simulators/3.3.png, id=180, 819.06pt x 578.16pt>
+<images//simulators/3.3.png, id=185, 819.06pt x 578.16pt>
 File: images//simulators/3.3.png Graphic file (type png)
 <use images//simulators/3.3.png>
 Package pdftex.def Info: images//simulators/3.3.png  used on input line 206.
@@ -1111,14 +1111,14 @@ LaTeX Warning: Citation 'urm-terence-morley' on page 10 undefined on input line
 [10 <./images//simulators/3.2.png> <./images//simulators/3.3.png>] [11]
 [12] [13] [14]
 
-LaTeX Warning: Empty bibliography on input line 356.
+LaTeX Warning: Empty bibliography on input line 368.
 
 (./thesis.aux)
 
 LaTeX Warning: There were undefined references.
 
 Package rerunfilecheck Info: File `thesis.out' has not changed.
-(rerunfilecheck)             Checksum: 535ACC7BAD873FC6BEF407BC62B56B91;2471.
+(rerunfilecheck)             Checksum: 524B8C5C4BE40831B60DAB8D1C25F9E9;2555.
 
 Package biblatex Warning: Please (re)run Biber on the file:
 (biblatex)                thesis
@@ -1129,10 +1129,10 @@ Package logreq Info: Writing requests to 'thesis.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 30667 strings out of 478052
- 581460 string characters out of 5841774
- 1892388 words of memory out of 6000000
- 50184 multiletter control sequences out of 15000+600000
+ 30676 strings out of 478052
+ 581587 string characters out of 5841774
+ 1899388 words of memory out of 6000000
+ 50186 multiletter control sequences out of 15000+600000
  580766 words of font info for 74 fonts, out of 8000000 for 9000
  34 hyphenation exceptions out of 8191
  99i,9n,94p,716b,2049s stack positions out of 10000i,1000n,20000p,200000b,200000s
@@ -1148,10 +1148,10 @@ ic/lm/lmr12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmr17.pfb>
 ve/texmf-dist/fonts/type1/public/lm/lmr8.pfb></usr/share/texlive/texmf-dist/fon
 ts/type1/public/lm/lmri12.pfb></usr/share/texlive/texmf-dist/fonts/type1/public
 /lm/lmtt10.pfb></usr/share/texlive/texmf-dist/fonts/type1/public/lm/lmtt12.pfb>
-Output written on thesis.pdf (14 pages, 2996885 bytes).
+Output written on thesis.pdf (14 pages, 2998077 bytes).
 PDF statistics:
- 364 PDF objects out of 1000 (max. 8388607)
- 306 compressed objects within 4 object streams
- 114 named destinations out of 1000 (max. 500000)
- 197 words of extra memory for PDF output out of 10000 (max. 10000000)
+ 378 PDF objects out of 1000 (max. 8388607)
+ 320 compressed objects within 4 object streams
+ 121 named destinations out of 1000 (max. 500000)
+ 205 words of extra memory for PDF output out of 10000 (max. 10000000)
 
