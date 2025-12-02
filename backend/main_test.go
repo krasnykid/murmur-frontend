@@ -10,7 +10,20 @@ import (
 
 // to add:
 // - init index tests
+// - step limit tests
 // - custom functions tests
+func TestTemplate(t *testing.T) {
+	ctx := zerolog.New(io.Discard).WithContext(context.Background())
+	limit := 100
+	initIndex := 0
+
+	var program []Instruction
+
+	results, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+
+	_ = results
+	_ = err
+}
 
 // executes without any instructions, should be a successful run with no error
 func TestDryRun(t *testing.T) {
@@ -62,6 +75,26 @@ func TestPredecessor(t *testing.T) {
 
 	if results != -1 || err != nil {
 		t.Errorf("should return -1")
+	}
+}
+
+// should return 0 after running successor and predecessor
+func TestSuccessorAndPredecessor(t *testing.T) {
+	ctx := zerolog.New(io.Discard).WithContext(context.Background())
+	limit := 100
+	initIndex := 0
+
+	var program []Instruction
+
+	program = append(program,
+		Instruction{"S", 0, 0, 0},
+		Instruction{"P", 0, 0, 0},
+	)
+
+	results, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+
+	if results != 0 || err != nil {
+		t.Errorf("should return 0 after S(0) and P(0)")
 	}
 }
 
