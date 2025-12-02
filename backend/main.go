@@ -22,7 +22,7 @@ type URMState struct {
 // TODO: replace Reg1, Reg2 and Label with array?
 // primitive instruction
 type Instruction struct {
-	Op    string // primitive label, so S, Z, C, J
+	Op    string // primitive label, so S, P, Z, C, J
 	Reg1  int
 	Reg2  int
 	Label int // target line for jumps
@@ -46,7 +46,7 @@ type RunResponse struct {
 }
 
 // regex for parsing basic instructions: S(1), C(1,2), J(1,2,3)
-var basicOperationRegex = regexp.MustCompile(`([SZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
+var basicOperationRegex = regexp.MustCompile(`([SPZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
 
 // regex for function calls: MYFUNC(0, 1)
 var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
@@ -192,6 +192,9 @@ func Execute(program []Instruction, maxSteps int, initIndex int, initRegs map[in
 		case "S":
 			regs[inst.Reg1]++
 			pc++
+		case "P":
+			regs[inst.Reg1]--
+			pc++
 		case "Z":
 			regs[inst.Reg1] = 0
 			pc++
@@ -219,7 +222,6 @@ func handler(w http.ResponseWriter, r *http.Request, logger zerolog.Logger) {
 		return
 	}
 
-	logger.Debug().Msg("handler here")
 	var req RunRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
 		logger.Debug().Msg(err.Error())
