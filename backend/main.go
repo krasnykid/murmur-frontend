@@ -51,7 +51,7 @@ type RunResponse struct {
 }
 
 // regex for parsing basic instructions: S(1), C(1,2), J(1,2,3)
-var basicOperationRegex = regexp.MustCompile(`([SPZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
+var basicOperationRegex = regexp.MustCompile(`([spztjSPZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
 
 // regex for function calls: MYFUNC(0, 1)
 var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
@@ -136,7 +136,7 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 
 // convert regex result into Instruction type object
 func parseStandardOp(matches []string) (Instruction, error) {
-	op := matches[1]
+	op := strings.ToUpper(matches[1])
 	r1, _ := strconv.Atoi(matches[2])
 	r2 := 0
 	lbl := 0
@@ -162,17 +162,13 @@ func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex
 
 	logger.Debug().Int("maxSteps", maxSteps).Msg("")
 	logger.Debug().Int("initialIndex", initIndex).Msg("")
-	fmt.Println(initRegs)
 
 	// dynamically controls the register array
 	ensureCap := func(idx int) {
 		if idx >= len(regs) {
 			// Grow to at least idx + 1, or double current size (whichever is bigger)
 			reqCap := idx + 1
-			newCap := len(regs) * 2
-			if reqCap > newCap {
-				newCap = reqCap
-			}
+			newCap := max(reqCap, len(regs)*2)
 			newRegs := make([]int, newCap)
 			copy(newRegs, regs)
 			regs = newRegs
