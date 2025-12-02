@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"io"
 	"testing"
 
@@ -37,6 +38,30 @@ func TestDryRun(t *testing.T) {
 
 	if err != nil {
 		t.Errorf("should run without error")
+	}
+}
+
+// should stop at step 10
+func TestStepLimit(t *testing.T) {
+	ctx := zerolog.New(io.Discard).WithContext(context.Background())
+	limit := 10
+	initIndex := 0
+
+	var program []Instruction
+	program = append(program,
+		Instruction{"J", 0, 0, 0}, // Infinite loop: jump to address 0
+	)
+
+	_, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+
+	if err == nil {
+		t.Errorf("expected step limit error, got nil")
+		return
+	}
+
+	expectedError := fmt.Sprintf("step limit (%d) exceeded", limit)
+	if err.Error() != expectedError {
+		t.Errorf("expected error %q, got %q", expectedError, err.Error())
 	}
 }
 
