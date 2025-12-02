@@ -1,6 +1,7 @@
 package main
 
 import (
+	"context"
 	"encoding/json"
 	"fmt"
 	"net/http"
@@ -12,7 +13,11 @@ import (
 	"strings"
 
 	"github.com/rs/zerolog"
+	"github.com/rs/zerolog/log"
 )
+
+// for zerolog logger
+type contextKey string
 
 type URMState struct {
 	Registers []int // current register values
@@ -50,6 +55,8 @@ var basicOperationRegex = regexp.MustCompile(`([SPZTJ])\s*\(\s*(\d+)(?:,\s*(\d+)
 
 // regex for function calls: MYFUNC(0, 1)
 var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
+
+const loggerKey contextKey = "logger"
 
 // translates saved functions into primitives
 func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, error) {
@@ -145,7 +152,9 @@ func parseStandardOp(matches []string) (Instruction, error) {
 }
 
 // main execution function
-func Execute(program []Instruction, maxSteps int, initIndex int, initRegs map[int]int, logger zerolog.Logger) (int, []int, []string, error) {
+func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex int, initRegs map[int]int) (int, []int, []string, error) {
+	logger := zerolog.Ctx(ctx)
+
 	regs := make([]int, 20) // start with 20 registers, grow as needed
 	pc := 0
 	steps := 0
@@ -215,7 +224,9 @@ func Execute(program []Instruction, maxSteps int, initIndex int, initRegs map[in
 }
 
 // main http handler
-func handler(w http.ResponseWriter, r *http.Request, logger zerolog.Logger) {
+func handler(w http.ResponseWriter, r *http.Request) {
+	logger := zerolog.Ctx(r.Context())
+
 	w.Header().Set("Access-Control-Allow-Origin", "*")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 	if r.Method == "OPTIONS" {
@@ -237,7 +248,7 @@ func handler(w http.ResponseWriter, r *http.Request, logger zerolog.Logger) {
 	}
 
 	// pass InitRegs to Execute
-	res, finalRegs, logs, err := Execute(program, req.MaxSteps, req.InitOpIndex, req.InitRegs, logger)
+	res, finalRegs, logs, err := Execute(r.Context(), program, req.MaxSteps, req.InitOpIndex, req.InitRegs)
 
 	resp := RunResponse{
 		Result:    res,
@@ -250,6 +261,21 @@ func handler(w http.ResponseWriter, r *http.Request, logger zerolog.Logger) {
 	}
 
 	json.NewEncoder(w).Encode(resp)
+}
+
+// injects logger into request context
+func loggingMiddleware(next http.HandlerFunc) http.HandlerFunc {
+	return func(w http.ResponseWriter, r *http.Request) {
+		logger := log.With().
+			// Str("method", r.Method).
+			// Str("path", r.URL.Path).
+			// Str("remote_addr", r.RemoteAddr).
+			Logger()
+
+		// inject into context
+		ctx := logger.WithContext(r.Context())
+		next(w, r.WithContext(ctx))
+	}
 }
 
 // opens URL in default browser
@@ -281,24 +307,22 @@ func main() {
 			return strings.ToUpper(fmt.Sprintf("%s", i))
 		},
 	}
-	logger := zerolog.New(output).With().Timestamp().Logger()
+	log.Logger = zerolog.New(output).With().Timestamp().Logger()
 
-	// setup frontend
+	// setup routes
 	http.Handle("/", http.FileServer(http.Dir("../frontend/")))
-	http.HandleFunc("/api/run", func(w http.ResponseWriter, r *http.Request) {
-		handler(w, r, logger)
-	})
+	http.HandleFunc("/api/run", loggingMiddleware(handler))
 
 	// port to run frontend on
 	port := ":8080"
 	address := "http://localhost" + port
 
-	logger.Info().Msg("URM Simulator")
-	logger.Info().Msg("Starting at " + address)
+	log.Info().Msg("URM Simulator")
+	log.Info().Msg("Starting at " + address)
 
 	// open URL in default browser
 	openBrowser(address)
 
 	// serve frontend
-	logger.Fatal().Err(http.ListenAndServe(port, nil)).Msg("server exited")
+	log.Fatal().Err(http.ListenAndServe(port, nil)).Msg("server exited")
 }
