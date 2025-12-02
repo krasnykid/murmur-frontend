@@ -50,6 +50,16 @@ type RunResponse struct {
 	Error     string   `json:"error,omitempty"`
 }
 
+type LibraryEntry struct {
+	Name string `json:"name"`
+	Code string `json:"code"`
+}
+
+type LibraryResponse struct {
+	Data  []LibraryEntry `json:"data"`
+	Count int            `json:"count"`
+}
+
 // regex for parsing basic instructions: S(1), C(1,2), J(1,2,3)
 var basicOperationRegex = regexp.MustCompile(`([spztjSPZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
 
@@ -57,6 +67,21 @@ var basicOperationRegex = regexp.MustCompile(`([spztjSPZTJ])\s*\(\s*(\d+)(?:,\s*
 var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
 
 const loggerKey contextKey = "logger"
+
+var library = []LibraryEntry{
+	LibraryEntry{
+		Name: "Add",
+		Code: `J(2, 3, 4)
+		S(1)
+		S(3)
+		J(1, 1, 0)
+		T(1, 0)`,
+	},
+	LibraryEntry{
+		Name: "Subtract",
+		Code: "gowno",
+	},
+}
 
 // translates saved functions into primitives
 func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, error) {
@@ -219,8 +244,8 @@ func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex
 	return regs[0], regs, logs, nil
 }
 
-// main http handler
-func handler(w http.ResponseWriter, r *http.Request) {
+// main http runHandler
+func runHandler(w http.ResponseWriter, r *http.Request) {
 	logger := zerolog.Ctx(r.Context())
 
 	w.Header().Set("Access-Control-Allow-Origin", "*")
@@ -256,6 +281,36 @@ func handler(w http.ResponseWriter, r *http.Request) {
 		resp.Error = err.Error()
 	}
 
+	json.NewEncoder(w).Encode(resp)
+}
+
+func libraryHandler(w http.ResponseWriter, r *http.Request) {
+	logger := zerolog.Ctx(r.Context())
+
+	w.Header().Set("Access-Control-Allow-Origin", "*")
+	w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
+	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
+	w.Header().Set("Content-Type", "application/json")
+
+	if r.Method == http.MethodOptions {
+		w.WriteHeader(http.StatusNoContent)
+		return
+	}
+
+	if r.Method != http.MethodGet {
+		logger.Warn().Str("method", r.Method).Msg("Method not allowed")
+		w.WriteHeader(http.StatusMethodNotAllowed)
+		return
+	}
+
+	resp := LibraryResponse{
+		Data:  library,
+		Count: len(library),
+	}
+
+	logger.Info().Int("count", len(library)).Msg("Library entries retrieved")
+
+	w.WriteHeader(http.StatusOK)
 	json.NewEncoder(w).Encode(resp)
 }
 
@@ -307,7 +362,8 @@ func main() {
 
 	// setup routes
 	http.Handle("/", http.FileServer(http.Dir("../frontend/")))
-	http.HandleFunc("/api/run", loggingMiddleware(handler))
+	http.HandleFunc("/api/run", loggingMiddleware(runHandler))
+	http.HandleFunc("/api/library", loggingMiddleware(libraryHandler))
 
 	// port to run frontend on
 	port := ":8080"
