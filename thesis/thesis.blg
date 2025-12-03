@@ -1,5 +1,0 @@
-[0] Config.pm:308> INFO - This is Biber 2.20
-[1] Config.pm:311> INFO - Logfile is 'thesis.blg'
-[134] biber:340> INFO - === Mon Dec  1, 2025, 16:26:17
-[159] Utils.pm:410> ERROR - thesis.bcf is malformed, last biblatex run probably failed. Deleted thesis.bbl
-[159] Biber.pm:136> INFO - ERRORS: 1
