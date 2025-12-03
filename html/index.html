@@ -5,8 +5,16 @@
         <meta name="viewport" content="width=device-width, initial-scale=1.0" />
         <title>URM Simulator</title>
 
+        <!-- CodeMirror core CSS -->
+        <link
+            rel="stylesheet"
+            href="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.css"
+        />
+
+        <!-- CodeMirror JS -->
+        <script src="https://cdnjs.cloudflare.com/ajax/libs/codemirror/5.65.13/codemirror.min.js"></script>
+
         <style>
-            /* BASIC RESET */
             * {
                 margin: 0;
                 padding: 0;
@@ -22,9 +30,9 @@
             }
 
             .header {
-                padding: 10px;
+                padding: 16px;
                 border: 1px solid #000;
-                margin-bottom: 10px;
+                margin-bottom: 16px;
             }
 
             .header h1 {
@@ -39,30 +47,30 @@
                 display: flex;
                 flex-direction: column;
                 height: 100vh; /* full viewport height */
-                padding: 10px;
+                padding: 16px;
             }
 
             .grid {
                 display: grid;
                 grid-template-columns: repeat(3, 1fr);
-                gap: 10px;
+                gap: 16px;
 
-                flex: 1; /* take remaining space */
+                flex: 1;
                 overflow: hidden;
             }
 
             .card {
                 border: 1px solid #000;
-                padding: 10px;
+                padding: 16px;
                 display: flex;
                 flex-direction: column;
-                overflow: auto; /* internal scroll */
+                overflow: auto;
             }
 
             .card-header {
-                margin-bottom: 10px;
+                margin-bottom: 16px;
                 border-bottom: 1px solid #000;
-                padding-bottom: 5px;
+                padding-bottom: 8px;
             }
 
             label {
@@ -71,14 +79,26 @@
                 font-weight: bold;
             }
 
-            textarea,
             input,
             select {
+                width: 100%;
+                padding: 6px;
+                border: 1px solid #000;
+                font-family: monospace;
+                margin-bottom: 8px;
+            }
+
+            textarea {
                 resize: vertical;
                 width: 100%;
                 padding: 6px;
                 border: 1px solid #000;
                 font-family: monospace;
+                margin-bottom: 8px;
+            }
+
+            .CodeMirror {
+                border: 1px solid #000;
                 margin-bottom: 8px;
             }
 
@@ -95,11 +115,13 @@
                 background: none;
             }
 
+            .form-group {
+            }
+
             .btn-group {
                 display: grid;
                 grid-template-columns: 1fr 1fr;
-                gap: 6px;
-                margin-top: 10px;
+                gap: 8px;
             }
 
             .function-item,
@@ -135,8 +157,8 @@
     <body>
         <div class="main-container">
             <div class="header">
-                <h1>URM Simulator</h1>
-                <p>Unlimited Register Machine - Interactive Environment</p>
+                <h1>mURMur</h1>
+                <p>Tomasz Misiak, 2025</p>
             </div>
 
             <div class="grid">
@@ -154,10 +176,6 @@ Z(0)
 GET_THREE(0)
 S(0)</textarea
                         >
-                        <div>
-                            Supported operations: S(n), P(n), Z(n), C(m,n),
-                            J(m,n,label)
-                        </div>
                     </div>
 
                     <div class="input-row">
@@ -188,7 +206,6 @@ S(0)</textarea
                             id="initRegs"
                             placeholder="e.g., 1:5, 2:10, 3:15"
                         />
-                        <div>Format: index:value, separated by commas</div>
                     </div>
 
                     <div class="btn-group">
@@ -209,6 +226,7 @@ S(0)</textarea
                     <div id="funcList"></div>
                 </div>
 
+                <!-- Results Card -->
                 <div class="card">
                     <div class="card-header">
                         <h2 class="card-title" style="display: inline-block">
@@ -239,12 +257,20 @@ S(0)</textarea
                     </div>
                 </div>
             </div>
-
-            <!-- Output Card -->
         </div>
 
-        <!-- Original JavaScript (unchanged) -->
         <script>
+            const editor = CodeMirror.fromTextArea(
+                document.getElementById("mainCode"),
+                {
+                    lineNumbers: true,
+                    bracketMatching: true,
+                    mode: "text/plain",
+                    lineWrapping: true,
+                    viewportMargin: Infinity,
+                },
+            );
+
             const savedFunctions = {
                 GET_THREE: "S(0)\nS(0)\nS(0)",
             };
@@ -280,7 +306,7 @@ S(0)</textarea
             }
 
             function saveAsFunction() {
-                const code = document.getElementById("mainCode").value.trim();
+                const code = editor.getValue().trim();
                 if (!code) return alert("Enter program code first");
 
                 const name = prompt("Enter function name:");
@@ -291,7 +317,7 @@ S(0)</textarea
             }
 
             async function runProgram() {
-                const code = document.getElementById("mainCode").value;
+                const code = editor.getValue();
                 const maxSteps = parseInt(
                     document.getElementById("stepLimit").value,
                 );
