@@ -22,7 +22,7 @@ interface URMExecutionPayload {
     initOpIndex: number;
 }
 
-import { ref, onMounted } from "vue";
+import { ref } from "vue";
 
 const initialSavedFunctions: URMFunctionLibrary = {
     GET_THREE: "S(0)\nS(0)\nS(0)",
@@ -198,7 +198,7 @@ function exportResults(): void {
     <div class="min-h-screen p-4 font-sans flex flex-col">
         <header class="p-4 border border-black mb-4">
             <h1 class="text-xl font-bold">mURMur</h1>
-            <p class="text-base">Tomasz Misiak, 2025</p>
+            <p class="text-base">unlimited register machine</p>
         </header>
 
         <div

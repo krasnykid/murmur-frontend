@@ -13,5 +13,10 @@ export default defineConfig({
 
   vite: {
     plugins: [tailwindcss()],
+    server: {
+      proxy: {
+        "/api/run": "http://localhost:8080",
+      },
+    },
   },
 });
