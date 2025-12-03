@@ -361,7 +361,7 @@ func main() {
 	log.Logger = zerolog.New(output).With().Timestamp().Logger()
 
 	// setup routes
-	http.Handle("/", http.FileServer(http.Dir("../frontend/")))
+	http.Handle("/", http.FileServer(http.Dir("../html/")))
 	http.HandleFunc("/api/run", loggingMiddleware(runHandler))
 	http.HandleFunc("/api/library", loggingMiddleware(libraryHandler))
 

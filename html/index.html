@@ -1,0 +1,381 @@
+<!doctype html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>URM Simulator</title>
+
+        <style>
+            /* BASIC RESET */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+
+            html,
+            body {
+                margin: 0;
+                padding: 0;
+                height: 100%;
+                font-family: sans-serif;
+            }
+
+            .header {
+                padding: 10px;
+                border: 1px solid #000;
+                margin-bottom: 10px;
+            }
+
+            .header h1 {
+                font-size: 1.5rem;
+            }
+
+            .header p {
+                font-size: 1rem;
+            }
+
+            .main-container {
+                display: flex;
+                flex-direction: column;
+                height: 100vh; /* full viewport height */
+                padding: 10px;
+            }
+
+            .grid {
+                display: grid;
+                grid-template-columns: repeat(3, 1fr);
+                gap: 10px;
+
+                flex: 1; /* take remaining space */
+                overflow: hidden;
+            }
+
+            .card {
+                border: 1px solid #000;
+                padding: 10px;
+                display: flex;
+                flex-direction: column;
+                overflow: auto; /* internal scroll */
+            }
+
+            .card-header {
+                margin-bottom: 10px;
+                border-bottom: 1px solid #000;
+                padding-bottom: 5px;
+            }
+
+            label {
+                display: block;
+                margin-bottom: 4px;
+                font-weight: bold;
+            }
+
+            textarea,
+            input,
+            select {
+                resize: vertical;
+                width: 100%;
+                padding: 6px;
+                border: 1px solid #000;
+                font-family: monospace;
+                margin-bottom: 8px;
+            }
+
+            .input-row {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 10px;
+            }
+
+            button {
+                padding: 6px;
+                width: 100%;
+                border: 1px solid #000;
+                background: none;
+            }
+
+            .btn-group {
+                display: grid;
+                grid-template-columns: 1fr 1fr;
+                gap: 6px;
+                margin-top: 10px;
+            }
+
+            .function-item,
+            .status,
+            .result-item,
+            pre {
+                border: 1px solid #000;
+                padding: 6px;
+                margin-bottom: 8px;
+            }
+
+            .result-display {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+                gap: 10px;
+                margin-bottom: 10px;
+            }
+
+            .quick-actions {
+                display: grid;
+                grid-template-columns: repeat(auto-fit, minmax(100px, 1fr));
+                gap: 6px;
+            }
+
+            .empty-state {
+                font-style: italic;
+                padding: 10px;
+                border: 1px solid #000;
+            }
+        </style>
+    </head>
+
+    <body>
+        <div class="main-container">
+            <div class="header">
+                <h1>URM Simulator</h1>
+                <p>Unlimited Register Machine - Interactive Environment</p>
+            </div>
+
+            <div class="grid">
+                <!-- Main Program Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" style="display: inline-block">
+                            Main Program
+                        </h2>
+                    </div>
+
+                    <div class="form-group">
+                        <textarea id="mainCode" rows="8">
+Z(0)
+GET_THREE(0)
+S(0)</textarea
+                        >
+                        <div>
+                            Supported operations: S(n), P(n), Z(n), C(m,n),
+                            J(m,n,label)
+                        </div>
+                    </div>
+
+                    <div class="input-row">
+                        <div class="form-group">
+                            <label>Step Limit</label>
+                            <input
+                                type="number"
+                                id="stepLimit"
+                                value="1000"
+                                min="1"
+                                max="100000"
+                            />
+                        </div>
+
+                        <div class="form-group">
+                            <label>Initial Operation Index</label>
+                            <select id="initialOperation">
+                                <option value="0">0</option>
+                                <option value="1" selected>1</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label>Initial Registers</label>
+                        <input
+                            type="text"
+                            id="initRegs"
+                            placeholder="e.g., 1:5, 2:10, 3:15"
+                        />
+                        <div>Format: index:value, separated by commas</div>
+                    </div>
+
+                    <div class="btn-group">
+                        <button onclick="runProgram()">Run Simulation</button>
+                        <button onclick="saveAsFunction()">
+                            Save as Function
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Function Definition Card -->
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" style="display: inline-block">
+                            Function Library
+                        </h2>
+                    </div>
+                    <div id="funcList"></div>
+                </div>
+
+                <div class="card">
+                    <div class="card-header">
+                        <h2 class="card-title" style="display: inline-block">
+                            Execution Results
+                        </h2>
+                    </div>
+
+                    <div id="status" class="status">Ready to execute</div>
+
+                    <div class="result-display">
+                        <div class="result-item">
+                            <div>Register 0 (Result)</div>
+                            <div id="resVal">-</div>
+                        </div>
+                        <div class="result-item">
+                            <div>Total Steps</div>
+                            <div id="stepCount">-</div>
+                        </div>
+                    </div>
+
+                    <label>Register State</label>
+                    <pre id="regOutput">No execution yet</pre>
+
+                    <div class="quick-actions">
+                        <button onclick="clearRegisters()">Clear</button>
+                        <button onclick="copyRegisters()">Copy</button>
+                        <button onclick="exportResults()">Export</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Output Card -->
+        </div>
+
+        <!-- Original JavaScript (unchanged) -->
+        <script>
+            const savedFunctions = {
+                GET_THREE: "S(0)\nS(0)\nS(0)",
+            };
+
+            let lastResult = null;
+
+            function renderFunctions() {
+                const list = document.getElementById("funcList");
+                const entries = Object.entries(savedFunctions);
+
+                if (entries.length === 0) {
+                    list.innerHTML =
+                        '<div class="empty-state">No functions saved yet</div>';
+                    return;
+                }
+
+                list.innerHTML = entries
+                    .map(
+                        ([name, code]) => `
+                    <div class="function-item">
+                        <div>${escapeHtml(name)}</div>
+                        <div>${escapeHtml(code.replace(/\n/g, " "))}</div>
+                    </div>
+                `,
+                    )
+                    .join("");
+            }
+
+            function escapeHtml(text) {
+                const div = document.createElement("div");
+                div.textContent = text;
+                return div.innerHTML;
+            }
+
+            function saveAsFunction() {
+                const code = document.getElementById("mainCode").value.trim();
+                if (!code) return alert("Enter program code first");
+
+                const name = prompt("Enter function name:");
+                if (!name) return;
+
+                savedFunctions[name.trim()] = code;
+                renderFunctions();
+            }
+
+            async function runProgram() {
+                const code = document.getElementById("mainCode").value;
+                const maxSteps = parseInt(
+                    document.getElementById("stepLimit").value,
+                );
+                const initOpIndex = parseInt(
+                    document.getElementById("initialOperation").value,
+                );
+                const initRegsRaw = document.getElementById("initRegs").value;
+
+                const initRegs = {};
+                if (initRegsRaw.trim() !== "") {
+                    const pairs = initRegsRaw.split(",");
+                    for (let p of pairs) {
+                        const [k, v] = p.split(":");
+                        if (k && v)
+                            initRegs[parseInt(k.trim())] = parseInt(v.trim());
+                    }
+                }
+
+                document.getElementById("status").textContent = "Executing...";
+
+                try {
+                    const res = await fetch("/api/run", {
+                        method: "POST",
+                        headers: { "Content-Type": "application/json" },
+                        body: JSON.stringify({
+                            code,
+                            functions: savedFunctions,
+                            maxSteps,
+                            initRegs,
+                            initOpIndex,
+                        }),
+                    });
+
+                    const data = await res.json();
+
+                    if (data.error) {
+                        document.getElementById("status").textContent =
+                            "Error: " + data.error;
+                    } else {
+                        document.getElementById("status").textContent =
+                            "Completed successfully!";
+                        document.getElementById("resVal").textContent =
+                            data.result;
+                        document.getElementById("stepCount").textContent =
+                            data.steps || maxSteps;
+                        document.getElementById("regOutput").textContent =
+                            JSON.stringify(data.registers, null, 2);
+                        lastResult = data;
+                    }
+                } catch {
+                    document.getElementById("status").textContent =
+                        "Network error";
+                }
+            }
+
+            function clearRegisters() {
+                document.getElementById("resVal").textContent = "-";
+                document.getElementById("stepCount").textContent = "-";
+                document.getElementById("regOutput").textContent =
+                    "No execution yet";
+                document.getElementById("status").textContent =
+                    "Ready to execute";
+                lastResult = null;
+            }
+
+            function copyRegisters() {
+                const text = document.getElementById("regOutput").textContent;
+                navigator.clipboard.writeText(text);
+            }
+
+            function exportResults() {
+                if (!lastResult) return alert("No results to export.");
+
+                const data = JSON.stringify(lastResult, null, 2);
+                const blob = new Blob([data], { type: "application/json" });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.href = url;
+                a.download = "urm-results.json";
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+
+            renderFunctions();
+        </script>
+    </body>
+</html>
