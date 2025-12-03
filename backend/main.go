@@ -35,20 +35,21 @@ type Instruction struct {
 
 // request payload from frontend
 type RunRequest struct {
-	Code        string            `json:"code"`
-	Functions   map[string]string `json:"functions"` // Name -> Body
-	MaxSteps    int               `json:"maxSteps"`
-	InitRegs    map[int]int       `json:"initRegs"`
-	InitOpIndex int               `json:"initOpIndex"`
+	Code        string            `json:"code"`        // code to execute
+	Functions   map[string]string `json:"functions"`   // subprograms
+	MaxSteps    int               `json:"maxSteps"`    // step limit
+	InitRegs    map[int]int       `json:"initRegs"`    // initial register values
+	InitOpIndex int               `json:"initOpIndex"` // initial operation index
 }
 
 // response payload
 type RunResponse struct {
-	Result     int      `json:"result"` // Value in R0
-	Registers  []int    `json:"registers"`
-	StepsTaken int      `json:"stepsTaken"`
-	Logs       []string `json:"logs"`
-	Error      string   `json:"error,omitempty"`
+	ExplodedProgram string   `json:exploded`          // the program with unwrapped functions
+	Result          int      `json:"result"`          // value in 1st register
+	Registers       []int    `json:"registers"`       // array of all registers
+	StepsTaken      int      `json:"stepsTaken"`      // how many steps were executed before stopping
+	Logs            []string `json:"logs"`            // does this do anything?
+	Error           string   `json:"error,omitempty"` // error
 }
 
 type LibraryEntry struct {
@@ -65,7 +66,7 @@ type LibraryResponse struct {
 var basicOperationRegex = regexp.MustCompile(`([spztjSPZTJ])\s*\(\s*(\d+)(?:,\s*(\d+))?(?:,\s*(\d+))?\s*\)`)
 
 // regex for function calls: MYFUNC(0, 1)
-var funcRegex = regexp.MustCompile(`([A-Z_][A-Z0-9_]*)\s*\(([^)]*)\)`)
+var funcRegex = regexp.MustCompile(`([A-Za-z_][A-Za-z0-9_]*)\s*\(([^)]*)\)`)
 
 const loggerKey contextKey = "logger"
 
@@ -86,20 +87,24 @@ var library = []LibraryEntry{
 
 // translates saved functions into primitives
 func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, error) {
+	// array of instructions
 	var program []Instruction
+
+	// individual program string lines
 	lines := strings.SplitSeq(source, "\n")
 
+	//
 	for line := range lines {
 		line = strings.TrimSpace(line)
 
 		// ignore commented lines
-		if line == "" || strings.HasPrefix(line, "//") {
+		if line == "" || strings.HasPrefix(line, "//") || strings.HasPrefix(line, "#") {
 			continue
 		}
 
 		// try to match standard operations
 		if matches := basicOperationRegex.FindStringSubmatch(line); matches != nil {
-			inst, err := parseStandardOp(matches)
+			inst, err := parsePrimitiveOperation(matches)
 			if err != nil {
 				return nil, err
 			}
@@ -120,33 +125,33 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 			// parse arguments provided in the call (e.g., "0, 1")
 			var callArgs []int
 			if len(strings.TrimSpace(argsStr)) > 0 {
-				parts := strings.Split(argsStr, ",")
-				for _, p := range parts {
+				parts := strings.SplitSeq(argsStr, ",")
+				for p := range parts {
 					val, _ := strconv.Atoi(strings.TrimSpace(p))
 					callArgs = append(callArgs, val)
 				}
 			}
 
-			// EXPANSION: Parse the function body and remap registers
-			// Note: This is a simplified expansion. It assumes the function definition
-			// uses registers 0, 1, 2... in order matching the call arguments.
+			// parse function body
+			// assumes the function definition uses registers 0, 1, 2... in order matching the call arguments
 			funcInsts, err := ParseAndExpand(body, userFuncs) // Recursive expansion
 			if err != nil {
 				return nil, err
 			}
 
-			// Apply Register Mapping
-			// If call is ADD(5, 6) and def has S(0) and S(1), map 0->5, 1->6
+			// remap registers
+			// if call is ADD(5, 6) and def has S(0) and S(1), map 0->5, 1->6
 			for _, subInst := range funcInsts {
-				// Map Reg1
 				if subInst.Reg1 < len(callArgs) {
 					subInst.Reg1 = callArgs[subInst.Reg1]
 				}
-				// Map Reg2 (for Copy and Jump)
+
 				if (subInst.Op == "T" || subInst.Op == "J") && subInst.Reg2 < len(callArgs) {
 					subInst.Reg2 = callArgs[subInst.Reg2]
 				}
-				// Note: Jumps inside macros are dangerous in this MWE as they are absolute.
+
+				// TODO: THIS IS FUCKED UP
+				// jumps are absolute and should be offset in order to fully support subprograms
 				// A real linker would be needed to offset them.
 				// We append the modified instruction.
 				program = append(program, subInst)
@@ -160,10 +165,15 @@ func ParseAndExpand(source string, userFuncs map[string]string) ([]Instruction, 
 	return program, nil
 }
 
-// convert regex result into Instruction type object
-func parseStandardOp(matches []string) (Instruction, error) {
+// returns Instruction type object
+func parsePrimitiveOperation(matches []string) (Instruction, error) {
+	// convert to uppercase for later processing
 	op := strings.ToUpper(matches[1])
+
+	// should we really discard the error here?
 	r1, _ := strconv.Atoi(matches[2])
+
+	// initialize remaining fields
 	r2 := 0
 	lbl := 0
 
@@ -245,59 +255,77 @@ func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex
 	return regs[0], regs, steps, logs, nil
 }
 
-// main http runHandler
+// handler for execution request
 func runHandler(w http.ResponseWriter, r *http.Request) {
 	logger := zerolog.Ctx(r.Context())
 
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
-	if r.Method == "OPTIONS" {
-		return
-	}
+	w.Header().Set("Access-Control-Allow-Methods", "GET")
 
+	// decode json
 	var req RunRequest
 	if err := json.NewDecoder(r.Body).Decode(&req); err != nil {
-		logger.Debug().Msg(err.Error())
+		logger.Error().Msg(err.Error())
 		http.Error(w, err.Error(), 400)
 		return
 	}
 
+	// explode subprograms
 	program, err := ParseAndExpand(req.Code, req.Functions)
 	if err != nil {
-		logger.Debug().Msg(err.Error())
+		logger.Error().Msg(err.Error())
 		json.NewEncoder(w).Encode(RunResponse{Error: err.Error()})
 		return
 	}
 
-	// pass InitRegs to Execute
+	// execute the exploded program
 	res, finalRegs, stepsTaken, logs, err := Execute(r.Context(), program, req.MaxSteps, req.InitOpIndex, req.InitRegs)
 
+	exploded, _ := ProgramToString(program)
+
 	resp := RunResponse{
-		Result:     res,
-		Registers:  finalRegs,
-		StepsTaken: stepsTaken,
-		Logs:       logs,
+		ExplodedProgram: exploded,
+		Result:          res,
+		Registers:       finalRegs,
+		StepsTaken:      stepsTaken,
+		Logs:            logs,
 	}
+
 	if err != nil {
-		logger.Debug().Msg(err.Error())
+		logger.Error().Msg(err.Error())
 		resp.Error = err.Error()
 	}
 
 	json.NewEncoder(w).Encode(resp)
 }
 
+func ProgramToString(p []Instruction) (string, error) {
+	var sb strings.Builder
+
+	for _, i := range p {
+		switch i.Op {
+		case "S":
+			sb.WriteString("S(" + strconv.Itoa(i.Reg1) + ")")
+		case "P":
+			sb.WriteString("P(" + strconv.Itoa(i.Reg1) + ")")
+		case "Z":
+			sb.WriteString("Z(" + strconv.Itoa(i.Reg1) + ")")
+		case "T":
+			sb.WriteString("T(" + strconv.Itoa(i.Reg1) + ", " + strconv.Itoa(i.Reg2) + ")")
+		case "J":
+			sb.WriteString("J(" + strconv.Itoa(i.Reg1) + ", " + strconv.Itoa(i.Reg2) + ", " + strconv.Itoa(i.Label) + ")")
+		}
+
+		sb.WriteString("\n")
+	}
+
+	return sb.String(), nil
+}
+
 func libraryHandler(w http.ResponseWriter, r *http.Request) {
 	logger := zerolog.Ctx(r.Context())
 
-	w.Header().Set("Access-Control-Allow-Origin", "*")
-	w.Header().Set("Access-Control-Allow-Methods", "GET, OPTIONS")
 	w.Header().Set("Access-Control-Allow-Headers", "Content-Type")
 	w.Header().Set("Content-Type", "application/json")
-
-	if r.Method == http.MethodOptions {
-		w.WriteHeader(http.StatusNoContent)
-		return
-	}
 
 	if r.Method != http.MethodGet {
 		logger.Warn().Str("method", r.Method).Msg("Method not allowed")
@@ -317,18 +345,34 @@ func libraryHandler(w http.ResponseWriter, r *http.Request) {
 }
 
 // injects logger into request context
-func loggingMiddleware(next http.HandlerFunc) http.HandlerFunc {
-	return func(w http.ResponseWriter, r *http.Request) {
-		logger := log.With().
-			// Str("method", r.Method).
-			// Str("path", r.URL.Path).
-			// Str("remote_addr", r.RemoteAddr).
-			Logger()
+func loggingMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		logger := log.With().Logger()
 
 		// inject into context
 		ctx := logger.WithContext(r.Context())
-		next(w, r.WithContext(ctx))
-	}
+
+		next.ServeHTTP(w, r.WithContext(ctx))
+	})
+}
+
+func corsMiddleware(next http.Handler) http.Handler {
+	return http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		// CORS headers
+		w.Header().Set("Access-Control-Allow-Origin", "*")
+		w.Header().Set("Access-Control-Allow-Methods", "GET, POST, PUT, DELETE, OPTIONS")
+		w.Header().Set("Access-Control-Allow-Headers", "Content-Type, Authorization")
+		w.Header().Set("Access-Control-Allow-Credentials", "true")
+
+		// handle preflight request
+		if r.Method == http.MethodOptions {
+			w.WriteHeader(http.StatusOK)
+			return
+		}
+
+		// continue to actual handler
+		next.ServeHTTP(w, r)
+	})
 }
 
 // opens URL in default browser
@@ -364,8 +408,22 @@ func main() {
 
 	// setup routes
 	http.Handle("/", http.FileServer(http.Dir("../html/")))
-	http.HandleFunc("/api/run", loggingMiddleware(runHandler))
-	http.HandleFunc("/api/library", loggingMiddleware(libraryHandler))
+
+	http.Handle("/api/run",
+		loggingMiddleware(
+			corsMiddleware(
+				http.HandlerFunc(runHandler),
+			),
+		),
+	)
+
+	http.Handle("/api/library",
+		loggingMiddleware(
+			corsMiddleware(
+				http.HandlerFunc(libraryHandler),
+			),
+		),
+	)
 
 	// port to run frontend on
 	port := ":8080"
