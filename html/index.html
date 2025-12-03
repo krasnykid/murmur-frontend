@@ -336,7 +336,7 @@ S(0)</textarea
                         document.getElementById("resVal").textContent =
                             data.result;
                         document.getElementById("stepCount").textContent =
-                            data.steps || maxSteps;
+                            data.stepsTaken || "-";
                         document.getElementById("regOutput").textContent =
                             JSON.stringify(data.registers, null, 2);
                         lastResult = data;

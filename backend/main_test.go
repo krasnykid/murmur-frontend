@@ -20,7 +20,7 @@ func TestTemplate(t *testing.T) {
 
 	var program []Instruction
 
-	results, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+	results, _, _, _, err := Execute(ctx, program, limit, initIndex, nil)
 
 	_ = results
 	_ = err
@@ -34,7 +34,7 @@ func TestDryRun(t *testing.T) {
 
 	var program []Instruction
 
-	_, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+	_, _, _, _, err := Execute(ctx, program, limit, initIndex, nil)
 
 	if err != nil {
 		t.Errorf("should run without error")
@@ -52,7 +52,7 @@ func TestStepLimit(t *testing.T) {
 		Instruction{"J", 0, 0, 0}, // Infinite loop: jump to address 0
 	)
 
-	_, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+	_, _, _, _, err := Execute(ctx, program, limit, initIndex, nil)
 
 	if err == nil {
 		t.Errorf("expected step limit error, got nil")
@@ -77,7 +77,7 @@ func TestSuccessor(t *testing.T) {
 		Instruction{"S", 0, 0, 0},
 	)
 
-	results, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+	results, _, _, _, err := Execute(ctx, program, limit, initIndex, nil)
 
 	if results != 1 || err != nil {
 		t.Errorf("should return 1")
@@ -96,7 +96,7 @@ func TestPredecessor(t *testing.T) {
 		Instruction{"P", 0, 0, 0},
 	)
 
-	results, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+	results, _, _, _, err := Execute(ctx, program, limit, initIndex, nil)
 
 	if results != -1 || err != nil {
 		t.Errorf("should return -1")
@@ -116,7 +116,7 @@ func TestSuccessorAndPredecessor(t *testing.T) {
 		Instruction{"P", 0, 0, 0},
 	)
 
-	results, _, _, err := Execute(ctx, program, limit, initIndex, nil)
+	results, _, _, _, err := Execute(ctx, program, limit, initIndex, nil)
 
 	if results != 0 || err != nil {
 		t.Errorf("should return 0 after S(0) and P(0)")
@@ -139,7 +139,7 @@ func TestZero(t *testing.T) {
 		1: 1,
 	}
 
-	results, _, _, err := Execute(ctx, program, limit, initIndex, tape)
+	results, _, _, _, err := Execute(ctx, program, limit, initIndex, tape)
 
 	if results != 0 || err != nil {
 		t.Errorf("should return 0")

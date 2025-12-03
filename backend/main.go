@@ -44,10 +44,11 @@ type RunRequest struct {
 
 // response payload
 type RunResponse struct {
-	Result    int      `json:"result"` // Value in R0
-	Registers []int    `json:"registers"`
-	Logs      []string `json:"logs"`
-	Error     string   `json:"error,omitempty"`
+	Result     int      `json:"result"` // Value in R0
+	Registers  []int    `json:"registers"`
+	StepsTaken int      `json:"stepsTaken"`
+	Logs       []string `json:"logs"`
+	Error      string   `json:"error,omitempty"`
 }
 
 type LibraryEntry struct {
@@ -177,7 +178,7 @@ func parseStandardOp(matches []string) (Instruction, error) {
 }
 
 // main execution function
-func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex int, initRegs map[int]int) (int, []int, []string, error) {
+func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex int, initRegs map[int]int) (int, []int, int, []string, error) {
 	logger := zerolog.Ctx(ctx)
 
 	regs := make([]int, 20) // start with 20 registers, grow as needed
@@ -209,7 +210,7 @@ func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex
 	for pc < len(program) {
 		if steps >= maxSteps {
 			logger.Error().Msg("step limit exceeded")
-			return 0, nil, logs, fmt.Errorf("step limit (%d) exceeded", maxSteps)
+			return 0, nil, steps, logs, fmt.Errorf("step limit (%d) exceeded", maxSteps)
 		}
 
 		inst := program[pc]
@@ -241,7 +242,7 @@ func Execute(ctx context.Context, program []Instruction, maxSteps int, initIndex
 		steps++
 	}
 
-	return regs[0], regs, logs, nil
+	return regs[0], regs, steps, logs, nil
 }
 
 // main http runHandler
@@ -269,12 +270,13 @@ func runHandler(w http.ResponseWriter, r *http.Request) {
 	}
 
 	// pass InitRegs to Execute
-	res, finalRegs, logs, err := Execute(r.Context(), program, req.MaxSteps, req.InitOpIndex, req.InitRegs)
+	res, finalRegs, stepsTaken, logs, err := Execute(r.Context(), program, req.MaxSteps, req.InitOpIndex, req.InitRegs)
 
 	resp := RunResponse{
-		Result:    res,
-		Registers: finalRegs,
-		Logs:      logs,
+		Result:     res,
+		Registers:  finalRegs,
+		StepsTaken: stepsTaken,
+		Logs:       logs,
 	}
 	if err != nil {
 		logger.Debug().Msg(err.Error())
