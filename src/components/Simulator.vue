@@ -22,7 +22,7 @@ interface URMExecutionPayload {
     initOpIndex: number;
 }
 
-import { ref } from "vue";
+import { ref, onMounted } from "vue";
 
 const initialSavedFunctions: URMFunctionLibrary = {
     GET_THREE: "S(0)\nS(0)\nS(0)",
@@ -30,6 +30,17 @@ const initialSavedFunctions: URMFunctionLibrary = {
     ZERO: "Z(0)",
     ADD: "J(2, 3, 4)\nS(1)\nS(3)\nJ(1, 1, 0)\nT(1, 0)",
 };
+
+onMounted(() => {
+    fetchLibrary();
+});
+
+async function fetchLibrary() {
+    const res = await fetch("/api/library", {
+        method: "GET",
+    });
+    console.log(res);
+}
 
 const mainCode = ref("S(0)");
 const stepLimit = ref(1000);
