@@ -28,6 +28,7 @@ const initialSavedFunctions: URMFunctionLibrary = {
     GET_THREE: "S(0)\nS(0)\nS(0)",
     SUCCESSOR: "S(0)",
     ZERO: "Z(0)",
+    ADD: "J(2, 3, 4)\nS(1)\nS(3)\nJ(1, 1, 0)\nT(1, 0)",
 };
 
 const mainCode = ref("S(0)");
