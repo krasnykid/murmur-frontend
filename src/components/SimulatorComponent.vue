@@ -4,7 +4,7 @@ interface Registers {
 }
 
 interface URMFunctionLibrary {
-    [key: string]: string;
+    [key: string]: { initIndex: number; body: string };
 }
 
 interface URMResult {
@@ -24,12 +24,7 @@ interface URMExecutionPayload {
 
 import { ref, onMounted } from "vue";
 
-const initialSavedFunctions: URMFunctionLibrary = {
-    GET_THREE: "S(0)\nS(0)\nS(0)",
-    SUCCESSOR: "S(0)",
-    ZERO: "Z(0)",
-    ADD: "J(2, 3, 4)\nS(1)\nS(3)\nJ(1, 1, 0)\nT(1, 0)",
-};
+const initialSavedFunctions: URMFunctionLibrary = {};
 
 onMounted(() => {
     fetchLibrary();
@@ -39,7 +34,16 @@ async function fetchLibrary() {
     const res = await fetch("/api/library", {
         method: "GET",
     });
-    console.log(res);
+
+    const data = await res.json();
+    console.log(data);
+
+    userFunctions.value = data.data.reduce((acc, item) => {
+        acc[item.name] = { initIndex: item.initIndex, body: item.body };
+        return acc;
+    }, {} as URMFunctionLibrary);
+
+    console.log(userFunctions.value);
 }
 
 const mainCode = ref("S(0)");
@@ -48,6 +52,7 @@ const initialOperation = ref(1);
 const initRegsRaw = ref("");
 
 const savedFunctions = ref<URMFunctionLibrary>(initialSavedFunctions);
+const userFunctions = ref<URMFunctionLibrary>();
 const lastResult = ref<URMResult | null>(null);
 
 const statusText = ref("Ready to execute");
@@ -55,11 +60,11 @@ const resultValue = ref("-");
 const stepCount = ref("-");
 const registerOutput = ref("No execution yet");
 
-function escapeHtml(text: string): string {
-    const div = document.createElement("div");
-    div.textContent = text;
-    return div.innerHTML;
-}
+// function escapeHtml(text: string): string {
+//     const div = document.createElement("div");
+//     div.textContent = text;
+//     return div.innerHTML;
+// }
 
 function updateResultDisplay(data: URMResult): void {
     if (data.error) {
@@ -88,7 +93,10 @@ function saveAsFunction(): void {
     if (trimmedName) {
         savedFunctions.value = {
             ...savedFunctions.value,
-            [trimmedName]: code,
+            [trimmedName]: {
+                initIndex: 0, // start with 0
+                body: code, // store the code string
+            },
         };
     }
 }
@@ -208,17 +216,15 @@ function exportResults(): void {
 
 <template>
     <div class="min-h-screen p-4 font-sans flex flex-col">
-        <header class="p-4 border border-black mb-4">
+        <header class="p-4 retro mb-4">
             <h1 class="text-xl font-bold">mURMur</h1>
             <p class="text-base">unlimited register machine</p>
         </header>
 
-        <div
-            class="grid grid-cols-1 md:grid-cols-3 gap-4 flex-grow overflow-hidden"
-        >
-            <div class="border border-black p-4 flex flex-col overflow-auto">
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 grow overflow-hidden">
+            <div class="retro p-4 flex flex-col overflow-auto">
                 <div class="mb-4 border-b border-black pb-2">
-                    <h2 class="text-lg font-semibold inline-block">
+                    <h2 class="uppercase text-lg font-semibold inline-block">
                         Main Program
                     </h2>
                 </div>
@@ -240,7 +246,7 @@ function exportResults(): void {
                             id="stepLimit"
                             min="1"
                             max="100000"
-                            class="w-full p-1 border border-black font-mono mb-2"
+                            class="w-full p-1 retro font-mono mb-2"
                             v-model.number="stepLimit"
                         />
                     </div>
@@ -251,7 +257,7 @@ function exportResults(): void {
                         >
                         <select
                             id="initialOperation"
-                            class="w-full p-1 border border-black font-mono mb-2"
+                            class="w-full p-1 retro font-mono mb-2"
                             v-model.number="initialOperation"
                         >
                             <option :value="0">0</option>
@@ -268,7 +274,7 @@ function exportResults(): void {
                         type="text"
                         id="initRegs"
                         placeholder="e.g., 1:5, 2:10, 3:15"
-                        class="w-full p-1 border border-black font-mono mb-2"
+                        class="w-full p-1 retro font-mono mb-2"
                         v-model="initRegsRaw"
                     />
                 </div>
@@ -276,57 +282,68 @@ function exportResults(): void {
                 <div class="grid grid-cols-2 gap-2 mt-auto">
                     <button
                         @click="runProgram"
-                        class="p-2 w-full border border-black bg-white hover:bg-gray-100 transition duration-150"
+                        class="p-2 w-full retro bg-white hover:bg-gray-100 transition duration-150"
                     >
                         Run Simulation
                     </button>
                     <button
                         @click="saveAsFunction"
-                        class="p-2 w-full border border-black bg-white hover:bg-gray-100 transition duration-150"
+                        class="p-2 w-full retro bg-white hover:bg-gray-100 transition duration-150"
                     >
                         Save as Function
                     </button>
                 </div>
             </div>
 
-            <div class="border border-black p-4 flex flex-col overflow-auto">
-                <div class="mb-4 border-b border-black pb-2">
-                    <h2 class="text-lg font-semibold inline-block">
+            <div class="retro p-4 flex flex-col overflow-auto">
+                <div class="">
+                    <h2 class="text-lg uppercase font-semibold inline-block">
                         Function Library
                     </h2>
                 </div>
+                <div class="mb-4 mt-2 bg-black h-px w-full"></div>
                 <div id="funcList">
-                    <template v-if="Object.keys(savedFunctions).length > 0">
+                    <template
+                        v-if="
+                            Object.keys({ ...savedFunctions, ...userFunctions })
+                                .length > 0
+                        "
+                    >
                         <div
-                            v-for="(code, name) in savedFunctions"
+                            v-for="(func, name) in {
+                                ...savedFunctions,
+                                ...userFunctions,
+                            }"
                             :key="name"
-                            class="function-item border border-black p-1.5 mb-2"
+                            class="function-item retro p-1.5 mb-2"
                         >
                             <div class="font-bold">{{ name }}</div>
-                            <div>{{ code.replace(/\n/g, " ") }}</div>
+                            <div>{{ func.body }}</div>
                         </div>
                     </template>
-                    <div v-else class="empty-state">No functions saved yet</div>
+                    <div v-else class="retro p-2 italic">
+                        No functions saved yet
+                    </div>
                 </div>
             </div>
 
-            <div class="border border-black p-4 flex flex-col overflow-auto">
+            <div class="retro p-4 flex flex-col overflow-auto">
                 <div class="mb-4 border-b border-black pb-2">
-                    <h2 class="text-lg font-semibold inline-block">
+                    <h2 class="uppercase text-lg font-semibold inline-block">
                         Execution Results
                     </h2>
                 </div>
 
-                <div id="status" class="border border-black p-1.5 mb-2">
+                <div id="status" class="retro p-1.5 mb-2">
                     {{ statusText }}
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 mb-2">
-                    <div class="border border-black p-1.5">
+                    <div class="retro p-1.5">
                         <div class="font-bold">Register 0 (Result)</div>
                         <div id="resVal">{{ resultValue }}</div>
                     </div>
-                    <div class="border border-black p-1.5">
+                    <div class="retro p-1.5">
                         <div class="font-bold">Total Steps</div>
                         <div id="stepCount">{{ stepCount }}</div>
                     </div>
@@ -335,26 +352,26 @@ function exportResults(): void {
                 <label class="block mb-1 font-bold">Register State</label>
                 <pre
                     id="regOutput"
-                    class="border border-black p-1.5 mb-2 overflow-auto whitespace-pre-wrap"
+                    class="retro p-1.5 mb-2 overflow-auto whitespace-pre-wrap"
                     >{{ registerOutput }}</pre
                 >
 
                 <div class="grid grid-cols-3 gap-1.5 mt-auto">
                     <button
                         @click="clearRegisters"
-                        class="p-1.5 border border-black bg-white hover:bg-gray-100 transition duration-150"
+                        class="p-1.5 retro bg-white hover:bg-gray-100 transition duration-150"
                     >
                         Clear
                     </button>
                     <button
                         @click="copyRegisters"
-                        class="p-1.5 border border-black bg-white hover:bg-gray-100 transition duration-150"
+                        class="p-1.5 retro bg-white hover:bg-gray-100 transition duration-150"
                     >
                         Copy
                     </button>
                     <button
                         @click="exportResults"
-                        class="p-1.5 border border-black bg-white hover:bg-gray-100 transition duration-150"
+                        class="p-1.5 retro bg-white hover:bg-gray-100 transition duration-150"
                     >
                         Export
                     </button>
