@@ -23,6 +23,9 @@ interface URMExecutionPayload {
 }
 
 import { ref, onMounted } from "vue";
+import RetroButton from "./RetroButton.vue";
+import RetroSeparator from "./RetroSeparator.vue";
+import RetroCard from "./RetroCard.vue";
 
 const initialSavedFunctions: URMFunctionLibrary = {};
 
@@ -222,86 +225,75 @@ function exportResults(): void {
         </header>
 
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4 grow overflow-hidden">
-            <div class="retro p-4 flex flex-col overflow-auto">
-                <div class="mb-4 border-b border-black pb-2">
+            <RetroCard>
+                <div>
                     <h2 class="uppercase text-lg font-semibold inline-block">
                         Main Program
                     </h2>
                 </div>
+                <RetroSeparator />
 
-                <div class="mb-4">
+                <div class="flex flex-col gap-2">
+                    <label for="mainCode" class="block font-bold">Code</label>
                     <textarea
                         id="mainCode"
                         rows="8"
-                        class="w-full p-1 border border-black font-mono resize-y"
+                        class="w-full p-1 retro font-mono resize-y"
                         v-model="mainCode"
                     ></textarea>
-                </div>
-
-                <div class="grid grid-cols-2 gap-2 mb-4">
-                    <div class="form-group">
-                        <label class="block mb-1 font-bold">Step Limit</label>
-                        <input
-                            type="number"
-                            id="stepLimit"
-                            min="1"
-                            max="100000"
-                            class="w-full p-1 retro font-mono mb-2"
-                            v-model.number="stepLimit"
-                        />
-                    </div>
-
-                    <div class="form-group">
-                        <label class="block mb-1 font-bold"
-                            >Initial Operation Index</label
-                        >
-                        <select
-                            id="initialOperation"
-                            class="w-full p-1 retro font-mono mb-2"
-                            v-model.number="initialOperation"
-                        >
-                            <option :value="0">0</option>
-                            <option :value="1">1</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="form-group mb-4">
-                    <label class="block mb-1 font-bold"
+                    <label for="stepLimit" class="block font-bold"
+                        >Step Limit</label
+                    >
+                    <input
+                        type="number"
+                        id="stepLimit"
+                        min="1"
+                        max="100000"
+                        class="w-full h-10 px-2 retro font-mono bg-white border border-gray-300"
+                        v-model.number="stepLimit"
+                    />
+                    <label
+                        for="initialOperation"
+                        class="block font-bold whitespace-nowrap"
+                    >
+                        Initial Operation Index
+                    </label>
+                    <select
+                        id="initialOperation"
+                        class="w-full h-10 px-2 retro font-mono bg-white border border-gray-300"
+                        v-model.number="initialOperation"
+                    >
+                        <option :value="0">0</option>
+                        <option :value="1">1</option>
+                    </select>
+                    <label class="block font-bold whitespace-nowrap"
                         >Initial Registers</label
                     >
                     <input
                         type="text"
                         id="initRegs"
                         placeholder="e.g., 1:5, 2:10, 3:15"
-                        class="w-full p-1 retro font-mono mb-2"
+                        class="w-full h-10 px-2 retro font-mono bg-white border border-gray-300"
                         v-model="initRegsRaw"
                     />
                 </div>
-
-                <div class="grid grid-cols-2 gap-2 mt-auto">
-                    <button
-                        @click="runProgram"
-                        class="p-2 w-full retro bg-white hover:bg-gray-100 transition duration-150"
+                <div class="grid grid-cols-2 gap-4 mt-auto">
+                    <RetroButton @click="runProgram"
+                        >Run Simulation</RetroButton
                     >
-                        Run Simulation
-                    </button>
-                    <button
-                        @click="saveAsFunction"
-                        class="p-2 w-full retro bg-white hover:bg-gray-100 transition duration-150"
-                    >
+                    <RetroButton @click="saveAsFunction">
                         Save as Function
-                    </button>
+                    </RetroButton>
                 </div>
-            </div>
+            </RetroCard>
 
-            <div class="retro p-4 flex flex-col overflow-auto">
-                <div class="">
+            <RetroCard>
+                <div>
                     <h2 class="text-lg uppercase font-semibold inline-block">
                         Function Library
                     </h2>
                 </div>
-                <div class="mb-4 mt-2 bg-black h-px w-full"></div>
+                <RetroSeparator />
                 <div id="funcList">
                     <template
                         v-if="
@@ -325,14 +317,15 @@ function exportResults(): void {
                         No functions saved yet
                     </div>
                 </div>
-            </div>
+            </RetroCard>
 
-            <div class="retro p-4 flex flex-col overflow-auto">
-                <div class="mb-4 border-b border-black pb-2">
+            <RetroCard>
+                <div>
                     <h2 class="uppercase text-lg font-semibold inline-block">
                         Execution Results
                     </h2>
                 </div>
+                <RetroSeparator />
 
                 <div id="status" class="retro p-1.5 mb-2">
                     {{ statusText }}
@@ -356,40 +349,13 @@ function exportResults(): void {
                     >{{ registerOutput }}</pre
                 >
 
-                <div class="grid grid-cols-3 gap-1.5 mt-auto">
-                    <button
-                        @click="clearRegisters"
-                        class="p-1.5 retro bg-white hover:bg-gray-100 transition duration-150"
-                    >
-                        Clear
-                    </button>
-                    <button
-                        @click="copyRegisters"
-                        class="p-1.5 retro bg-white hover:bg-gray-100 transition duration-150"
-                    >
-                        Copy
-                    </button>
-                    <button
-                        @click="exportResults"
-                        class="p-1.5 retro bg-white hover:bg-gray-100 transition duration-150"
-                    >
-                        Export
-                    </button>
+                <!-- <div class="grid grid-cols-3 gap-1.5 mt-auto"> -->
+                <div class="grid grid-cols-3 gap-4 mt-auto">
+                    <RetroButton @click="clearRegisters"> Clear </RetroButton>
+                    <RetroButton @click="copyRegisters"> Copy </RetroButton>
+                    <RetroButton @click="exportResults"> Export </RetroButton>
                 </div>
-            </div>
+            </RetroCard>
         </div>
     </div>
 </template>
-
-<style scoped>
-/* Scoped styles are not strictly necessary if you rely on Tailwind,
-   but they ensure component isolation if you add custom CSS later.
-   The component-specific classes like .function-item should be styled here
-   if they are not fully covered by Tailwind utilities.
-*/
-.empty-state {
-    font-style: italic;
-    padding: 10px;
-    border: 1px solid #000;
-}
-</style>
