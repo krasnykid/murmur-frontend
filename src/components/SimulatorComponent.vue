@@ -22,7 +22,7 @@ interface URMExecutionPayload {
     initOpIndex: number;
 }
 
-import { ref, onMounted, defineComponent } from "vue";
+import { ref, onMounted } from "vue";
 import RetroButton from "./RetroButton.vue";
 import RetroSeparator from "./RetroSeparator.vue";
 import RetroCard from "./RetroCard.vue";
@@ -35,6 +35,29 @@ import {
     faLinkedin,
     faWikipediaW,
 } from "@fortawesome/free-brands-svg-icons";
+import { EditorState } from "@codemirror/state";
+import { EditorView, keymap, lineNumbers } from "@codemirror/view";
+import { defaultKeymap } from "@codemirror/commands";
+import { vim } from "@replit/codemirror-vim";
+
+const editorContainer = ref<HTMLDivElement | null>(null);
+const code = ref(`console.log("Hello CodeMirror!");`);
+
+onMounted(() => {
+    if (editorContainer.value) {
+        new EditorView({
+            state: EditorState.create({
+                doc: code.value,
+                extensions: [
+                    // vim(),
+                    lineNumbers(), // Enable line numbers
+                    keymap.of(defaultKeymap),
+                ],
+            }),
+            parent: editorContainer.value,
+        });
+    }
+});
 
 const initialSavedFunctions: URMFunctionLibrary = {};
 
@@ -247,18 +270,36 @@ function exportResults(): void {
                 <div
                     class="flex text-xs md:text-md flex-row gap-1 md:gap-2 justify-end"
                 >
-                    <FontAwesomeIcon
-                        :icon="['fab', 'github']"
-                        class="text-xl md:text-2xl hover:text-primary transition-colors"
-                    />
-                    <FontAwesomeIcon
-                        :icon="['fab', 'linkedin']"
-                        class="text-xl md:text-2xl hover:text-primary transition-colors"
-                    />
-                    <FontAwesomeIcon
-                        :icon="['fab', 'wikipedia-w']"
-                        class="text-xl md:text-2xl hover:text-primary transition-colors"
-                    />
+                    <a
+                        href="https://github.com/krasnykid"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <FontAwesomeIcon
+                            :icon="['fab', 'github']"
+                            class="text-xl md:text-2xl hover:text-primary transition-colors"
+                        />
+                    </a>
+                    <a
+                        href="https://linkedin.com/"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <FontAwesomeIcon
+                            :icon="['fab', 'linkedin']"
+                            class="text-xl md:text-2xl hover:text-primary transition-colors"
+                        />
+                    </a>
+                    <a
+                        href="https://wikipedia.com"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                    >
+                        <FontAwesomeIcon
+                            :icon="['fab', 'wikipedia-w']"
+                            class="text-xl md:text-2xl hover:text-primary transition-colors"
+                        />
+                    </a>
                 </div>
             </div>
         </RetroCard>
@@ -277,12 +318,14 @@ function exportResults(): void {
 
                     <div class="flex flex-col gap-4">
                         <RetroItem label="Code">
-                            <textarea
-                                id="mainCode"
-                                rows="8"
+                            <div
                                 class="w-full outline-none p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
-                                v-model="mainCode"
-                            ></textarea>
+                            >
+                                <div
+                                    ref="editorContainer"
+                                    class="w-full font-mono"
+                                ></div>
+                            </div>
                         </RetroItem>
                         <RetroItem label="Step Limit">
                             <input
@@ -313,30 +356,28 @@ function exportResults(): void {
                                 v-model="initRegsRaw"
                             />
                         </RetroItem>
-                    </div>
-                    <div class="grid grid-cols-2 gap-4 mt-auto">
-                        <RetroButton @click="runProgram"
-                            >Run Simulation</RetroButton
-                        >
-                        <RetroButton @click="saveAsFunction">
-                            Save as Function
-                        </RetroButton>
+                        <div class="grid grid-cols-2 gap-4 mt-2">
+                            <RetroButton @click="runProgram"
+                                >Run Simulation</RetroButton
+                            >
+                            <RetroButton @click="saveAsFunction">
+                                Save as Function
+                            </RetroButton>
+                        </div>
                     </div>
                 </RetroCard>
             </template>
 
             <template #col-2>
                 <RetroCard>
-                    <div>
-                        <h2
-                            class="text-lg uppercase font-fancy font-bold inline-block"
-                        >
-                            Function Library
-                        </h2>
-                    </div>
+                    <h2
+                        class="text-lg uppercase font-fancy font-bold inline-block"
+                    >
+                        Function Library
+                    </h2>
                     <RetroSeparator />
                     <RetroItem label="Saved Functions">
-                        <div id="funcList">
+                        <div id="funcList" class="flex flex-col">
                             <template
                                 v-if="
                                     Object.keys({
@@ -346,75 +387,79 @@ function exportResults(): void {
                                 "
                             >
                                 <div
-                                    v-for="(func, name) in {
+                                    v-for="(func, name, index) in {
                                         ...savedFunctions,
                                         ...userFunctions,
                                     }"
                                     :key="name"
-                                    class="function-item retro p-1.5 mb-2"
+                                    :class="[
+                                        'p-2',
+                                        index % 2 === 0 ? 'bg-gray-200' : '',
+                                    ]"
                                 >
-                                    <div class="font-bold">{{ name }}</div>
-                                    <div>{{ func.body }}</div>
+                                    <div class="font-sans font-bold">
+                                        {{ name }}
+                                    </div>
+                                    <pre class="">{{ func.body }}</pre>
                                 </div>
                             </template>
+
                             <div v-else class="retro p-2 font-sans italic">
                                 No functions saved yet
                             </div>
-                        </div></RetroItem
-                    >
+                        </div>
+                    </RetroItem>
                 </RetroCard>
             </template>
 
             <template #col-3>
                 <RetroCard>
-                    <div>
-                        <h2
-                            class="uppercase text-lg font-fancy font-bold inline-block"
-                        >
-                            Execution Results
-                        </h2>
-                    </div>
+                    <h2
+                        class="uppercase text-lg font-fancy font-bold inline-block"
+                    >
+                        Execution Results
+                    </h2>
                     <RetroSeparator />
 
-                    <div id="status" class="retro p-1.5 mb-2">
-                        <p class="font-sans">
-                            {{ statusText }}
-                        </p>
-                    </div>
-
-                    <div class="grid grid-cols-2 gap-2 mb-2">
-                        <div class="retro p-1.5">
-                            <p class="font-sans font-bold">
-                                Register 0 (Result)
+                    <div class="flex flex-col gap-4">
+                        <RetroItem id="status" label="Status">
+                            <p class="retro font-sans p-2">
+                                {{ statusText }}
                             </p>
-                            <p class="font-sans" id="resVal">
-                                {{ resultValue }}
-                            </p>
+                        </RetroItem>
+                        <div class="grid grid-cols-2 gap-4">
+                            <RetroItem label="Result">
+                                <p class="retro font-sans p-2" id="resVal">
+                                    {{ resultValue }}
+                                </p>
+                            </RetroItem>
+                            <RetroItem label="Steps Taken">
+                                <p class="retro font-sans p-2" id="stepCount">
+                                    {{ stepCount }}
+                                </p>
+                            </RetroItem>
                         </div>
-                        <div class="retro p-1.5">
-                            <p class="font-sans font-bold">Total Steps</p>
-                            <p class="font-sans" id="stepCount">
-                                {{ stepCount }}
-                            </p>
+
+                        <RetroItem label="Register State">
+                            <pre
+                                id="regOutput"
+                                class="retro p-2 mb-2 overflow-auto whitespace-pre-wrap"
+                                >{{ registerOutput }}</pre
+                            >
+                        </RetroItem>
+
+                        <!-- <div class="grid grid-cols-3 gap-1.5 mt-auto"> -->
+                        <div class="grid grid-cols-3 gap-4 mt-auto">
+                            <RetroButton @click="clearRegisters">
+                                Clear
+                            </RetroButton>
+                            <RetroButton @click="copyRegisters">
+                                Copy
+                            </RetroButton>
+                            <RetroButton @click="exportResults">
+                                Export
+                            </RetroButton>
                         </div>
-                    </div>
-
-                    <label class="block mb-1 font-bold">Register State</label>
-                    <pre
-                        id="regOutput"
-                        class="retro p-1.5 mb-2 overflow-auto whitespace-pre-wrap"
-                        >{{ registerOutput }}</pre
-                    >
-
-                    <!-- <div class="grid grid-cols-3 gap-1.5 mt-auto"> -->
-                    <div class="grid grid-cols-3 gap-4 mt-auto">
-                        <RetroButton @click="clearRegisters">
-                            Clear
-                        </RetroButton>
-                        <RetroButton @click="copyRegisters"> Copy </RetroButton>
-                        <RetroButton @click="exportResults">
-                            Export
-                        </RetroButton>
                     </div>
                 </RetroCard>
             </template>
