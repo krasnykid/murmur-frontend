@@ -39,8 +39,8 @@ import {
     faLinkedin,
     faWikipediaW,
 } from "@fortawesome/free-brands-svg-icons";
-import { EditorState } from "@codemirror/state";
-import { EditorView, keymap, lineNumbers } from "@codemirror/view";
+import { EditorState, StateField } from "@codemirror/state";
+import { EditorView, keymap, gutter, GutterMarker } from "@codemirror/view";
 import { defaultKeymap } from "@codemirror/commands";
 // import { vim } from "@replit/codemirror-vim";
 
@@ -48,14 +48,106 @@ import { defaultKeymap } from "@codemirror/commands";
 const editorContainer = ref<HTMLDivElement | null>(null);
 let editorView: EditorView | null = null;
 
+function calculateLogicalLines(doc) {
+    const map = new Map(); // Maps physical line number (1-indexed) to logical count
+    let logicalCount = 0;
+
+    for (let i = 1; i <= doc.lines; i++) {
+        const line = doc.line(i);
+        // Check for non-whitespace content: trim() removes leading/trailing whitespace
+        if (line.text.trim().length > 0) {
+            logicalCount++;
+            map.set(i, logicalCount);
+        }
+    }
+    return map;
+}
+
+// State field to hold the logical line map
+const logicalLineMap = StateField.define({
+    create: (state) => calculateLogicalLines(state.doc),
+    update(value, transaction) {
+        // Only re-calculate if the document content has changed
+        return transaction.docChanged
+            ? calculateLogicalLines(transaction.newDoc)
+            : value;
+    },
+});
+
+/**
+ * 2. GutterMarker and Gutter: Uses the StateField data to render the number.
+ */
+
+// Custom marker that renders the logical line number
+class LogicalLineMarker extends GutterMarker {
+    constructor(readonly number: number) {
+        super();
+    }
+    toDOM() {
+        const span = document.createElement("span");
+        span.textContent = String(this.number);
+        return span;
+    }
+}
+
+// Custom extension combining the StateField and the gutter logic
+const nonWhitespaceLineNumbers = () => {
+    return [
+        logicalLineMap,
+        gutter({
+            // Use a custom class for styling
+            class: "cm-non-whitespace-gutter",
+
+            // Logic to determine the marker for each line
+            lineMarker(view, line) {
+                const lineMap = view.state.field(logicalLineMap);
+                // Get the current physical line number (1-indexed)
+                const physicalLineNumber = view.state.doc.lineAt(
+                    line.from,
+                ).number;
+
+                // Look up the logical number in the map
+                const logicalNumber = lineMap.get(physicalLineNumber);
+
+                if (logicalNumber !== undefined) {
+                    return new LogicalLineMarker(logicalNumber);
+                }
+                // Return null for empty/whitespace-only lines
+                return null;
+            },
+
+            // Determines the minimum width of the gutter using the largest number
+            initialSpacer(view) {
+                const lineMap = view.state.field(logicalLineMap);
+                let maxLogicalNumber = 0;
+
+                if (lineMap.size > 0) {
+                    // Find the max logical count (the number of non-whitespace lines)
+                    for (const num of lineMap.values()) {
+                        if (num > maxLogicalNumber) {
+                            maxLogicalNumber = num;
+                        }
+                    }
+                }
+                // Ensure it shows at least '1' for initial width calculation
+                return new LogicalLineMarker(
+                    maxLogicalNumber > 0 ? maxLogicalNumber : 1,
+                );
+            },
+        }),
+    ];
+};
+
 onMounted(() => {
+    // init CodeMirror
     if (editorContainer.value) {
         editorView = new EditorView({
             state: EditorState.create({
-                doc: "",
+                doc: "", // content
                 extensions: [
                     // vim(),
-                    lineNumbers(),
+                    nonWhitespaceLineNumbers(),
+                    // lineNumbers(),
                     keymap.of(defaultKeymap),
                 ],
             }),
