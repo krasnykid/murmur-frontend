@@ -26,6 +26,7 @@ import { ref, onMounted } from "vue";
 import RetroButton from "./RetroButton.vue";
 import RetroSeparator from "./RetroSeparator.vue";
 import RetroCard from "./RetroCard.vue";
+import RetroItem from "./RetroItem.vue";
 
 const initialSavedFunctions: URMFunctionLibrary = {};
 
@@ -218,64 +219,68 @@ function exportResults(): void {
 </script>
 
 <template>
-    <div class="min-h-screen p-4 font-sans flex flex-col">
-        <header class="p-4 retro mb-4">
-            <h1 class="text-xl font-bold">mURMur</h1>
-            <p class="text-base">unlimited register machine</p>
+    <div class="min-h-screen p-4 flex flex-col">
+        <header class="p-4 m-2 retro bg-white">
+            <div>
+                <h1
+                    class="font-header text-5xl font-bold text-primary select-none [-webkit-text-stroke:1px_black] drop-shadow-[4px_4px_0px_rgba(0,0,0,1)]"
+                >
+                    mURMur
+                </h1>
+            </div>
+
+            <p class="text-base font-fancy">unlimited register machine</p>
         </header>
 
-        <div class="grid grid-cols-1 md:grid-cols-3 gap-4 grow overflow-hidden">
+        <div class="grid grid-cols-1 md:grid-cols-3 grow overflow-hidden">
             <RetroCard>
                 <div>
-                    <h2 class="uppercase text-lg font-semibold inline-block">
+                    <h2
+                        class="uppercase text-lg font-fancy font-bold inline-block"
+                    >
                         Main Program
                     </h2>
                 </div>
                 <RetroSeparator />
 
-                <div class="flex flex-col gap-2">
-                    <label for="mainCode" class="block font-bold">Code</label>
-                    <textarea
-                        id="mainCode"
-                        rows="8"
-                        class="w-full p-1 retro font-mono resize-y"
-                        v-model="mainCode"
-                    ></textarea>
-                    <label for="stepLimit" class="block font-bold"
-                        >Step Limit</label
-                    >
-                    <input
-                        type="number"
-                        id="stepLimit"
-                        min="1"
-                        max="100000"
-                        class="w-full h-10 px-2 retro font-mono bg-white border border-gray-300"
-                        v-model.number="stepLimit"
-                    />
-                    <label
-                        for="initialOperation"
-                        class="block font-bold whitespace-nowrap"
-                    >
-                        Initial Operation Index
-                    </label>
-                    <select
-                        id="initialOperation"
-                        class="w-full h-10 px-2 retro font-mono bg-white border border-gray-300"
-                        v-model.number="initialOperation"
-                    >
-                        <option :value="0">0</option>
-                        <option :value="1">1</option>
-                    </select>
-                    <label class="block font-bold whitespace-nowrap"
-                        >Initial Registers</label
-                    >
-                    <input
-                        type="text"
-                        id="initRegs"
-                        placeholder="e.g., 1:5, 2:10, 3:15"
-                        class="w-full h-10 px-2 retro font-mono bg-white border border-gray-300"
-                        v-model="initRegsRaw"
-                    />
+                <div class="flex flex-col gap-4">
+                    <RetroItem label="Code">
+                        <textarea
+                            id="mainCode"
+                            rows="8"
+                            class="w-full outline-none p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
+                            v-model="mainCode"
+                        ></textarea>
+                    </RetroItem>
+                    <RetroItem label="Step Limit">
+                        <input
+                            type="number"
+                            id="stepLimit"
+                            min="1"
+                            max="100000"
+                            class="w-full h-10 px-2 retro retro-focus outline-none retro-hover font-mono bg-gray-100"
+                            v-model.number="stepLimit"
+                        />
+                    </RetroItem>
+                    <RetroItem label="Initial Operation Index">
+                        <select
+                            id="initialOperation"
+                            class="w-full h-10 px-2 retro retro-hover outline-none font-mono bg-gray-100"
+                            v-model.number="initialOperation"
+                        >
+                            <option :value="0">0</option>
+                            <option :value="1">1</option>
+                        </select>
+                    </RetroItem>
+                    <RetroItem label="Initial Register">
+                        <input
+                            type="text"
+                            id="initRegs"
+                            placeholder="e.g., 1:5, 2:10, 3:15"
+                            class="w-full h-10 px-2 retro outline-none retro-focus retro-hover font-mono bg-gray-100"
+                            v-model="initRegsRaw"
+                        />
+                    </RetroItem>
                 </div>
                 <div class="grid grid-cols-2 gap-4 mt-auto">
                     <RetroButton @click="runProgram"
@@ -289,56 +294,66 @@ function exportResults(): void {
 
             <RetroCard>
                 <div>
-                    <h2 class="text-lg uppercase font-semibold inline-block">
+                    <h2
+                        class="text-lg uppercase font-fancy font-bold inline-block"
+                    >
                         Function Library
                     </h2>
                 </div>
                 <RetroSeparator />
-                <div id="funcList">
-                    <template
-                        v-if="
-                            Object.keys({ ...savedFunctions, ...userFunctions })
-                                .length > 0
-                        "
-                    >
-                        <div
-                            v-for="(func, name) in {
-                                ...savedFunctions,
-                                ...userFunctions,
-                            }"
-                            :key="name"
-                            class="function-item retro p-1.5 mb-2"
+                <RetroItem label="Saved Functions">
+                    <div id="funcList">
+                        <template
+                            v-if="
+                                Object.keys({
+                                    ...savedFunctions,
+                                    ...userFunctions,
+                                }).length > 0
+                            "
                         >
-                            <div class="font-bold">{{ name }}</div>
-                            <div>{{ func.body }}</div>
+                            <div
+                                v-for="(func, name) in {
+                                    ...savedFunctions,
+                                    ...userFunctions,
+                                }"
+                                :key="name"
+                                class="function-item retro p-1.5 mb-2"
+                            >
+                                <div class="font-bold">{{ name }}</div>
+                                <div>{{ func.body }}</div>
+                            </div>
+                        </template>
+                        <div v-else class="retro p-2 font-sans italic">
+                            No functions saved yet
                         </div>
-                    </template>
-                    <div v-else class="retro p-2 italic">
-                        No functions saved yet
-                    </div>
-                </div>
+                    </div></RetroItem
+                >
             </RetroCard>
 
             <RetroCard>
                 <div>
-                    <h2 class="uppercase text-lg font-semibold inline-block">
+                    <h2
+                        class="uppercase text-lg font-fancy font-bold inline-block"
+                    >
                         Execution Results
                     </h2>
                 </div>
                 <RetroSeparator />
 
                 <div id="status" class="retro p-1.5 mb-2">
-                    {{ statusText }}
+                    <p class="font-sans">
+                        {{ statusText }}
+                    </p>
                 </div>
 
                 <div class="grid grid-cols-2 gap-2 mb-2">
                     <div class="retro p-1.5">
-                        <div class="font-bold">Register 0 (Result)</div>
-                        <div id="resVal">{{ resultValue }}</div>
+                        <p class="font-sans font-bold">Register 0 (Result)</p>
+                        <p class="font-sans" id="resVal">{{ resultValue }}</p>
                     </div>
                     <div class="retro p-1.5">
-                        <div class="font-bold">Total Steps</div>
-                        <div id="stepCount">{{ stepCount }}</div>
+                        <p class="font-sans font-bold">Total Steps</p>
+                        <p class="font-sans" id="stepCount">{{ stepCount }}</p>
                     </div>
                 </div>
 

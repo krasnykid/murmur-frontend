@@ -1,5 +1,6 @@
 <template>
-    <div class="retro p-4 flex flex-col overflow-auto">
+    <!-- the margin here should be as wide as the shadow offset -->
+    <div class="retro m-2 p-4 flex bg-white flex-col overflow-auto">
         <slot />
     </div>
 </template>

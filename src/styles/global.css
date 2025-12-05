@@ -1,3 +1,21 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,200..800&family=Climate+Crisis&family=Space+Grotesk:wght@300..700&family=Space+Mono:ital,wght@0,400;0,700;1,400;1,700&display=swap");
+
 @import "tailwindcss";
 
 @import "./components.css";
+
+@theme {
+    --font-code: "Space Mono", monospace;
+    --font-header: "Climate Crisis", sans-serif;
+    --font-fancy: "Space Grotesk", serif;
+
+    --font-sans: "Space Grotesk", monospace;
+    --font-mono: "Space Mono", monospace;
+
+    --color-primary: #ffdb33;
+    --color-secondary: #696773;
+    --color-accent: #a6faff;
+
+    --color-primary-hover: #ffd51a;
+    --color-primary-press: #ffe880;
+}
