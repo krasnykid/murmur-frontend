@@ -11,7 +11,10 @@ const props = defineProps({
 
 <template>
     <div class="flex flex-col gap-1">
-        <label class="block font-bold font-fancy whitespace-nowrap">
+        <label
+            v-if="props.label"
+            class="block font-bold font-fancy whitespace-nowrap"
+        >
             {{ props.label }}</label
         >
         <slot />

@@ -1,12 +1,15 @@
 <script setup lang="ts">
+// machine registers map
 interface Registers {
     [key: number]: number;
 }
 
+// library map, key is name
 interface URMFunctionLibrary {
     [key: string]: { initIndex: number; body: string };
 }
 
+// response package
 interface URMResult {
     result: number;
     stepsTaken: number;
@@ -14,6 +17,7 @@ interface URMResult {
     error?: string;
 }
 
+// request package
 interface URMExecutionPayload {
     code: string;
     functions: URMFunctionLibrary;
@@ -38,34 +42,31 @@ import {
 import { EditorState } from "@codemirror/state";
 import { EditorView, keymap, lineNumbers } from "@codemirror/view";
 import { defaultKeymap } from "@codemirror/commands";
-import { vim } from "@replit/codemirror-vim";
+// import { vim } from "@replit/codemirror-vim";
 
+// prepare CodeMirror editor
 const editorContainer = ref<HTMLDivElement | null>(null);
-const code = ref(`console.log("Hello CodeMirror!");`);
+let editorView: EditorView | null = null;
 
 onMounted(() => {
     if (editorContainer.value) {
-        new EditorView({
+        editorView = new EditorView({
             state: EditorState.create({
-                doc: code.value,
+                doc: "",
                 extensions: [
                     // vim(),
-                    lineNumbers(), // Enable line numbers
+                    lineNumbers(),
                     keymap.of(defaultKeymap),
                 ],
             }),
             parent: editorContainer.value,
         });
+
+        fetchLibrary();
     }
 });
 
-const initialSavedFunctions: URMFunctionLibrary = {};
-
 library.add(faGithub, faLinkedin, faWikipediaW);
-
-onMounted(() => {
-    fetchLibrary();
-});
 
 async function fetchLibrary() {
     const res = await fetch("/api/library", {
@@ -83,12 +84,11 @@ async function fetchLibrary() {
     console.log(userFunctions.value);
 }
 
-const mainCode = ref("S(0)");
 const stepLimit = ref(1000);
-const initialOperation = ref(1);
+const initialOperation = ref(0);
 const initRegsRaw = ref("");
 
-const savedFunctions = ref<URMFunctionLibrary>(initialSavedFunctions);
+const savedFunctions = ref<URMFunctionLibrary>();
 const userFunctions = ref<URMFunctionLibrary>();
 const lastResult = ref<URMResult | null>(null);
 
@@ -96,12 +96,6 @@ const statusText = ref("Ready to execute");
 const resultValue = ref("-");
 const stepCount = ref("-");
 const registerOutput = ref("No execution yet");
-
-// function escapeHtml(text: string): string {
-//     const div = document.createElement("div");
-//     div.textContent = text;
-//     return div.innerHTML;
-// }
 
 function updateResultDisplay(data: URMResult): void {
     if (data.error) {
@@ -117,7 +111,7 @@ function updateResultDisplay(data: URMResult): void {
 }
 
 function saveAsFunction(): void {
-    const code = mainCode.value.trim();
+    const code = editorView.state.doc.toString();
     if (!code) {
         alert("Enter program code first");
         return;
@@ -131,8 +125,8 @@ function saveAsFunction(): void {
         savedFunctions.value = {
             ...savedFunctions.value,
             [trimmedName]: {
-                initIndex: 0, // start with 0
-                body: code, // store the code string
+                initIndex: 0,
+                body: code,
             },
         };
     }
@@ -143,7 +137,7 @@ async function runProgram(): Promise<void> {
 
     const maxSteps = Number(stepLimit.value);
     const initOpIndex = Number(initialOperation.value);
-    const code = mainCode.value;
+    const code = editorView.state.doc.toString();
     const initRegs: Registers = {};
 
     // Parse initial registers
@@ -376,37 +370,35 @@ function exportResults(): void {
                         Function Library
                     </h2>
                     <RetroSeparator />
-                    <RetroItem label="Saved Functions">
-                        <div id="funcList" class="flex flex-col">
-                            <template
-                                v-if="
-                                    Object.keys({
-                                        ...savedFunctions,
-                                        ...userFunctions,
-                                    }).length > 0
-                                "
+                    <RetroItem id="funcList" class="flex flex-col">
+                        <template
+                            v-if="
+                                Object.keys({
+                                    ...savedFunctions,
+                                    ...userFunctions,
+                                }).length > 0
+                            "
+                        >
+                            <div
+                                v-for="(func, name, index) in {
+                                    ...savedFunctions,
+                                    ...userFunctions,
+                                }"
+                                :key="name"
+                                :class="[
+                                    'p-2',
+                                    index % 2 === 1 ? 'bg-gray-200' : '',
+                                ]"
                             >
-                                <div
-                                    v-for="(func, name, index) in {
-                                        ...savedFunctions,
-                                        ...userFunctions,
-                                    }"
-                                    :key="name"
-                                    :class="[
-                                        'p-2',
-                                        index % 2 === 0 ? 'bg-gray-200' : '',
-                                    ]"
-                                >
-                                    <div class="font-sans font-bold">
-                                        {{ name }}
-                                    </div>
-                                    <pre class="">{{ func.body }}</pre>
+                                <div class="font-sans font-bold">
+                                    {{ name }}
                                 </div>
-                            </template>
-
-                            <div v-else class="retro p-2 font-sans italic">
-                                No functions saved yet
+                                <pre class="">{{ func.body }}</pre>
                             </div>
+                        </template>
+
+                        <div v-else class="retro p-2 font-sans italic">
+                            No functions saved yet
                         </div>
                     </RetroItem>
                 </RetroCard>
