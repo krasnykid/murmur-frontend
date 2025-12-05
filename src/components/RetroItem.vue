@@ -1,16 +1,14 @@
 <script setup>
-import { defineProps } from "vue";
-
 const props = defineProps({
     label: {
         type: String,
-        required: true,
+        required: false,
     },
 });
 </script>
 
 <template>
-    <div class="flex flex-col gap-1">
+    <div class="flex flex-1 flex-col gap-1">
         <label
             v-if="props.label"
             class="block font-bold font-fancy whitespace-nowrap"

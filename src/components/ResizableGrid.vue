@@ -2,7 +2,7 @@
 import { ref, onMounted, onUnmounted } from "vue";
 
 // Configuration
-const MIN_WIDTH_PERCENT = 10;
+const MIN_WIDTH_PERCENT = 12;
 const MOBILE_BREAKPOINT = 1024; // Tailwind's 'md' breakpoint
 
 // State

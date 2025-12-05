@@ -405,11 +405,11 @@ function exportResults(): void {
                     <div class="flex flex-col gap-4">
                         <RetroItem label="Code">
                             <div
-                                class="w-full outline-none p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
+                                class="w-full outline-none outline-0 p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
                             >
                                 <div
                                     ref="editorContainer"
-                                    class="w-full font-mono"
+                                    class="w-full outline-none font-mono"
                                 ></div>
                             </div>
                         </RetroItem>
@@ -442,11 +442,11 @@ function exportResults(): void {
                                 v-model="initRegsRaw"
                             />
                         </RetroItem>
-                        <div class="grid grid-cols-2 gap-4 mt-2">
-                            <RetroButton @click="runProgram"
-                                >Run Simulation</RetroButton
-                            >
-                            <RetroButton @click="saveAsFunction">
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <RetroButton @click="runProgram">
+                                Run Simulation
+                            </RetroButton>
+                            <RetroButton class="flex-1" @click="saveAsFunction">
                                 Save as Function
                             </RetroButton>
                         </div>
@@ -507,11 +507,14 @@ function exportResults(): void {
 
                     <div class="flex flex-col gap-4">
                         <RetroItem id="status" label="Status">
-                            <p class="retro font-sans p-2">
+                            <p
+                                class="retro font-sans overflow-scroll whitespace-nowrap p-2"
+                            >
                                 {{ statusText }}
                             </p>
                         </RetroItem>
-                        <div class="grid grid-cols-2 gap-4">
+
+                        <div class="flex flex-wrap gap-4">
                             <RetroItem label="Result">
                                 <p class="retro font-sans p-2" id="resVal">
                                     {{ resultValue }}
@@ -533,7 +536,7 @@ function exportResults(): void {
                         </RetroItem>
 
                         <!-- <div class="grid grid-cols-3 gap-1.5 mt-auto"> -->
-                        <div class="grid grid-cols-3 gap-4 mt-auto">
+                        <div class="flex flex-wrap gap-4 mt-2">
                             <RetroButton @click="clearRegisters">
                                 Clear
                             </RetroButton>
