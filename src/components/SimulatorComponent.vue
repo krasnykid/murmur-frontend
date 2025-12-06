@@ -28,6 +28,7 @@ interface URMExecutionPayload {
 
 import { ref, onMounted } from "vue";
 import RetroButton from "./RetroButton.vue";
+import RetroIconButton from "./RetroIconButton.vue";
 import RetroSeparator from "./RetroSeparator.vue";
 import RetroCard from "./RetroCard.vue";
 import RetroItem from "./RetroItem.vue";
@@ -39,6 +40,19 @@ import {
     faLinkedin,
     faWikipediaW,
 } from "@fortawesome/free-brands-svg-icons";
+import {
+    faGear,
+    faCopy,
+    faDownload,
+    faChevronLeft,
+    faChevronRight,
+    faFloppyDisk,
+    faForward,
+    faBackward,
+    faBackwardStep,
+    faForwardStep,
+    faPlay,
+} from "@fortawesome/free-solid-svg-icons";
 import { EditorState, StateField } from "@codemirror/state";
 import { EditorView, keymap, gutter, GutterMarker } from "@codemirror/view";
 import { defaultKeymap } from "@codemirror/commands";
@@ -145,6 +159,10 @@ onMounted(() => {
             state: EditorState.create({
                 doc: "", // content
                 extensions: [
+                    EditorView.theme({
+                        "&": { minHeight: "10rem" },
+                        ".cm-content": { minHeight: "10rem" },
+                    }),
                     // vim(),
                     nonWhitespaceLineNumbers(),
                     // lineNumbers(),
@@ -158,7 +176,22 @@ onMounted(() => {
     }
 });
 
-library.add(faGithub, faLinkedin, faWikipediaW);
+library.add(
+    faGithub,
+    faLinkedin,
+    faWikipediaW,
+    faGear,
+    faCopy,
+    faDownload,
+    faChevronLeft,
+    faChevronRight,
+    faFloppyDisk,
+    faForward,
+    faBackward,
+    faBackwardStep,
+    faForwardStep,
+    faPlay,
+);
 
 async function fetchLibrary() {
     const res = await fetch("/api/library", {
@@ -177,12 +210,18 @@ async function fetchLibrary() {
 }
 
 const stepLimit = ref(1000);
-const initialOperation = ref(0);
+const initialOperation = ref(1);
 const initRegsRaw = ref("");
 
 const savedFunctions = ref<URMFunctionLibrary>();
 const userFunctions = ref<URMFunctionLibrary>();
 const lastResult = ref<URMResult | null>(null);
+
+const buttonsExpanded = ref(false);
+const toggleButtonsExpanded = () => {
+    buttonsExpanded.value = !buttonsExpanded.value;
+    console.log(buttonsExpanded.value);
+};
 
 const statusText = ref("Ready to execute");
 const resultValue = ref("-");
@@ -200,6 +239,24 @@ function updateResultDisplay(data: URMResult): void {
         registerOutput.value = JSON.stringify(data.registers, null, 2);
         lastResult.value = data;
     }
+}
+
+function downloadScript() {
+    let data = editorView.state.doc.toString();
+    const blob =
+        data instanceof Blob ? data : new Blob([data], { type: "text/plain" });
+    const url = URL.createObjectURL(blob);
+
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = ".toml";
+    a.click();
+
+    URL.revokeObjectURL(url);
+}
+
+async function copyScriptToClipboard(): Promise<void> {
+    await navigator.clipboard.writeText(editorView.state.doc.toString());
 }
 
 function saveAsFunction(): void {
@@ -405,34 +462,75 @@ function exportResults(): void {
                     <div class="flex flex-col gap-4">
                         <RetroItem label="Code">
                             <div
-                                class="w-full outline-none outline-0 p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
+                                class="w-full outline-none outline-0 p-1 retro retro-hover retro-focus font-mono resize-y relative bg-gray-100"
                             >
                                 <div
                                     ref="editorContainer"
                                     class="w-full outline-none font-mono"
                                 ></div>
+                                <div
+                                    class="flex gap-2 absolute right-2 bottom-2"
+                                >
+                                    <RetroIconButton
+                                        v-if="buttonsExpanded"
+                                        class="w-8 h-8 bg-white"
+                                        @click="downloadScript"
+                                    >
+                                        <FontAwesomeIcon
+                                            :icon="['fas', 'download']"
+                                        />
+                                    </RetroIconButton>
+                                    <RetroIconButton
+                                        v-if="buttonsExpanded"
+                                        class="w-8 h-8 bg-white"
+                                        @click="copyScriptToClipboard"
+                                    >
+                                        <FontAwesomeIcon
+                                            :icon="['fas', 'copy']"
+                                        />
+                                    </RetroIconButton>
+                                    <RetroIconButton
+                                        v-if="buttonsExpanded"
+                                        class="w-8 h-8 bg-white"
+                                        @click="saveAsFunction"
+                                    >
+                                        <FontAwesomeIcon
+                                            :icon="['fas', 'floppy-disk']"
+                                        />
+                                    </RetroIconButton>
+                                    <RetroIconButton
+                                        @click="toggleButtonsExpanded"
+                                        class="w-8 h-8 bg-primary"
+                                    >
+                                        <FontAwesomeIcon
+                                            :icon="['fas', 'gear']"
+                                        />
+                                    </RetroIconButton>
+                                </div>
                             </div>
                         </RetroItem>
-                        <RetroItem label="Step Limit">
-                            <input
-                                type="number"
-                                id="stepLimit"
-                                min="1"
-                                max="100000"
-                                class="w-full h-10 px-2 retro retro-focus outline-none retro-hover font-mono bg-gray-100"
-                                v-model.number="stepLimit"
-                            />
-                        </RetroItem>
-                        <RetroItem label="Initial Operation Index">
-                            <select
-                                id="initialOperation"
-                                class="w-full h-10 px-2 retro retro-hover outline-none font-mono bg-gray-100"
-                                v-model.number="initialOperation"
-                            >
-                                <option :value="0">0</option>
-                                <option :value="1">1</option>
-                            </select>
-                        </RetroItem>
+                        <div class="flex flex-wrap gap-4 mt-2">
+                            <RetroItem label="Step Limit">
+                                <input
+                                    type="number"
+                                    id="stepLimit"
+                                    min="1"
+                                    max="100000"
+                                    class="w-full h-10 px-2 retro retro-focus outline-none retro-hover font-mono bg-gray-100"
+                                    v-model.number="stepLimit"
+                                />
+                            </RetroItem>
+                            <RetroItem label="Initial Operation Index">
+                                <select
+                                    id="initialOperation"
+                                    class="w-full h-10 px-2 retro retro-hover outline-none font-mono bg-gray-100"
+                                    v-model.number="initialOperation"
+                                >
+                                    <option :value="0">0</option>
+                                    <option :value="1">1</option>
+                                </select>
+                            </RetroItem>
+                        </div>
                         <RetroItem label="Initial Register">
                             <input
                                 type="text"
@@ -443,12 +541,37 @@ function exportResults(): void {
                             />
                         </RetroItem>
                         <div class="flex flex-wrap gap-4 mt-2">
-                            <RetroButton @click="runProgram">
-                                Run Simulation
-                            </RetroButton>
-                            <RetroButton class="flex-1" @click="saveAsFunction">
-                                Save as Function
-                            </RetroButton>
+                            <RetroIconButton
+                                @click="runProgram"
+                                class="w-8 h-8"
+                            >
+                                <FontAwesomeIcon
+                                    :icon="['fas', 'backward-step']"
+                                />
+                            </RetroIconButton>
+                            <RetroIconButton
+                                @click="runProgram"
+                                class="w-8 h-8"
+                            >
+                                <FontAwesomeIcon
+                                    style="transform: scaleX(-1)"
+                                    :icon="['fas', 'play']"
+                                />
+                            </RetroIconButton>
+                            <RetroIconButton
+                                @click="runProgram"
+                                class="w-8 h-8"
+                            >
+                                <FontAwesomeIcon :icon="['fas', 'play']" />
+                            </RetroIconButton>
+                            <RetroIconButton
+                                @click="runProgram"
+                                class="w-8 h-8"
+                            >
+                                <FontAwesomeIcon
+                                    :icon="['fas', 'forward-step']"
+                                />
+                            </RetroIconButton>
                         </div>
                     </div>
                 </RetroCard>
@@ -534,8 +657,6 @@ function exportResults(): void {
                                 >{{ registerOutput }}</pre
                             >
                         </RetroItem>
-
-                        <!-- <div class="grid grid-cols-3 gap-1.5 mt-auto"> -->
                         <div class="flex flex-wrap gap-4 mt-2">
                             <RetroButton @click="clearRegisters">
                                 Clear
