@@ -214,6 +214,7 @@ async function fetchLibrary() {
 const stepLimit = ref(1000);
 const initialOperation = ref(1);
 const initRegsRaw = ref("");
+const status = ref<"GOOD" | "BAD" | "NEUTRAL">("NEUTRAL");
 
 const savedFunctions = ref<URMFunctionLibrary>();
 const userFunctions = ref<URMFunctionLibrary>();
@@ -232,14 +233,16 @@ const registerOutput = ref("No execution yet");
 
 function updateResultDisplay(data: URMResult): void {
     if (data.error) {
-        statusText.value = "Error: " + data.error;
+        statusText.value = data.error;
         lastResult.value = null;
+        status.value = "BAD";
     } else {
         statusText.value = "Completed successfully!";
         resultValue.value = String(data.result);
         stepCount.value = String(data.stepsTaken || "-");
         registerOutput.value = JSON.stringify(data.registers, null, 2);
         lastResult.value = data;
+        status.value = "GOOD";
     }
 }
 
@@ -302,15 +305,16 @@ async function runProgram(): Promise<void> {
             if (!isNaN(regIndex) && regIndex >= 0 && !isNaN(regValue)) {
                 initRegs[regIndex] = regValue;
             } else {
-                statusText.value =
-                    "Error: Invalid initial register format. Use 'R:V' pairs, e.g., '1:5, 2:10'.";
+                statusText.value = "Invalid initial register format.";
+                status.value = "BAD";
                 return;
             }
         }
     }
 
     if (isNaN(maxSteps) || maxSteps <= 0) {
-        statusText.value = "Error: Step Limit must be a positive number.";
+        statusText.value = "Step Limit must be a positive number.";
+        status.value = "BAD";
         return;
     }
 
@@ -343,7 +347,8 @@ async function runProgram(): Promise<void> {
     } catch (e) {
         const error = e as Error;
         console.error("Execution error:", error);
-        statusText.value = `Network/API Error: ${error.message}`;
+        statusText.value = error.message;
+        status.value = "BAD";
         lastResult.value = null;
     }
 }
@@ -586,7 +591,7 @@ function exportResults(): void {
                 </RetroCard>
             </template>
 
-            <template #col-2>
+            <template #col-3>
                 <RetroCard>
                     <h2
                         class="text-lg uppercase font-fancy font-bold inline-block"
@@ -628,7 +633,7 @@ function exportResults(): void {
                 </RetroCard>
             </template>
 
-            <template #col-3>
+            <template #col-2>
                 <RetroCard>
                     <h2
                         class="uppercase text-lg font-fancy font-bold inline-block"
@@ -640,7 +645,15 @@ function exportResults(): void {
                     <div class="flex flex-col gap-4">
                         <RetroItem id="status" label="Status">
                             <p
-                                class="retro font-sans overflow-scroll whitespace-nowrap p-2"
+                                class="retro font-sans overflow-scroll whitespace-nowrap bg-gray-100 p-2"
+                                :class="{
+                                    'bg-green-200 text-green-500 font-bold':
+                                        status === 'GOOD',
+                                    'bg-red-200 text-red-500 font-bold':
+                                        status === 'BAD',
+                                    'bg-gray-100 text-black':
+                                        status === 'NEUTRAL',
+                                }"
                             >
                                 {{ statusText }}
                             </p>
@@ -648,12 +661,18 @@ function exportResults(): void {
 
                         <div class="flex flex-wrap gap-4">
                             <RetroItem label="Result">
-                                <p class="retro font-sans p-2" id="resVal">
+                                <p
+                                    class="retro font-sans p-2 bg-gray-100"
+                                    id="resVal"
+                                >
                                     {{ resultValue }}
                                 </p>
                             </RetroItem>
                             <RetroItem label="Steps Taken">
-                                <p class="retro font-sans p-2" id="stepCount">
+                                <p
+                                    class="retro font-sans p-2 bg-gray-100"
+                                    id="stepCount"
+                                >
                                     {{ stepCount }}
                                 </p>
                             </RetroItem>
@@ -662,7 +681,7 @@ function exportResults(): void {
                         <RetroItem label="Register State">
                             <pre
                                 id="regOutput"
-                                class="retro p-2 mb-2 overflow-auto whitespace-pre-wrap"
+                                class="retro p-2 mb-2 overflow-auto whitespace-pre-wrap bg-gray-100"
                                 >{{ registerOutput }}</pre
                             >
                         </RetroItem>
