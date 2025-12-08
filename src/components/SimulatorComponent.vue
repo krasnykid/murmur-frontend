@@ -238,8 +238,8 @@ const initialOperation = ref(1);
 const initRegsRaw = ref("");
 const status = ref<"GOOD" | "BAD" | "NEUTRAL">("NEUTRAL");
 
-const savedFunctions = ref<URMFunctionLibrary>();
-const presetFunctions = ref<URMFunctionLibrary>();
+const savedFunctions = ref<URMFunctionLibrary>({});
+const presetFunctions = ref<URMFunctionLibrary>({});
 const lastResult = ref<URMResult | null>(null);
 
 const buttonsExpanded = ref(false);
@@ -341,9 +341,10 @@ async function runProgram(): Promise<void> {
     }
 
     try {
+        let combined = { ...presetFunctions.value, ...savedFunctions.value };
         const payload: URMExecutionPayload = {
             code,
-            functions: presetFunctions.value,
+            functions: combined,
             maxSteps,
             initRegs,
             initOpIndex,
