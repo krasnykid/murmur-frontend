@@ -60,9 +60,12 @@ import {
     keymap,
     gutter,
     GutterMarker,
+    highlightActiveLineGutter,
+    dropCursor,
+    highlightActiveLine,
 } from "@codemirror/view";
-import { closeBrackets } from "@codemirror/autocomplete";
-import { defaultKeymap } from "@codemirror/commands";
+import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
+import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
 import { toast } from "vue-sonner";
 import "vue-sonner/style.css";
 
@@ -166,13 +169,7 @@ const nonWhitespaceLineNumbers = () => {
                 );
             },
         }),
-        EditorView.baseTheme({
-            ".cm-non-whitespace-gutter .cm-gutterElement": {
-                paddingLeft: "10px",
-                paddingRight: "10px",
-                color: "black",
-            },
-        }),
+        EditorView.baseTheme({}),
     ];
 };
 
@@ -184,13 +181,33 @@ onMounted(() => {
                 doc: "", // content
                 extensions: [
                     EditorView.theme({
-                        "&": { minHeight: "10rem" },
-                        ".cm-content": { minHeight: "10rem" },
+                        ".cm-content, .cm-gutter": {
+                            minHeight: "8rem", // only way to set min height
+                        },
+                        "&.cm-focused .cm-selectionBackground, ::selection": {
+                            backgroundColor: "#ffdb33", // make selection background primary shade of yellow
+                        },
+                        ".cm-activeLine, .cm-activeLineGutter": {
+                            backgroundColor: "#fcf6d7",
+                        },
+                        ".cm-non-whitespace-gutter .cm-gutterElement": {
+                            paddingLeft: "10px",
+                            paddingRight: "10px",
+                            color: "black",
+                        },
                     }),
+                    history(),
                     lineNumbers(),
+                    dropCursor(),
+                    highlightActiveLine(),
+                    highlightActiveLineGutter(),
                     closeBrackets(),
                     nonWhitespaceLineNumbers(),
-                    keymap.of(defaultKeymap),
+                    keymap.of([
+                        ...defaultKeymap,
+                        ...historyKeymap,
+                        ...closeBracketsKeymap,
+                    ]),
                 ],
             }),
             parent: editorContainer.value,
@@ -458,7 +475,7 @@ function exportResults(): void {
                     class="flex text-xs md:text-md flex-row gap-1 md:gap-2 justify-end"
                 >
                     <a
-                        href="https://github.com/krasnykid"
+                        href="https://github.com/krasnykid/thesis"
                         target="_blank"
                         rel="noopener noreferrer"
                     >
