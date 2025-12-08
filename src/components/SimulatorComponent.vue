@@ -259,7 +259,7 @@ function updateResultDisplay(data: URMResult): void {
         lastResult.value = null;
         status.value = "BAD";
     } else {
-        statusText.value = "Completed successfully!";
+        statusText.value = "Executed successfully!";
         resultValue.value = String(data.result);
         stepCount.value = String(data.stepsTaken || "-");
         registerOutput.value = JSON.stringify(data.registers, null, 2);
@@ -276,7 +276,7 @@ function downloadScript() {
 
     const a = document.createElement("a");
     a.href = url;
-    a.download = ".toml";
+    a.download = "";
     a.click();
 
     URL.revokeObjectURL(url);
