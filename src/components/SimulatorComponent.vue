@@ -225,12 +225,12 @@ async function fetchLibrary() {
     const data = await res.json();
     console.log(data);
 
-    userFunctions.value = data.data.reduce((acc, item) => {
+    presetFunctions.value = data.data.reduce((acc, item) => {
         acc[item.name] = { initIndex: item.initIndex, body: item.body };
         return acc;
     }, {} as URMFunctionLibrary);
 
-    console.log(userFunctions.value);
+    console.log(presetFunctions.value);
 }
 
 const stepLimit = ref(1000);
@@ -239,7 +239,7 @@ const initRegsRaw = ref("");
 const status = ref<"GOOD" | "BAD" | "NEUTRAL">("NEUTRAL");
 
 const savedFunctions = ref<URMFunctionLibrary>();
-const userFunctions = ref<URMFunctionLibrary>();
+const presetFunctions = ref<URMFunctionLibrary>();
 const lastResult = ref<URMResult | null>(null);
 
 const buttonsExpanded = ref(false);
@@ -343,7 +343,7 @@ async function runProgram(): Promise<void> {
     try {
         const payload: URMExecutionPayload = {
             code,
-            functions: savedFunctions.value,
+            functions: presetFunctions.value,
             maxSteps,
             initRegs,
             initOpIndex,
@@ -633,14 +633,14 @@ function exportResults(): void {
                             v-if="
                                 Object.keys({
                                     ...savedFunctions,
-                                    ...userFunctions,
+                                    ...presetFunctions,
                                 }).length > 0
                             "
                         >
                             <div
                                 v-for="(func, name, index) in {
                                     ...savedFunctions,
-                                    ...userFunctions,
+                                    ...presetFunctions,
                                 }"
                                 :key="name"
                                 :class="[
