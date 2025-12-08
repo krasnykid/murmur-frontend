@@ -1,7 +1,7 @@
 @top Program { statement* }
 
 statement {
-  FunctionCall
+  FunctionCall | LineComment
 }
 
 FunctionCall {
@@ -15,6 +15,7 @@ ArgumentList {
 @tokens {
   Identifier { $[A-Z]+ }
   Number { $[0-9]+ }
+  LineComment { "#" ![\n]* }
   "(" ")"
   ","
   space { $[ \t\n\r]+ }

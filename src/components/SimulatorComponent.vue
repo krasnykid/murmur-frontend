@@ -180,11 +180,12 @@ onMounted(() => {
     if (editorContainer.value) {
         editorView = new EditorView({
             state: EditorState.create({
-                doc: "S(1, 2)",
+                doc: "",
                 extensions: [
                     EditorView.theme({
                         "&": {
                             fontSize: "12px", // Change editor font size
+                            font: "Space Mono",
                         },
                         ".cm-content, .cm-gutter": {
                             minHeight: "8rem",
@@ -199,6 +200,10 @@ onMounted(() => {
                             paddingLeft: "10px",
                             paddingRight: "10px",
                             color: "black",
+                        },
+                        ".cm-lineComment": {
+                            color: "#808080 !important",
+                            fontStyle: "italic",
                         },
                     }),
                     simple(),

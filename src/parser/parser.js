@@ -3,15 +3,15 @@ import {LRParser} from "@lezer/lr"
 import {highlight} from "./highlight"
 export const parser = LRParser.deserialize({
   version: 14,
-  states: "!vQVQPOOO[QPO'#C^QVQPOOOOQO'#Ce'#CeOaQPO,58xOOQO-E6c-E6cOiQPO'#CaOOQO1G.d1G.dOqQPO1G.dOvQPO'#CfO{QPO,58{OOQO7+$O7+$OOOQO,59Q,59QOOQO-E6d-E6d",
-  stateData: "!T~O]OS~ORPO~OSSO~OUUOWVO~OVXOWTX~OWZO~OU[O~OVXOWTa~O",
-  goto: "oZPP[PP`PPPciTROQRWSQQORTQQYUR]Y",
-  nodeNames: "⚠ Program FunctionCall Identifier ( ArgumentList Number , )",
-  maxTerm: 13,
+  states: "!|QVQPOOO_QPO'#C^OOQO'#Ck'#CkOOQO'#Cf'#CfQVQPOOOdQPO,58xOOQO-E6d-E6dOlQPO'#CaOOQO1G.d1G.dOtQPO1G.dOyQPO'#CgO!OQPO,58{OOQO7+$O7+$OOOQO,59R,59ROOQO-E6e-E6e",
+  stateData: "!W~O^OS~ORPOXQO~OSTO~OUVOWWO~OVYOWTX~OW[O~OU]O~OVYOWTa~O",
+  goto: "x`PPaPPePPPPhnPPPtTQOSRXTQSORUSQZVR^ZTROS",
+  nodeNames: "⚠ Program FunctionCall Identifier ( ArgumentList Number , ) LineComment",
+  maxTerm: 15,
   propSources: [highlight],
   skippedNodes: [0],
   repeatNodeCount: 2,
-  tokenData: "!p~RXXYnYZn]^npqnxy!Pyz!U|}!Z!Q![!`!c!}!h~sS]~XYnYZn]^npqn~!UOS~~!ZOW~~!`OV~~!ePU~!Q![!`~!mPR~!c!}!h",
+  tokenData: "#[~RYXYqYZq]^qpqqst!Sxy!kyz!p|}!u!Q![!z!c!}#S~vS^~XYqYZq]^qpqq~!XSX~OY!SZ;'S!S;'S;=`!e<%lO!S~!hP;=`<%l!S~!pOS~~!uOW~~!zOV~~#PPU~!Q![!z~#XPR~!c!}#S",
   tokenizers: [0],
   topRules: {"Program":[0,1]},
   tokenPrec: 0

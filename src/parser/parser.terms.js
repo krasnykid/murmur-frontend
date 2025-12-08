@@ -4,4 +4,5 @@ export const
   FunctionCall = 2,
   Identifier = 3,
   ArgumentList = 5,
-  Number = 6
+  Number = 6,
+  LineComment = 9
