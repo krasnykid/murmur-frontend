@@ -201,8 +201,8 @@ onMounted(() => {
                             color: "black",
                         },
                     }),
-                    simple(), // Your language support
-                    murmSyntaxHighlighting, // instead of syntaxHighlighting(defaultHighlightStyle)
+                    simple(),
+                    murmSyntaxHighlighting,
                     history(),
                     lineNumbers(),
                     dropCursor(),
