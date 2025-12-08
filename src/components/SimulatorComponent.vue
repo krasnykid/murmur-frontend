@@ -26,7 +26,7 @@ interface URMExecutionPayload {
     initOpIndex: number;
 }
 
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import RetroButton from "./RetroButton.vue";
 import RetroIconButton from "./RetroIconButton.vue";
 import RetroSeparator from "./RetroSeparator.vue";
@@ -54,15 +54,34 @@ import {
     faPlay,
 } from "@fortawesome/free-solid-svg-icons";
 import { EditorState, StateField } from "@codemirror/state";
-import { EditorView, keymap, gutter, GutterMarker } from "@codemirror/view";
+import {
+    EditorView,
+    lineNumbers,
+    keymap,
+    gutter,
+    GutterMarker,
+} from "@codemirror/view";
+import { closeBrackets } from "@codemirror/autocomplete";
 import { defaultKeymap } from "@codemirror/commands";
 import { toast } from "vue-sonner";
 import "vue-sonner/style.css";
-// import { vim } from "@replit/codemirror-vim";
 
 // prepare CodeMirror editor
 const editorContainer = ref<HTMLDivElement | null>(null);
 let editorView: EditorView | null = null;
+
+const getStatusClass = computed(() => {
+    switch (status.value) {
+        case "GOOD":
+            return "font-bold bg-green-100 text-green-500";
+        case "BAD":
+            return "font-bold bg-red-100 text-red-500";
+        case "NEUTRAL":
+            return "bg-gray-100 text-black";
+        default:
+            return ""; // fallback so computed ALWAYS returns something
+    }
+});
 
 function calculateLogicalLines(doc) {
     const map = new Map(); // Maps physical line number (1-indexed) to logical count
@@ -71,7 +90,7 @@ function calculateLogicalLines(doc) {
     for (let i = 1; i <= doc.lines; i++) {
         const line = doc.line(i);
         // Check for non-whitespace content: trim() removes leading/trailing whitespace
-        if (line.text.trim().length > 0) {
+        if (line.text.trim().length > 0 && !line.text.startsWith("#")) {
             logicalCount++;
             map.set(i, logicalCount);
         }
@@ -89,10 +108,6 @@ const logicalLineMap = StateField.define({
             : value;
     },
 });
-
-/**
- * 2. GutterMarker and Gutter: Uses the StateField data to render the number.
- */
 
 // Custom marker that renders the logical line number
 class LogicalLineMarker extends GutterMarker {
@@ -151,6 +166,13 @@ const nonWhitespaceLineNumbers = () => {
                 );
             },
         }),
+        EditorView.baseTheme({
+            ".cm-non-whitespace-gutter .cm-gutterElement": {
+                paddingLeft: "10px",
+                paddingRight: "10px",
+                color: "black",
+            },
+        }),
     ];
 };
 
@@ -165,9 +187,9 @@ onMounted(() => {
                         "&": { minHeight: "10rem" },
                         ".cm-content": { minHeight: "10rem" },
                     }),
-                    // vim(),
+                    lineNumbers(),
+                    closeBrackets(),
                     nonWhitespaceLineNumbers(),
-                    // lineNumbers(),
                     keymap.of(defaultKeymap),
                 ],
             }),
@@ -333,16 +355,17 @@ async function runProgram(): Promise<void> {
             body: JSON.stringify(payload),
         });
 
+        const data: URMResult = await res.json();
+
         if (!res.ok) {
-            toast.error(`${res.statusText}`);
-            throw new Error(`${res.statusText}`);
+            toast.error(`${data.error}`);
+            throw new Error(`${data.error}`);
         } else if (code.trim() === "") {
             toast.warning("No instructions, enter some.");
         } else {
             toast.success("Success.");
         }
 
-        const data: URMResult = await res.json();
         updateResultDisplay(data);
     } catch (e) {
         const error = e as Error;
@@ -354,11 +377,17 @@ async function runProgram(): Promise<void> {
 }
 
 function clearRegisters(): void {
+    if (lastResult.value == null) {
+        toast.error("Nothing to clear");
+        return;
+    }
+
     resultValue.value = "-";
     stepCount.value = "-";
     registerOutput.value = "No execution yet";
     statusText.value = "Ready to execute";
     lastResult.value = null;
+    status.value = "NEUTRAL";
 
     toast.success("Execution results cleared.");
 }
@@ -466,7 +495,7 @@ function exportResults(): void {
                 <RetroCard>
                     <div>
                         <h2
-                            class="uppercase text-lg font-fancy font-bold inline-block"
+                            class="uppercase select-none text-lg font-fancy font-bold inline-block"
                         >
                             Main Program
                         </h2>
@@ -594,7 +623,7 @@ function exportResults(): void {
             <template #col-3>
                 <RetroCard>
                     <h2
-                        class="text-lg uppercase font-fancy font-bold inline-block"
+                        class="select-none text-lg uppercase font-fancy font-bold inline-block"
                     >
                         Function Library
                     </h2>
@@ -636,7 +665,7 @@ function exportResults(): void {
             <template #col-2>
                 <RetroCard>
                     <h2
-                        class="uppercase text-lg font-fancy font-bold inline-block"
+                        class="uppercase select-none text-lg font-fancy font-bold inline-block"
                     >
                         Execution Results
                     </h2>
@@ -646,14 +675,7 @@ function exportResults(): void {
                         <RetroItem id="status" label="Status">
                             <p
                                 class="retro font-sans overflow-scroll whitespace-nowrap bg-gray-100 p-2"
-                                :class="{
-                                    'bg-green-200 text-green-500 font-bold':
-                                        status === 'GOOD',
-                                    'bg-red-200 text-red-500 font-bold':
-                                        status === 'BAD',
-                                    'bg-gray-100 text-black':
-                                        status === 'NEUTRAL',
-                                }"
+                                :class="getStatusClass"
                             >
                                 {{ statusText }}
                             </p>
