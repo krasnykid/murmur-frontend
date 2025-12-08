@@ -56,6 +56,8 @@ import {
 import { EditorState, StateField } from "@codemirror/state";
 import { EditorView, keymap, gutter, GutterMarker } from "@codemirror/view";
 import { defaultKeymap } from "@codemirror/commands";
+import { toast } from "vue-sonner";
+import "vue-sonner/style.css";
 // import { vim } from "@replit/codemirror-vim";
 
 // prepare CodeMirror editor
@@ -262,7 +264,7 @@ async function copyScriptToClipboard(): Promise<void> {
 function saveAsFunction(): void {
     const code = editorView.state.doc.toString();
     if (!code) {
-        alert("Enter program code first");
+        toast.error("Enter some code first.");
         return;
     }
 
@@ -328,7 +330,12 @@ async function runProgram(): Promise<void> {
         });
 
         if (!res.ok) {
-            throw new Error(`API Error: ${res.statusText}`);
+            toast.error(`${res.statusText}`);
+            throw new Error(`${res.statusText}`);
+        } else if (code.trim() === "") {
+            toast.warning("No instructions, enter some.");
+        } else {
+            toast.success("Success.");
         }
 
         const data: URMResult = await res.json();
@@ -347,6 +354,8 @@ function clearRegisters(): void {
     registerOutput.value = "No execution yet";
     statusText.value = "Ready to execute";
     lastResult.value = null;
+
+    toast.success("Execution results cleared.");
 }
 
 function copyRegisters(): void {
@@ -356,20 +365,20 @@ function copyRegisters(): void {
         navigator.clipboard
             .writeText(text)
             .then(() => {
-                alert("Register state copied to clipboard!");
+                toast.success("Register state copied to clipboard!");
             })
             .catch((err) => {
                 console.error("Could not copy text: ", err);
-                alert("Failed to copy register state.");
+                toast.success("Failed to copy register state.");
             });
     } else {
-        alert("Clipboard not supported or no text to copy.");
+        toast.error("Clipboard not supported or no text to copy.");
     }
 }
 
 function exportResults(): void {
     if (!lastResult.value) {
-        alert("No results to export.");
+        toast.error("No results to export.");
         return;
     }
 
@@ -389,7 +398,7 @@ function exportResults(): void {
         URL.revokeObjectURL(url);
     } catch (e) {
         console.error("Export failed:", e);
-        alert("Export failed due to an internal error.");
+        toast.error("Export failed due to an internal error.");
     }
 }
 </script>

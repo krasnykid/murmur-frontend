@@ -22,7 +22,8 @@
     "@tailwindcss/vite": "^4.1.17",
     "astro": "^5.16.4",
     "tailwindcss": "^4.1.17",
-    "vue": "^3.5.25"
+    "vue": "^3.5.25",
+    "vue-sonner": "^2.0.9"
   },
   "devDependencies": {
     "@eslint/css": "^0.14.1",
