@@ -1,0 +1,25 @@
+@top Program { statement* }
+
+statement {
+  FunctionCall
+}
+
+FunctionCall {
+  Identifier "(" ArgumentList? ")"
+}
+
+ArgumentList {
+  Number ("," Number)*
+}
+
+@tokens {
+  Identifier { $[A-Z]+ }
+  Number { $[0-9]+ }
+  "(" ")"
+  ","
+  space { $[ \t\n\r]+ }
+}
+
+@skip { space }
+
+@external propSource highlight from "./highlight"

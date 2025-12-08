@@ -66,6 +66,8 @@ import {
 } from "@codemirror/view";
 import { defaultKeymap, history, historyKeymap } from "@codemirror/commands";
 import { closeBrackets, closeBracketsKeymap } from "@codemirror/autocomplete";
+import { murmSyntaxHighlighting } from "../parser/theme";
+import { simple } from "../parser/language";
 import { toast } from "vue-sonner";
 import "vue-sonner/style.css";
 
@@ -173,19 +175,22 @@ const nonWhitespaceLineNumbers = () => {
     ];
 };
 
+// Then in your onMounted, update the extensions array:
 onMounted(() => {
-    // init CodeMirror
     if (editorContainer.value) {
         editorView = new EditorView({
             state: EditorState.create({
-                doc: "", // content
+                doc: "S(1, 2)",
                 extensions: [
                     EditorView.theme({
+                        "&": {
+                            fontSize: "12px", // Change editor font size
+                        },
                         ".cm-content, .cm-gutter": {
-                            minHeight: "8rem", // only way to set min height
+                            minHeight: "8rem",
                         },
                         "&.cm-focused .cm-selectionBackground, ::selection": {
-                            backgroundColor: "#ffdb33", // make selection background primary shade of yellow
+                            backgroundColor: "#ffdb33",
                         },
                         ".cm-activeLine, .cm-activeLineGutter": {
                             backgroundColor: "#fcf6d7",
@@ -196,6 +201,8 @@ onMounted(() => {
                             color: "black",
                         },
                     }),
+                    simple(), // Your language support
+                    murmSyntaxHighlighting, // instead of syntaxHighlighting(defaultHighlightStyle)
                     history(),
                     lineNumbers(),
                     dropCursor(),
@@ -527,7 +534,7 @@ function exportResults(): void {
                             >
                                 <div
                                     ref="editorContainer"
-                                    class="w-full outline-none font-mono"
+                                    class="w-full outline-none"
                                 ></div>
                                 <div
                                     class="flex gap-2 absolute right-2 bottom-2"
