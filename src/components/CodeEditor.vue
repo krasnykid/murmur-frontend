@@ -17,7 +17,6 @@ const emit = defineEmits<{
 }>();
 
 const editorContainer = ref<HTMLDivElement | null>(null);
-const buttonsExpanded = ref(false);
 let editorView: EditorView | null = null;
 
 onMounted(() => {
@@ -60,36 +59,18 @@ defineExpose({
 
 <template>
     <div
-        class="relative w-full outline-none p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
+        class="relative w-full outline-none group p-1 retro retro-hover retro-focus font-mono resize-y bg-gray-100"
     >
         <div ref="editorContainer" class="w-full outline-none"></div>
-        <div class="flex gap-2 absolute right-2 bottom-2">
-            <RetroIconButton
-                v-if="buttonsExpanded"
-                class="w-8 h-8 bg-white"
-                @click="emit('download')"
-            >
+        <div class="hidden gap-2 group-hover:flex absolute right-2 bottom-2">
+            <RetroIconButton class="w-8 h-8" @click="emit('download')">
                 <FontAwesomeIcon :icon="['fas', 'download']" />
             </RetroIconButton>
-            <RetroIconButton
-                v-if="buttonsExpanded"
-                class="w-8 h-8 bg-white"
-                @click="emit('copy')"
-            >
+            <RetroIconButton class="w-8 h-8" @click="emit('copy')">
                 <FontAwesomeIcon :icon="['fas', 'copy']" />
             </RetroIconButton>
-            <RetroIconButton
-                v-if="buttonsExpanded"
-                class="w-8 h-8 bg-white"
-                @click="emit('save')"
-            >
+            <RetroIconButton class="w-8 h-8" @click="emit('save')">
                 <FontAwesomeIcon :icon="['fas', 'floppy-disk']" />
-            </RetroIconButton>
-            <RetroIconButton
-                @click="buttonsExpanded = !buttonsExpanded"
-                class="w-8 h-8 bg-primary"
-            >
-                <FontAwesomeIcon :icon="['fas', 'gear']" />
             </RetroIconButton>
         </div>
     </div>

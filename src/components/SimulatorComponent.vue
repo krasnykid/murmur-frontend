@@ -12,12 +12,16 @@ import {
     faDownload,
     faChevronLeft,
     faChevronRight,
+    faChevronDown,
+    faChevronUp,
     faFloppyDisk,
     faForward,
     faBackward,
     faBackwardStep,
     faForwardStep,
     faPlay,
+    faXmark,
+    faPenToSquare,
 } from "@fortawesome/free-solid-svg-icons";
 import { toast } from "vue-sonner";
 import "vue-sonner/style.css";
@@ -42,12 +46,16 @@ library.add(
     faDownload,
     faChevronLeft,
     faChevronRight,
+    faChevronDown,
+    faChevronUp,
     faFloppyDisk,
     faForward,
     faBackward,
     faBackwardStep,
     faForwardStep,
     faPlay,
+    faXmark,
+    faPenToSquare,
 );
 
 // Component refs
@@ -137,11 +145,6 @@ function handleSave(): void {
 }
 
 function handleClear(): void {
-    if (lastResult.value == null) {
-        toast.error("Nothing to clear");
-        return;
-    }
-
     clearResults();
     toast.success("Execution results cleared.");
 }
