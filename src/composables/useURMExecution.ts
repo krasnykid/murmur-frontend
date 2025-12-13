@@ -42,7 +42,7 @@ export function useURMExecution() {
       result.value = String(data.finalRegisters[0] || 0);
 
       // Steps Taken
-      stepCount.value = String(data.totalSteps);
+      stepCount.value = String(data.totalSteps || 0);
 
       // Final Registers Field
       finalRegisters.value = Object.entries(data.finalRegisters)
@@ -75,13 +75,13 @@ export function useURMExecution() {
       throw new Error("Invalid step limit");
     }
 
-    const initRegs: Registers = URMUtils.parseInitialRegisters(initRegsRaw);
+    const registers: Registers = URMUtils.parseInitialRegisters(initRegsRaw);
 
     const payload: URMExecutionPayload = {
       code,
       stepLimit,
       indexBase,
-      initRegs,
+      registers,
       functions,
     };
 

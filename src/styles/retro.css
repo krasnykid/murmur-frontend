@@ -6,6 +6,12 @@
     box-shadow: 4px 4px 0 rgba(0, 0, 0, 1);
 }
 
+.retro-inset {
+    border: 2px solid black;
+    border-radius: 2px;
+    box-shadow: inset 4px 4px 0 rgba(0, 0, 0, 1);
+}
+
 .retro-hover:hover {
     box-shadow: 2px 2px 0 rgba(0, 0, 0, 1);
     transform: translate(2px, 2px);

@@ -6,6 +6,7 @@ import RetroSeparator from "./RetroSeparator.vue";
 import RetroIconButton from "./RetroIconButton.vue";
 import CodeEditor from "./CodeEditor.vue";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
+import { Slider } from "@/components/ui/slider";
 
 interface Props {
     stepLimit: number;
@@ -126,6 +127,9 @@ defineExpose({
                 <RetroIconButton @click="emit('run')" class="w-8 h-8">
                     <FontAwesomeIcon :icon="['fas', 'forward-step']" />
                 </RetroIconButton>
+            </div>
+            <div class="flex my-2">
+                <Slider :default="[100]" :max="100" :step="1" />
             </div>
         </div>
     </RetroCard>

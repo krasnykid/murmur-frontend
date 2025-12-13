@@ -29,7 +29,7 @@ export interface URMExecutionPayload {
   code: string;
   stepLimit: number;
   indexBase: number;
-  initRegs: Registers;
+  registers: Registers;
   functions: URMFunctionLibrary;
 }
 
