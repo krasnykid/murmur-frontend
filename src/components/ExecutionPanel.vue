@@ -31,7 +31,7 @@ const emit = defineEmits<{
         <div class="flex flex-col gap-4">
             <RetroItem label="Status">
                 <p
-                    class="retro font-sans overflow-scroll whitespace-nowrap bg-gray-100 p-2"
+                    class="retro font-sans whitespace-pre-line overflow-wrap bg-gray-100 p-2"
                     :class="props.statusClass"
                 >
                     {{ props.statusText }}

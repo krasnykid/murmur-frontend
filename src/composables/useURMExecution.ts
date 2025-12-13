@@ -4,6 +4,7 @@ import type {
   ExecutionStatus,
   Registers,
   URMFunctionLibrary,
+  URMExecutionPayload,
 } from "../types/urm.types";
 import { URMApiService } from "../services/urm.api";
 import { URMUtils } from "../utils/urm.utils.ts";
@@ -11,9 +12,9 @@ import { URMUtils } from "../utils/urm.utils.ts";
 export function useURMExecution() {
   const status = ref<ExecutionStatus>("NEUTRAL");
   const statusText = ref("Ready to execute");
-  const resultValue = ref("-");
+  const result = ref("-");
   const stepCount = ref("-");
-  const registerOutput = ref("No execution yet");
+  const finalRegisters = ref("No execution yet");
   const lastResult = ref<URMResult | null>(null);
 
   const getStatusClass = computed(() => {
@@ -30,30 +31,45 @@ export function useURMExecution() {
   });
 
   function updateResultDisplay(data: URMResult): void {
-    if (data.error) {
-      statusText.value = data.error;
-      lastResult.value = null;
+    if (data.status == "ok") {
+      // Status Field
+      statusText.value = "Executed successfully!";
+
+      // Color
+      status.value = "GOOD";
+
+      // Result Field
+      result.value = String(data.finalRegisters[0] || 0);
+
+      // Steps Taken
+      stepCount.value = String(data.totalSteps);
+
+      // Final Registers Field
+      finalRegisters.value = Object.entries(data.finalRegisters)
+        .map(([key, value]) => `${key}: ${value}`) // Create "key: value" strings
+        .join("\n"); // Join them with newlines
+      // Steps Taken Field
+    } else if (data.status == "error") {
+      // Status Field
+      statusText.value = data.errors?.join("\n") || "Unknown Error";
+
+      // Color
       status.value = "BAD";
     } else {
-      statusText.value = "Executed successfully!";
-      resultValue.value = String(data.result);
-      stepCount.value = String(data.stepsTaken || "-");
-      registerOutput.value = JSON.stringify(data.registers, null, 2);
-      lastResult.value = data;
-      status.value = "GOOD";
+      console.log("Result Status Unknown");
     }
   }
 
   async function executeProgram(
     code: string,
-    maxSteps: number,
-    initOpIndex: number,
+    stepLimit: number,
+    indexBase: number,
     initRegsRaw: string,
     functions: URMFunctionLibrary,
   ): Promise<void> {
     statusText.value = "Executing...";
 
-    if (isNaN(maxSteps) || maxSteps <= 0) {
+    if (isNaN(stepLimit) || stepLimit <= 0) {
       statusText.value = "Step Limit must be a positive number.";
       status.value = "BAD";
       throw new Error("Invalid step limit");
@@ -61,22 +77,23 @@ export function useURMExecution() {
 
     const initRegs: Registers = URMUtils.parseInitialRegisters(initRegsRaw);
 
-    const payload = {
+    const payload: URMExecutionPayload = {
       code,
-      functions,
-      maxSteps,
+      stepLimit,
+      indexBase,
       initRegs,
-      initOpIndex,
+      functions,
     };
 
     const data = await URMApiService.executeProgram(payload);
+    console.log(data);
     updateResultDisplay(data);
   }
 
   function clearResults(): void {
-    resultValue.value = "-";
+    result.value = "-";
     stepCount.value = "-";
-    registerOutput.value = "No execution yet";
+    finalRegisters.value = "No execution yet";
     statusText.value = "Ready to execute";
     lastResult.value = null;
     status.value = "NEUTRAL";
@@ -85,9 +102,9 @@ export function useURMExecution() {
   return {
     status,
     statusText,
-    resultValue,
+    resultValue: result,
     stepCount,
-    registerOutput,
+    registerOutput: finalRegisters,
     lastResult,
     getStatusClass,
     executeProgram,

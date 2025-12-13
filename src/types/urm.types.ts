@@ -8,21 +8,29 @@ export interface URMFunctionLibrary {
   [key: string]: { initIndex: number; body: string };
 }
 
+export interface URMState {
+  stepCount: number;
+  lineIndex: number;
+  instruction: string;
+  registers: Record<number, number>;
+}
+
 // Response package
 export interface URMResult {
-  result: number;
-  stepsTaken: number;
-  registers: Registers;
-  error?: string;
+  status: string;
+  errors?: string[];
+  finalRegisters: Record<number, string>;
+  totalSteps: number;
+  trace: URMState[];
 }
 
 // Request package
 export interface URMExecutionPayload {
   code: string;
-  functions: URMFunctionLibrary;
-  maxSteps: number;
+  stepLimit: number;
+  indexBase: number;
   initRegs: Registers;
-  initOpIndex: number;
+  functions: URMFunctionLibrary;
 }
 
 export type ExecutionStatus = "GOOD" | "BAD" | "NEUTRAL";

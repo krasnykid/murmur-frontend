@@ -28,7 +28,7 @@ export class URMApiService {
   static async executeProgram(
     payload: URMExecutionPayload,
   ): Promise<URMResult> {
-    const res = await fetch("/api/run", {
+    const res = await fetch("/api/execute", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
       body: JSON.stringify(payload),

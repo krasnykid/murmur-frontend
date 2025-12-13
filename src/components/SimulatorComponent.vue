@@ -101,7 +101,6 @@ async function handleRun(): Promise<void> {
             stepLimit.value,
             initialOperation.value,
             initRegsRaw.value,
-            allFunctions.value,
         );
 
         if (code.trim() === "") {
