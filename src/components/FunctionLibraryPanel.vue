@@ -15,6 +15,10 @@ interface Props {
 
 const props = defineProps<Props>();
 
+const emit = defineEmits<{
+    "edit-function": [code: string];
+}>();
+
 // State
 const expandedItems = ref<Record<string, boolean>>({});
 const overflowState = ref<Record<string, boolean>>({});
@@ -96,7 +100,10 @@ watch(
                     <div
                         class="absolute top-4 right-4 hidden opacity-80 group-hover:flex gap-2"
                     >
-                        <RetroIconButton class="w-8 h-8">
+                        <RetroIconButton
+                            class="w-8 h-8"
+                            @click="emit('edit-function', func.body)"
+                        >
                             <FontAwesomeIcon :icon="['fas', 'pen-to-square']" />
                         </RetroIconButton>
                         <RetroIconButton

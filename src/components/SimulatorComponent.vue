@@ -181,6 +181,13 @@ function handleExport(): void {
         toast.error("Export failed due to an internal error.");
     }
 }
+
+function handleEditFunction(code: string): void {
+    if (programPanelRef.value) {
+        programPanelRef.value.setCode(code);
+        toast.success("Function loaded into editor!");
+    }
+}
 </script>
 
 <template>
@@ -220,7 +227,10 @@ function handleExport(): void {
             </template>
 
             <template #col-3>
-                <FunctionLibraryPanel :functions="allFunctions" />
+                <FunctionLibraryPanel
+                    :functions="allFunctions"
+                    @edit-function="handleEditFunction"
+                />
             </template>
         </ResizableGrid>
     </div>
