@@ -115,8 +115,6 @@ async function handleRun(): Promise<void> {
 
         if (code.trim() === "") {
             toast.warning("No instructions, enter some.");
-        } else {
-            toast.success("Success.");
         }
         isTraceStale.value = false;
     } catch (error: Error) {

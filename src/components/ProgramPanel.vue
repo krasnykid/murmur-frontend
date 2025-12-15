@@ -182,28 +182,45 @@ defineExpose({
                 />
             </RetroItem>
 
-            <div v-if="selectedStep" class="mt-2 p-2 retro font-mono text-sm">
-                <h3 class="font-bold uppercase">
-                    Step {{ currentStep[0] + 1 }} Details
-                </h3>
-                <RetroSeparator class="my-2" />
-                <div>
-                    <strong>Instruction:</strong> {{ selectedStep.instruction }}
+            <div
+                v-if="selectedStep"
+                class="relative mt-2 p-2 retro font-mono text-sm"
+            >
+                <div
+                    v-if="isTraceStale"
+                    class="absolute inset-0 flex items-center justify-center z-10"
+                >
+                    <button
+                        @click="emit('run')"
+                        class="p-2 retro bg-yellow-200 text-yellow-900 font-bold uppercase hover:bg-yellow-300"
+                    >
+                        OUTDATED, RERUN
+                    </button>
                 </div>
-                <div>
-                    <strong>Line Index:</strong>
-                    {{ selectedStep.lineIndex + 1 }}
-                </div>
-                <div>
-                    <strong>Registers:</strong>
-                    <div class="flex flex-row flex-wrap gap-2 mt-1">
-                        <div
-                            v-for="(value, key) in selectedStep.registers"
-                            :key="key"
-                            class="p-1 px-2 retro font-mono text-xs bg-gray-100"
-                        >
-                            <span class="font-bold">R{{ key }}:</span>
-                            <span>{{ value }}</span>
+                <div :class="{ 'opacity-50': isTraceStale }">
+                    <h3 class="font-bold uppercase">
+                        Step {{ currentStep[0] + 1 }} Details
+                    </h3>
+                    <RetroSeparator class="my-2" />
+                    <div>
+                        <strong>Instruction:</strong>
+                        {{ selectedStep.instruction }}
+                    </div>
+                    <div>
+                        <strong>Line Index:</strong>
+                        {{ selectedStep.lineIndex + 1 }}
+                    </div>
+                    <div>
+                        <strong>Registers:</strong>
+                        <div class="flex flex-row flex-wrap gap-2 mt-1">
+                            <div
+                                v-for="(value, key) in selectedStep.registers"
+                                :key="key"
+                                class="p-1 px-2 retro font-mono text-xs bg-gray-100"
+                            >
+                                <span class="font-bold">R{{ key }}:</span>
+                                <span>{{ value }}</span>
+                            </div>
                         </div>
                     </div>
                 </div>
