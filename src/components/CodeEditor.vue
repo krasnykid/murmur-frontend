@@ -5,6 +5,11 @@ import {
     createEditor,
     createEditorExtensions,
 } from "../config/codemirror.config";
+import {
+    setHighlightEffect,
+    highlightStateField,
+    lineHighlighter,
+} from "../config/highlight";
 import { murmSyntaxHighlighting } from "../parser/theme";
 import { simple } from "../parser/language";
 import RetroIconButton from "./RetroIconButton.vue";
@@ -32,6 +37,8 @@ onMounted(() => {
                     emit("code-changed");
                 }
             }),
+            highlightStateField,
+            lineHighlighter,
         );
         editorView = createEditor(editorContainer.value, extensions);
     }
@@ -59,9 +66,21 @@ function setCode(code: string): void {
     }
 }
 
+function highlightLine(lineNumber: number | null) {
+    if (!editorView) return;
+
+    // CodeMirror lines are 1-based, our trace is 0-based.
+    const lineToHighlight = lineNumber !== null ? lineNumber + 1 : null;
+
+    editorView.dispatch({
+        effects: setHighlightEffect.of(lineToHighlight),
+    });
+}
+
 defineExpose({
     getCode,
     setCode,
+    highlightLine,
 });
 </script>
 

@@ -50,6 +50,13 @@ watch(
     },
 );
 
+watch(selectedStep, (newStep) => {
+    if (editorRef.value) {
+        const line = newStep ? newStep.lineIndex : null;
+        editorRef.value.highlightLine(line);
+    }
+});
+
 const emit = defineEmits<{
     "update:stepLimit": [value: number];
     "update:initialOperation": [value: number];
