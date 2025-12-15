@@ -1,10 +1,11 @@
-import { ref, computed } from "vue";
+import { ref, computed, readonly } from "vue";
 import type {
   URMResult,
   ExecutionStatus,
   Registers,
   URMFunctionLibrary,
   URMExecutionPayload,
+  URMState,
 } from "../types/urm.types";
 import { URMApiService } from "../services/urm.api";
 import { URMUtils } from "../utils/urm.utils.ts";
@@ -16,6 +17,7 @@ export function useURMExecution() {
   const stepCount = ref("-");
   const finalRegisters = ref("No execution yet");
   const lastResult = ref<URMResult | null>(null);
+  const trace = ref<URMState[]>([]);
 
   const getStatusClass = computed(() => {
     switch (status.value) {
@@ -32,6 +34,11 @@ export function useURMExecution() {
 
   function updateResultDisplay(data: URMResult): void {
     if (data.status == "ok") {
+      lastResult.value = data;
+
+      // Operation Trace
+      trace.value = data.trace || [];
+
       // Status Field
       statusText.value = "Executed successfully!";
 
@@ -53,10 +60,16 @@ export function useURMExecution() {
       // Status Field
       statusText.value = data.errors?.join("\n") || "Unknown Error";
 
+      // Operation Trace
+      trace.value = [];
+
       // Color
       status.value = "BAD";
     } else {
       console.log("Result Status Unknown");
+
+      // Operation Trace
+      trace.value = [];
     }
   }
 
@@ -86,7 +99,6 @@ export function useURMExecution() {
     };
 
     const data = await URMApiService.executeProgram(payload);
-    console.log(data);
     updateResultDisplay(data);
   }
 
@@ -96,6 +108,7 @@ export function useURMExecution() {
     finalRegisters.value = "No execution yet";
     statusText.value = "Ready to execute";
     lastResult.value = null;
+    trace.value = [];
     status.value = "NEUTRAL";
   }
 
@@ -106,6 +119,7 @@ export function useURMExecution() {
     stepCount,
     registerOutput: finalRegisters,
     lastResult,
+    trace: readonly(trace),
     getStatusClass,
     executeProgram,
     clearResults,

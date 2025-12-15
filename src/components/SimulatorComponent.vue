@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
-import { library } from "@fortawesome/fontawesome-svg-core";
+import { ref, onMounted, watch, toRaw } from "vue";
+import { library, config } from "@fortawesome/fontawesome-svg-core";
 import {
     faGithub,
     faLinkedin,
@@ -35,6 +35,9 @@ import FunctionLibraryPanel from "./FunctionLibraryPanel.vue";
 import { useURMExecution } from "../composables/useURMExecution";
 import { useFunctionLibrary } from "../composables/useFunctionLibrary";
 import { URMUtils } from "../utils/urm.utils";
+import type { URMState } from "../types/urm.types";
+
+config.autoAddCss = false;
 
 // Setup FontAwesome icons
 library.add(
@@ -73,6 +76,7 @@ const {
     stepCount,
     registerOutput,
     lastResult,
+    trace,
     getStatusClass,
     executeProgram,
     clearResults,
@@ -101,6 +105,7 @@ async function handleRun(): Promise<void> {
             stepLimit.value,
             initialOperation.value,
             initRegsRaw.value,
+            allFunctions.value,
         );
 
         if (code.trim() === "") {
@@ -185,6 +190,9 @@ function handleExport(): void {
                     v-model:step-limit="stepLimit"
                     v-model:initial-operation="initialOperation"
                     v-model:init-regs-raw="initRegsRaw"
+                    v-model:steps="stepCount"
+                    v-model:lastResult="lastResult"
+                    :trace="trace"
                     @run="handleRun"
                     @download="handleDownload"
                     @copy="handleCopy"

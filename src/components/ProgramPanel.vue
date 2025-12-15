@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { ref, watch, computed, toRaw } from "vue";
 import RetroCard from "./RetroCard.vue";
 import RetroItem from "./RetroItem.vue";
 import RetroSeparator from "./RetroSeparator.vue";
@@ -7,14 +7,38 @@ import RetroIconButton from "./RetroIconButton.vue";
 import CodeEditor from "./CodeEditor.vue";
 import { FontAwesomeIcon } from "@fortawesome/vue-fontawesome";
 import { Slider } from "@/components/ui/slider";
+import type { URMState } from "../types/urm.types";
 
 interface Props {
     stepLimit: number;
     initialOperation: number;
     initRegsRaw: string;
+    steps: number;
+    trace: URMState[];
 }
 
 const props = defineProps<Props>();
+
+const currentStep = ref([0]);
+
+const selectedStep = computed(() => {
+    const stepIndex = currentStep.value[0];
+    if (props.trace && stepIndex < props.trace.length) {
+        return props.trace[stepIndex];
+    }
+    return null;
+});
+
+watch(
+    () => props.trace,
+    (newTrace) => {
+        console.log(
+            "Trace updated in ProgramPanel. New length:",
+            newTrace?.length,
+        );
+        currentStep.value = [0];
+    },
+);
 
 const emit = defineEmits<{
     "update:stepLimit": [value: number];
@@ -128,8 +152,38 @@ defineExpose({
                     <FontAwesomeIcon :icon="['fas', 'forward-step']" />
                 </RetroIconButton>
             </div>
-            <div class="flex my-2">
-                <Slider :default="[100]" :max="100" :step="1" />
+            <div class="flex mt-2">
+                <Slider
+                    v-model="currentStep"
+                    :min="0"
+                    :default="0"
+                    :max="trace.length > 0 ? trace.length - 1 : 0"
+                    :step="1"
+                    :disabled="trace.length <= 1"
+                />
+            </div>
+
+            <div v-if="selectedStep" class="mt-2 p-2 retro font-mono text-sm">
+                <h3 class="font-bold uppercase">
+                    Step {{ currentStep[0] }} Details
+                </h3>
+                <RetroSeparator class="my-2" />
+                <div>
+                    <strong>Instruction:</strong> {{ selectedStep.instruction }}
+                </div>
+                <div>
+                    <strong>Line Index:</strong>
+                    {{ selectedStep.lineIndex + 1 }}
+                </div>
+                <div>
+                    <strong>Registers:</strong>
+                    <pre class="mt-1 p-2 bg-gray-100 overflow-x-auto">{{
+                        toRaw(selectedStep.registers)
+                    }}</pre>
+                </div>
+            </div>
+            <div v-else class="mt-4 p-2 retro font-mono text-sm text-gray-500">
+                Move slider to see step details.
             </div>
         </div>
     </RetroCard>
