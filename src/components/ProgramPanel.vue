@@ -135,6 +135,33 @@ defineExpose({
                 />
             </RetroItem>
 
+            <div v-if="selectedStep" class="mt-2 p-2 retro font-mono text-sm">
+                <h3 class="font-bold uppercase">
+                    Step {{ currentStep[0] + 1 }} Details
+                </h3>
+                <RetroSeparator class="my-2" />
+                <div>
+                    <strong>Instruction:</strong> {{ selectedStep.instruction }}
+                </div>
+                <div>
+                    <strong>Line Index:</strong>
+                    {{ selectedStep.lineIndex + 1 }}
+                </div>
+                <div>
+                    <strong>Registers:</strong>
+                    <pre class="mt-1 p-2 bg-gray-100 overflow-x-auto">{{
+                        toRaw(
+                            Object.entries(selectedStep.registers)
+                                .map(([key, value]) => `${key}: ${value}`)
+                                .join("\n"),
+                        )
+                    }}</pre>
+                </div>
+            </div>
+            <div v-else class="mt-2 p-2 retro font-mono text-sm text-gray-500">
+                Move slider to see step details.
+            </div>
+
             <div class="flex flex-wrap gap-4 mt-2">
                 <RetroIconButton @click="emit('run')" class="w-8 h-8">
                     <FontAwesomeIcon :icon="['fas', 'backward-step']" />
@@ -152,7 +179,7 @@ defineExpose({
                     <FontAwesomeIcon :icon="['fas', 'forward-step']" />
                 </RetroIconButton>
             </div>
-            <div class="flex mt-2">
+            <div class="flex my-3">
                 <Slider
                     v-model="currentStep"
                     :min="0"
@@ -161,29 +188,6 @@ defineExpose({
                     :step="1"
                     :disabled="trace.length <= 1"
                 />
-            </div>
-
-            <div v-if="selectedStep" class="mt-2 p-2 retro font-mono text-sm">
-                <h3 class="font-bold uppercase">
-                    Step {{ currentStep[0] }} Details
-                </h3>
-                <RetroSeparator class="my-2" />
-                <div>
-                    <strong>Instruction:</strong> {{ selectedStep.instruction }}
-                </div>
-                <div>
-                    <strong>Line Index:</strong>
-                    {{ selectedStep.lineIndex + 1 }}
-                </div>
-                <div>
-                    <strong>Registers:</strong>
-                    <pre class="mt-1 p-2 bg-gray-100 overflow-x-auto">{{
-                        toRaw(selectedStep.registers)
-                    }}</pre>
-                </div>
-            </div>
-            <div v-else class="mt-4 p-2 retro font-mono text-sm text-gray-500">
-                Move slider to see step details.
             </div>
         </div>
     </RetroCard>
