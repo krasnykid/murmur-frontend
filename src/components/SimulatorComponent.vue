@@ -68,6 +68,7 @@ const programPanelRef = ref<InstanceType<typeof ProgramPanel> | null>(null);
 const stepLimit = ref(1000);
 const initialOperation = ref(1);
 const initRegsRaw = ref("");
+const isTraceStale = ref(false);
 
 // Composables
 const {
@@ -86,7 +87,7 @@ const { allFunctions, loadPresetFunctions, saveFunction } =
     useFunctionLibrary();
 
 watch([stepLimit, initialOperation, initRegsRaw], () => {
-    clearResults();
+    isTraceStale.value = true;
 });
 
 // Lifecycle
@@ -117,6 +118,7 @@ async function handleRun(): Promise<void> {
         } else {
             toast.success("Success.");
         }
+        isTraceStale.value = false;
     } catch (error: Error) {
         toast.error(error.message || "Execution failed");
     }
@@ -197,11 +199,12 @@ function handleExport(): void {
                     v-model:steps="stepCount"
                     v-model:lastResult="lastResult"
                     :trace="trace"
+                    :is-trace-stale="isTraceStale"
                     @run="handleRun"
                     @download="handleDownload"
                     @copy="handleCopy"
                     @save="handleSave"
-                    @code-changed="clearResults"
+                    @code-changed="isTraceStale = true"
                 />
             </template>
 

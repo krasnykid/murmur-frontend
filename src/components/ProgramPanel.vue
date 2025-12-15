@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, watch, computed, toRaw } from "vue";
+import { ref, watch, computed } from "vue";
 import RetroCard from "./RetroCard.vue";
 import RetroItem from "./RetroItem.vue";
 import RetroSeparator from "./RetroSeparator.vue";
@@ -15,6 +15,7 @@ interface Props {
     initRegsRaw: string;
     steps: number;
     trace: URMState[];
+    isTraceStale: boolean;
 }
 
 const props = defineProps<Props>();
@@ -23,6 +24,9 @@ const currentStep = ref([0]);
 const goToLastStepAfterRun = ref(false);
 
 const programHasRun = computed(() => props.trace && props.trace.length > 0);
+const programHasFreshTrace = computed(
+    () => programHasRun.value && !props.isTraceStale,
+);
 
 const selectedStep = computed(() => {
     const stepIndex = currentStep.value[0];
@@ -42,8 +46,6 @@ watch(
         if (goToLastStepAfterRun.value) {
             currentStep.value = [newTrace.length > 0 ? newTrace.length - 1 : 0];
             goToLastStepAfterRun.value = false;
-        } else {
-            currentStep.value = [0];
         }
     },
 );
@@ -78,7 +80,7 @@ function goToPreviousStep() {
 }
 
 function goToNextStepOrRun() {
-    if (programHasRun.value) {
+    if (programHasFreshTrace.value) {
         const nextStep = currentStep.value[0] + 1;
         if (nextStep < props.trace.length) {
             currentStep.value = [nextStep];
@@ -89,7 +91,7 @@ function goToNextStepOrRun() {
 }
 
 function goToLastStepOrRun() {
-    if (programHasRun.value) {
+    if (programHasFreshTrace.value) {
         currentStep.value = [props.trace.length - 1];
     } else {
         goToLastStepAfterRun.value = true;
