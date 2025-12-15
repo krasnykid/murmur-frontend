@@ -20,6 +20,9 @@ interface Props {
 const props = defineProps<Props>();
 
 const currentStep = ref([0]);
+const goToLastStepAfterRun = ref(false);
+
+const programHasRun = computed(() => props.trace && props.trace.length > 0);
 
 const selectedStep = computed(() => {
     const stepIndex = currentStep.value[0];
@@ -36,7 +39,12 @@ watch(
             "Trace updated in ProgramPanel. New length:",
             newTrace?.length,
         );
-        currentStep.value = [0];
+        if (goToLastStepAfterRun.value) {
+            currentStep.value = [newTrace.length > 0 ? newTrace.length - 1 : 0];
+            goToLastStepAfterRun.value = false;
+        } else {
+            currentStep.value = [0];
+        }
     },
 );
 
@@ -48,6 +56,7 @@ const emit = defineEmits<{
     download: [];
     copy: [];
     save: [];
+    "code-changed": [];
 }>();
 
 const editorRef = ref<InstanceType<typeof CodeEditor> | null>(null);
@@ -58,6 +67,34 @@ function getCode(): string {
 
 function setCode(code: string): void {
     editorRef.value?.setCode(code);
+}
+
+function goToFirstStep() {
+    currentStep.value = [0];
+}
+
+function goToPreviousStep() {
+    currentStep.value = [Math.max(0, currentStep.value[0] - 1)];
+}
+
+function goToNextStepOrRun() {
+    if (programHasRun.value) {
+        const nextStep = currentStep.value[0] + 1;
+        if (nextStep < props.trace.length) {
+            currentStep.value = [nextStep];
+        }
+    } else {
+        emit("run");
+    }
+}
+
+function goToLastStepOrRun() {
+    if (programHasRun.value) {
+        currentStep.value = [props.trace.length - 1];
+    } else {
+        goToLastStepAfterRun.value = true;
+        emit("run");
+    }
 }
 
 defineExpose({
@@ -80,6 +117,7 @@ defineExpose({
                     @download="emit('download')"
                     @copy="emit('copy')"
                     @save="emit('save')"
+                    @code-changed="emit('code-changed')"
                 />
             </RetroItem>
 
@@ -149,13 +187,16 @@ defineExpose({
                 </div>
                 <div>
                     <strong>Registers:</strong>
-                    <pre class="mt-1 p-2 bg-gray-100 overflow-x-auto">{{
-                        toRaw(
-                            Object.entries(selectedStep.registers)
-                                .map(([key, value]) => `${key}: ${value}`)
-                                .join("\n"),
-                        )
-                    }}</pre>
+                    <div class="flex flex-row flex-wrap gap-2 mt-1">
+                        <div
+                            v-for="(value, key) in selectedStep.registers"
+                            :key="key"
+                            class="p-1 px-2 retro font-mono text-xs bg-gray-100"
+                        >
+                            <span class="font-bold">R{{ key }}:</span>
+                            <span>{{ value }}</span>
+                        </div>
+                    </div>
                 </div>
             </div>
             <div v-else class="mt-2 p-2 retro font-mono text-sm text-gray-500">
@@ -163,19 +204,27 @@ defineExpose({
             </div>
 
             <div class="flex flex-wrap gap-4 mt-2">
-                <RetroIconButton @click="emit('run')" class="w-8 h-8">
+                <RetroIconButton
+                    @click="goToFirstStep"
+                    :disabled="!programHasRun"
+                    class="w-8 h-8"
+                >
                     <FontAwesomeIcon :icon="['fas', 'backward-step']" />
                 </RetroIconButton>
-                <RetroIconButton @click="emit('run')" class="w-8 h-8">
+                <RetroIconButton
+                    @click="goToPreviousStep"
+                    :disabled="!programHasRun"
+                    class="w-8 h-8"
+                >
                     <FontAwesomeIcon
                         style="transform: scaleX(-1)"
                         :icon="['fas', 'play']"
                     />
                 </RetroIconButton>
-                <RetroIconButton @click="emit('run')" class="w-8 h-8">
+                <RetroIconButton @click="goToNextStepOrRun" class="w-8 h-8">
                     <FontAwesomeIcon :icon="['fas', 'play']" />
                 </RetroIconButton>
-                <RetroIconButton @click="emit('run')" class="w-8 h-8">
+                <RetroIconButton @click="goToLastStepOrRun" class="w-8 h-8">
                     <FontAwesomeIcon :icon="['fas', 'forward-step']" />
                 </RetroIconButton>
             </div>

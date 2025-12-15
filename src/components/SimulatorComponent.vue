@@ -85,6 +85,10 @@ const {
 const { allFunctions, loadPresetFunctions, saveFunction } =
     useFunctionLibrary();
 
+watch([stepLimit, initialOperation, initRegsRaw], () => {
+    clearResults();
+});
+
 // Lifecycle
 onMounted(async () => {
     try {
@@ -197,6 +201,7 @@ function handleExport(): void {
                     @download="handleDownload"
                     @copy="handleCopy"
                     @save="handleSave"
+                    @code-changed="clearResults"
                 />
             </template>
 

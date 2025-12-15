@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { ref, onMounted, onUnmounted } from "vue";
-import { EditorView } from "@codemirror/view";
+import { EditorView, type ViewUpdate } from "@codemirror/view";
 import {
     createEditor,
     createEditorExtensions,
@@ -14,6 +14,7 @@ const emit = defineEmits<{
     download: [];
     copy: [];
     save: [];
+    "code-changed": [];
 }>();
 
 const editorContainer = ref<HTMLDivElement | null>(null);
@@ -24,6 +25,13 @@ onMounted(() => {
         const extensions = createEditorExtensions(
             murmSyntaxHighlighting,
             simple(),
+        );
+        extensions.push(
+            EditorView.updateListener.of((update: ViewUpdate) => {
+                if (update.docChanged) {
+                    emit("code-changed");
+                }
+            }),
         );
         editorView = createEditor(editorContainer.value, extensions);
     }
